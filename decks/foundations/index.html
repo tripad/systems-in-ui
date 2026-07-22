@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The foundations a design system is built on — the sub-atomic layer beneath atomic design."
+    />
+    <title>Below the Atom — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./foundations.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./foundations.js" defer></script>
+  </head>
+  <body class="deck-page foundations-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Below the Atom"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: title -->
+      <section
+        class="slide foundation-slide foundation-slide--title"
+        aria-labelledby="foundations-title"
+      >
+        <span class="foundation-particle decorative" aria-hidden="true">
+          <span class="foundation-particle__orbit"></span>
+          <span class="foundation-particle__core"></span>
+        </span>
+        <div class="slide-content foundation-slide__content">
+          <p class="eyebrow reveal">Day 3 · Foundations</p>
+          <h1 class="reveal" id="foundations-title">Below the Atom</h1>
+          <p class="foundation-slide__subtitle reveal">
+            The layer a design system is actually built on
+          </p>
+          <p class="foundation-slide__hook reveal">
+            Atomic design gave you atoms, molecules, and organisms. It never
+            told you what an atom is made of. That's today.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: the familiar atomic-design ladder -->
+      <section
+        class="slide foundation-slide foundation-slide--ladder"
+        aria-labelledby="ladder-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content foundation-slide__content">
+          <p class="eyebrow reveal">Atomic design</p>
+          <div class="foundation-slide__intro reveal">
+            <h2 id="ladder-title">You already know this ladder</h2>
+            <p>
+              Atomic design breaks any interface into five levels — atoms →
+              molecules → organisms → templates → pages. A button is an atom. A
+              search field (input + button + label) is a molecule. A nav bar is
+              an organism. You read about this before today, and you used it in
+              the card activity.
+            </p>
+          </div>
+
+          <ol
+            class="atomic-ladder reveal"
+            aria-label="The five levels of atomic design"
+          >
+            <li class="atomic-ladder__rung">
+              <span class="atomic-ladder__step">Atom</span>
+              <span
+                class="atomic-ladder__example atomic-ladder__example--atom"
+                aria-label="Example: a button"
+              >
+                <span>Button</span>
+              </span>
+            </li>
+            <li class="atomic-ladder__rung">
+              <span class="atomic-ladder__step">Molecule</span>
+              <span
+                class="atomic-ladder__example atomic-ladder__example--molecule"
+                aria-label="Example: a search field"
+              >
+                <span class="atomic-ladder__mini-label">Search</span>
+                <span class="atomic-ladder__mini-input"></span>
+                <span class="atomic-ladder__mini-submit">Go</span>
+              </span>
+            </li>
+            <li class="atomic-ladder__rung">
+              <span class="atomic-ladder__step">Organism</span>
+              <span
+                class="atomic-ladder__example atomic-ladder__example--organism"
+                aria-label="Example: a navigation bar"
+              >
+                <span class="atomic-ladder__brand"></span>
+                <span></span><span></span><span></span>
+              </span>
+            </li>
+            <li class="atomic-ladder__rung">
+              <span class="atomic-ladder__step">Template</span>
+              <span
+                class="atomic-ladder__example atomic-ladder__example--template"
+                aria-label="Example: a greyed wireframe"
+              >
+                <span class="atomic-ladder__wire-head"></span>
+                <span class="atomic-ladder__wire-side"></span>
+                <span class="atomic-ladder__wire-main"></span>
+              </span>
+            </li>
+            <li class="atomic-ladder__rung">
+              <span class="atomic-ladder__step">Page</span>
+              <span
+                class="atomic-ladder__example atomic-ladder__example--page"
+                aria-label="Example: the same layout filled"
+              >
+                <span class="atomic-ladder__page-head"></span>
+                <span class="atomic-ladder__page-side"></span>
+                <span class="atomic-ladder__page-main"></span>
+              </span>
+            </li>
+          </ol>
+
+          <p class="foundation-kicker reveal">
+            Notice the ladder only ever goes up.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: inspect the atom -->
+      <section
+        class="slide foundation-slide foundation-slide--question"
+        aria-labelledby="button-question-title"
+      >
+        <span
+          class="geo-ring geo-ring--bottom-left decorative"
+          aria-hidden="true"
+        ></span>
+        <div class="slide-content foundation-slide__content">
+          <p class="eyebrow reveal">Look inside the atom</p>
+          <div class="foundation-question-grid">
+            <div class="foundation-question-grid__copy reveal">
+              <h2 id="button-question-title">
+                So what is a button actually <em>made of</em>?
+              </h2>
+              <p>
+                Atomic design names the atom and everything above it. Then it
+                goes quiet — the moment you look inside an atom, the vocabulary
+                runs out. Take the button. What decides the space between its
+                edge and its label? What sets the size and weight of the text?
+                What makes the corners round by that much, and not more? Frost's
+                taxonomy has no word for any of it.
+              </p>
+              <p class="foundation-kicker">
+                These aren't atoms. They're what atoms are built from.
+              </p>
+            </div>
+
+            <div
+              class="button-question reveal"
+              aria-label="A button with unanswered callouts for its padding, text, radius, fill, and border"
+            >
+              <span
+                class="button-question__callout button-question__callout--padding"
+              >
+                <span aria-hidden="true">?</span> Padding
+              </span>
+              <span
+                class="button-question__callout button-question__callout--type"
+              >
+                <span aria-hidden="true">?</span> Label text
+              </span>
+              <span
+                class="button-question__callout button-question__callout--radius"
+              >
+                <span aria-hidden="true">?</span> Radius
+              </span>
+              <span
+                class="button-question__callout button-question__callout--color"
+              >
+                <span aria-hidden="true">?</span> Fill / border
+              </span>
+              <span class="button-question__button">Save changes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: anatomy of an atom -->
+      <section
+        class="slide foundation-slide foundation-slide--anatomy"
+        aria-labelledby="subatomic-title"
+      >
+        <div
+          class="slide-content foundation-slide__content foundation-slide__content--anatomy"
+        >
+          <p class="eyebrow reveal">Anatomy of an atom</p>
+          <div class="foundation-anatomy-grid">
+            <div class="foundation-anatomy-grid__copy reveal">
+              <h2 id="subatomic-title">Meet the sub-atomic layer</h2>
+              <p class="foundation-story-lead">
+                Zoom into the button and the unnamed parts finally get names.
+                Every atom is assembled from the same short list of foundational
+                decisions.
+              </p>
+              <dl class="foundation-glossary" aria-label="The four foundations">
+                <div>
+                  <dt>Spacing</dt>
+                  <dd>padding and gaps</dd>
+                </div>
+                <div>
+                  <dt>Typography</dt>
+                  <dd>size, weight, line-height</dd>
+                </div>
+                <div>
+                  <dt>Color</dt>
+                  <dd>fill, text, border</dd>
+                </div>
+                <div>
+                  <dt>Shape</dt>
+                  <dd>corner radius, border width</dd>
+                </div>
+              </dl>
+              <p class="foundation-story-close">
+                Change any one and the button changes — but it's still a button,
+                still an atom. These decisions live one level below the atom.
+                That's the layer atomic design skips, and it's the layer this
+                whole week is about.
+              </p>
+            </div>
+
+            <div class="atom-anatomy reveal" data-atom-anatomy>
+              <div class="atom-anatomy__toolbar">
+                <button
+                  class="study-button atom-anatomy__toggle"
+                  type="button"
+                  aria-pressed="false"
+                  aria-controls="foundation-tags"
+                  data-atom-toggle
+                >
+                  Open it up
+                </button>
+                <p class="atom-anatomy__instruction">
+                  Focus a foundation to inspect it.
+                </p>
+              </div>
+
+              <div class="atom-anatomy__stage">
+                <div
+                  class="atom-anatomy__tags"
+                  id="foundation-tags"
+                  data-atom-tags
+                  hidden
+                >
+                  <button
+                    class="atom-anatomy__tag atom-anatomy__tag--primary atom-anatomy__tag--spacing"
+                    type="button"
+                    data-foundation-tag="spacing"
+                    data-readout="padding + gaps"
+                    aria-describedby="atom-foundation-readout"
+                  >
+                    Spacing
+                  </button>
+                  <button
+                    class="atom-anatomy__tag atom-anatomy__tag--primary atom-anatomy__tag--typography"
+                    type="button"
+                    data-foundation-tag="typography"
+                    data-readout="16px · 600 · 1.5 line-height"
+                    aria-describedby="atom-foundation-readout"
+                  >
+                    Typography
+                  </button>
+                  <button
+                    class="atom-anatomy__tag atom-anatomy__tag--secondary atom-anatomy__tag--color"
+                    type="button"
+                    data-foundation-tag="color"
+                    data-readout="--color-text-primary · --color-bg-primary · --color-line"
+                    aria-describedby="atom-foundation-readout"
+                  >
+                    Color
+                  </button>
+                  <button
+                    class="atom-anatomy__tag atom-anatomy__tag--secondary atom-anatomy__tag--shape"
+                    type="button"
+                    data-foundation-tag="shape"
+                    data-readout="radius · border width"
+                    aria-describedby="atom-foundation-readout"
+                  >
+                    Shape
+                  </button>
+                </div>
+
+                <button class="atom-anatomy__subject" type="button">
+                  <span class="atom-anatomy__subject-inner">
+                    <span class="atom-anatomy__icon" aria-hidden="true">
+                      <svg
+                        viewBox="0 0 24 24"
+                        focusable="false"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 4h12l2 2v14H5V4Zm3 0v6h8V4M8 16h8"></path>
+                      </svg>
+                    </span>
+                    <span class="atom-anatomy__label">Save changes</span>
+                  </span>
+                </button>
+
+                <div
+                  class="atom-anatomy__readout"
+                  id="atom-foundation-readout"
+                  aria-live="polite"
+                >
+                  <span data-atom-readout
+                    >Four foundations are hiding inside this atom.</span
+                  >
+                  <span
+                    class="atom-anatomy__swatches"
+                    data-atom-swatches
+                    hidden
+                    aria-label="Fill, text, and border color tokens"
+                  >
+                    <span
+                      class="atom-anatomy__swatch atom-anatomy__swatch--fill"
+                      title="Fill"
+                    ></span>
+                    <span
+                      class="atom-anatomy__swatch atom-anatomy__swatch--text"
+                      title="Text"
+                    ></span>
+                    <span
+                      class="atom-anatomy__swatch atom-anatomy__swatch--border"
+                      title="Border"
+                    ></span>
+                  </span>
+                </div>
+              </div>
+
+              <div
+                class="atom-anatomy__controls"
+                aria-label="Change the button's foundations"
+              >
+                <label class="atom-anatomy__control">
+                  <span>Padding</span>
+                  <input
+                    id="atom-padding"
+                    type="range"
+                    min="4"
+                    max="32"
+                    step="4"
+                    value="16"
+                    data-atom-padding
+                  />
+                  <output
+                    for="atom-padding"
+                    aria-live="polite"
+                    data-atom-padding-output
+                    >16px</output
+                  >
+                </label>
+                <label class="atom-anatomy__control">
+                  <span>Radius</span>
+                  <input
+                    id="atom-radius"
+                    type="range"
+                    min="0"
+                    max="24"
+                    step="2"
+                    value="8"
+                    data-atom-radius
+                  />
+                  <output
+                    for="atom-radius"
+                    aria-live="polite"
+                    data-atom-radius-output
+                    >8px</output
+                  >
+                </label>
+              </div>
+
+              <p
+                class="atom-anatomy__caption"
+                data-atom-caption
+                hidden
+                aria-live="polite"
+              ></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: the canonical map and its missing skeleton -->
+      <section
+        class="slide foundation-slide foundation-slide--map"
+        aria-labelledby="map-title"
+      >
+        <div
+          class="slide-content foundation-slide__content foundation-slide__content--map"
+        >
+          <p class="eyebrow reveal">The missing skeleton</p>
+          <div class="foundation-map-grid">
+            <div class="foundation-map-grid__copy reveal">
+              <h2 id="map-title">The map that forgets the floor</h2>
+              <p class="foundation-story-lead">
+                Here's how design systems are usually drawn: three nested tiers.
+                A style guide sits inside a pattern library, which sits inside
+                the full design system. It's a good map.
+              </p>
+              <p class="foundation-story-turn">
+                Now go looking for <strong>spacing</strong>. For the
+                <strong>grid</strong>. They're not on it.
+              </p>
+              <p class="foundation-story-close">
+                The one thing every screen physically hangs on — the skeleton —
+                is missing from the canonical picture. That's not a bug in the
+                diagram. It's exactly why spacing is the foundation people skip:
+                it's invisible even in the map of the thing.
+              </p>
+              <p class="foundation-kicker">
+                You can't see a skeleton from outside. You only see what it
+                holds up.
+              </p>
+            </div>
+
+            <div class="anatomy-map reveal" data-anatomy-map>
+              <div class="anatomy-map__controls">
+                <button class="study-button" type="button" data-anatomy-scan>
+                  Find spacing &amp; grid
+                </button>
+                <button
+                  class="study-button anatomy-map__place"
+                  type="button"
+                  aria-pressed="false"
+                  data-anatomy-place
+                  hidden
+                >
+                  Put them where they belong
+                </button>
+              </div>
+
+              <div
+                class="anatomy-map__diagram"
+                aria-label="Three nested tiers of a design system"
+              >
+                <section
+                  class="anatomy-map__tier anatomy-map__tier--system"
+                  aria-labelledby="map-system-label"
+                >
+                  <h3 id="map-system-label">Design System</h3>
+                  <div class="anatomy-map__tiles">
+                    <span class="anatomy-map__tile" tabindex="0"
+                      >Design tokens</span
+                    >
+                    <span class="anatomy-map__tile" tabindex="0"
+                      >Documentation</span
+                    >
+                    <span class="anatomy-map__tile" tabindex="0"
+                      >Principles</span
+                    >
+                    <span class="anatomy-map__tile" tabindex="0"
+                      >Processes</span
+                    >
+                    <span class="anatomy-map__tile" tabindex="0"
+                      >Technical specs</span
+                    >
+                  </div>
+
+                  <section
+                    class="anatomy-map__tier anatomy-map__tier--pattern"
+                    aria-labelledby="map-pattern-label"
+                  >
+                    <h3 id="map-pattern-label">Pattern library</h3>
+                    <div class="anatomy-map__tiles">
+                      <span class="anatomy-map__tile" tabindex="0"
+                        >Components</span
+                      >
+                      <span class="anatomy-map__tile" tabindex="0"
+                        >Templates</span
+                      >
+                      <span class="anatomy-map__tile" tabindex="0"
+                        >Layouts</span
+                      >
+                      <span class="anatomy-map__tile" tabindex="0"
+                        >Interactions</span
+                      >
+                      <span class="anatomy-map__tile" tabindex="0"
+                        >Code snippets</span
+                      >
+                    </div>
+
+                    <section
+                      class="anatomy-map__tier anatomy-map__tier--style"
+                      aria-labelledby="map-style-label"
+                    >
+                      <h3 id="map-style-label">Style guide</h3>
+                      <div class="anatomy-map__tiles">
+                        <span class="anatomy-map__tile" tabindex="0"
+                          >Colors</span
+                        >
+                        <span class="anatomy-map__tile" tabindex="0"
+                          >Typography</span
+                        >
+                        <span class="anatomy-map__tile" tabindex="0"
+                          >Icons</span
+                        >
+                        <span class="anatomy-map__tile" tabindex="0"
+                          >Logos</span
+                        >
+                        <span class="anatomy-map__tile" tabindex="0"
+                          >Illustrations</span
+                        >
+                        <span class="anatomy-map__tile" tabindex="0"
+                          >Brand guidelines</span
+                        >
+                        <span
+                          class="anatomy-map__tile anatomy-map__tile--missing"
+                          tabindex="0"
+                          data-anatomy-missing
+                          hidden
+                          >Spacing</span
+                        >
+                        <span
+                          class="anatomy-map__tile anatomy-map__tile--missing"
+                          tabindex="0"
+                          data-anatomy-missing
+                          hidden
+                          >Grid</span
+                        >
+                      </div>
+                    </section>
+                  </section>
+                </section>
+              </div>
+
+              <p
+                class="anatomy-map__result"
+                data-anatomy-result
+                hidden
+                aria-live="polite"
+              >
+                Not here. Not anywhere on the map.
+              </p>
+              <p class="anatomy-map__caption" data-anatomy-caption hidden>
+                They belong at the foundation — the layer the diagram skipped.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: the foundations interlock around one denominator -->
+      <section
+        class="slide foundation-slide foundation-slide--interlock"
+        aria-labelledby="interlock-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content foundation-slide__content">
+          <p class="eyebrow reveal">Shared denominator</p>
+          <div class="foundation-interlock-grid">
+            <div class="foundation-interlock-grid__copy reveal">
+              <h2 id="interlock-title">Not four folders. One system.</h2>
+              <p class="foundation-story-lead">
+                It's tempting to file spacing, typography, color, and shape as
+                four separate topics — four folders in your Figma library.
+              </p>
+              <p class="foundation-story-turn">
+                <strong>They're not separate.</strong>
+              </p>
+              <p class="foundation-story-close">
+                They interlock, because they all resolve to the same base unit.
+                Nudge that unit and all four move at once: your spacing steps,
+                your type sizes, your icon grid, your corner radii.
+              </p>
+              <div
+                class="foundation-contrast"
+                aria-label="One system compared with four folders"
+              >
+                <p>
+                  <strong>One system</strong
+                  ><span>They reinforce each other.</span>
+                </p>
+                <p><strong>Four folders</strong><span>They drift.</span></p>
+              </div>
+              <p class="foundation-kicker">
+                The rest of the week is about the thing in the middle they all
+                share.
+              </p>
+            </div>
+
+            <div
+              class="interlock-diagram reveal"
+              role="img"
+              aria-label="Spacing, typography, color, and shape connected to a central unit of 8"
+            >
+              <span
+                class="interlock-diagram__line interlock-diagram__line--vertical"
+                aria-hidden="true"
+              ></span>
+              <span
+                class="interlock-diagram__line interlock-diagram__line--horizontal"
+                aria-hidden="true"
+              ></span>
+              <span class="interlock-diagram__node interlock-diagram__node--top"
+                >Spacing</span
+              >
+              <span
+                class="interlock-diagram__node interlock-diagram__node--right"
+                >Typography</span
+              >
+              <span
+                class="interlock-diagram__node interlock-diagram__node--bottom"
+                >Color</span
+              >
+              <span
+                class="interlock-diagram__node interlock-diagram__node--left"
+                >Shape</span
+              >
+              <span class="interlock-diagram__hub">
+                <strong>8</strong>
+                <small>shared unit</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: one shared unit creates alignment -->
+      <section
+        class="slide foundation-slide foundation-slide--unit"
+        aria-labelledby="unit-title"
+      >
+        <div
+          class="slide-content foundation-slide__content foundation-slide__content--unit"
+        >
+          <article class="unit-story">
+            <header class="unit-story__header reveal">
+              <p class="eyebrow">The first spine</p>
+              <h2 id="unit-title">
+                <span>Spine 1 —</span>
+                <span>everything shares one unit</span>
+              </h2>
+              <p class="unit-story__lead">
+                The first thing that makes the foundations cohere is a single
+                shared unit. Pick one — the field has mostly settled on
+                <code>8</code> — and build everything as multiples of it.
+              </p>
+            </header>
+
+            <div
+              class="unit-grid reveal"
+              aria-label="Interface measurements aligned to a faint eight pixel grid"
+            >
+              <section class="unit-grid__sample">
+                <div
+                  class="unit-grid__visual unit-grid__visual--gap"
+                  aria-hidden="true"
+                >
+                  <span class="unit-grid__block"></span>
+                  <span class="unit-grid__gap"></span>
+                  <span class="unit-grid__block"></span>
+                </div>
+                <p><code>8px</code><strong>Gap</strong><small>1 × 8</small></p>
+              </section>
+              <section class="unit-grid__sample">
+                <div class="unit-grid__visual" aria-hidden="true">
+                  <span class="unit-grid__icon">+</span>
+                </div>
+                <p>
+                  <code>24px</code><strong>Icon</strong><small>3 × 8</small>
+                </p>
+              </section>
+              <section class="unit-grid__sample">
+                <div class="unit-grid__visual" aria-hidden="true">
+                  <span class="unit-grid__target"><span></span></span>
+                </div>
+                <p>
+                  <code>48px</code><strong>Tap target</strong
+                  ><small>6 × 8</small>
+                </p>
+              </section>
+              <section class="unit-grid__sample">
+                <div class="unit-grid__visual" aria-hidden="true">
+                  <span class="unit-grid__text">Text lands on the grid.</span>
+                </div>
+                <p>
+                  <code>24px</code><strong>Line-height</strong
+                  ><small>3 × 8</small>
+                </p>
+              </section>
+            </div>
+
+            <div class="unit-story__closing reveal">
+              <p>
+                Suddenly things line up that nobody explicitly aligned. Why
+                <code>8</code>, and why it works, is the whole next deck. For
+                now, notice this: when one number is the denominator, separate
+                decisions start agreeing with each other.
+              </p>
+              <p class="foundation-kicker">
+                Coming up next → Spacing &amp; the 8pt system.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 8: mathematical versus optical centering -->
+      <section
+        class="slide foundation-slide foundation-slide--perception"
+        aria-labelledby="perception-title"
+      >
+        <span
+          class="geo-ring geo-ring--top-right decorative"
+          aria-hidden="true"
+        ></span>
+        <div class="slide-content foundation-slide__content">
+          <p class="eyebrow reveal">Perception over formula</p>
+          <div class="foundation-perception-grid">
+            <div class="foundation-perception-grid__copy reveal">
+              <h2 id="perception-title">
+                Spine 2 — the math is only the start
+              </h2>
+              <p class="foundation-story-lead">
+                The second spine is the catch. The scale gets you ninety percent
+                of the way, and then your eye overrules it.
+              </p>
+              <p class="foundation-story-close">
+                Numbers that are equal can look unequal. Something centered by
+                the math can look slightly too low.
+              </p>
+              <blockquote class="foundation-formula">
+                A foundation isn't <code>apply the formula</code>. It's
+                <code>apply the formula, then trust your eye</code> where
+                perception disagrees.
+              </blockquote>
+              <p class="foundation-story-close">
+                Every topic this week has this tension. It's what separates
+                someone who follows an 8pt grid from someone who understands it.
+              </p>
+              <p class="foundation-kicker">
+                Hold onto this. It comes back in every deck.
+              </p>
+            </div>
+
+            <div class="perception-check reveal" data-perception-check>
+              <div class="perception-check__controls">
+                <button
+                  class="study-button"
+                  type="button"
+                  aria-pressed="false"
+                  data-perception-center
+                >
+                  Show the true center
+                </button>
+                <button
+                  class="study-button"
+                  type="button"
+                  aria-pressed="false"
+                  data-perception-optical
+                >
+                  Optically center it
+                </button>
+              </div>
+
+              <div
+                class="perception-check__stage"
+                aria-label="A right-pointing triangle inside a square"
+              >
+                <span
+                  class="perception-check__axis perception-check__axis--horizontal"
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class="perception-check__axis perception-check__axis--vertical"
+                  aria-hidden="true"
+                ></span>
+                <span class="perception-check__shape" aria-hidden="true"></span>
+                <span
+                  class="perception-check__center"
+                  aria-hidden="true"
+                ></span>
+              </div>
+
+              <p
+                class="perception-check__status"
+                data-perception-status
+                aria-live="polite"
+              >
+                Mathematically centered.
+              </p>
+              <p
+                class="perception-check__caption"
+                data-perception-caption
+                hidden
+              >
+                The math says centered. Your eye says no. Your eye wins.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: the sequence from foundations to tokens -->
+      <section
+        class="slide foundation-slide foundation-slide--roadmap"
+        aria-labelledby="roadmap-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div
+          class="slide-content foundation-slide__content foundation-slide__content--roadmap"
+        >
+          <p class="eyebrow reveal">The sequence matters</p>
+          <div class="foundation-roadmap-layout">
+            <div class="foundation-roadmap__copy reveal">
+              <h2 id="roadmap-title">Where this is going</h2>
+              <p class="foundation-story-lead">
+                Two days, one idea: learn the foundations as a system. Today is
+                space and type — the invisible, rhythm-setting layer you just
+                met. Next session is color, icons, and shape &amp; depth, with
+                accessibility running through all of them as a constraint. Only
+                after all that do we reach tokens — because you have to know
+                what the foundations are before it's worth naming how to encode
+                them.
+              </p>
+              <p class="foundation-kicker">
+                First the decisions. Then the vocabulary for them.
+              </p>
+            </div>
+
+            <ol
+              class="foundation-roadmap reveal"
+              aria-label="Roadmap from today's foundations to design tokens"
+            >
+              <li
+                class="foundation-roadmap__stop foundation-roadmap__stop--today"
+              >
+                <span>Today</span>
+                <strong>Space · Type</strong>
+              </li>
+              <li class="foundation-roadmap__connector" aria-hidden="true">
+                →
+              </li>
+              <li class="foundation-roadmap__stop">
+                <span>Next</span>
+                <strong>Color · Icons · Shape &amp; Depth</strong>
+              </li>
+              <li class="foundation-roadmap__connector" aria-hidden="true">
+                →
+              </li>
+              <li class="foundation-roadmap__stop">
+                <span>After</span>
+                <strong>Tokens</strong>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: two-question knowledge check using the stock quiz component -->
+      <section
+        class="slide foundation-slide foundation-slide--check"
+        aria-labelledby="check-title"
+      >
+        <span
+          class="geo-ring geo-ring--bottom-left decorative"
+          aria-hidden="true"
+        ></span>
+        <div
+          class="slide-content foundation-slide__content foundation-slide__content--check"
+        >
+          <p class="eyebrow reveal">Before you leave</p>
+          <h2 class="reveal" id="check-title">Quick check</h2>
+
+          <div class="foundation-check-grid">
+            <div class="reveal" data-quiz>
+              <fieldset>
+                <legend>
+                  In atomic design, where does the spacing inside a button live?
+                </legend>
+                <ul class="quiz-options">
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="sub-atomic-spacing" />
+                      It's an atom
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="sub-atomic-spacing" />
+                      It's a molecule
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input
+                        type="radio"
+                        name="sub-atomic-spacing"
+                        data-correct
+                      />
+                      Nowhere — it's below the atom
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="sub-atomic-spacing" />
+                      It's a template
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button class="study-button" type="button" data-quiz-check>
+                Check answer
+              </button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-answer hidden>
+                Right — that's the whole point. Spacing is sub-atomic; the
+                taxonomy skips it.
+              </div>
+            </div>
+
+            <div class="reveal" data-quiz>
+              <fieldset>
+                <legend>
+                  Why does the field build spacing on multiples of 8?
+                </legend>
+                <ul class="quiz-options">
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="shared-unit" />
+                      8 is an even number
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="shared-unit" data-correct />
+                      It's a common denominator that type, icons, and tap
+                      targets all share
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="shared-unit" />
+                      It's the biggest value that fits
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="shared-unit" />
+                      Tradition, no real reason
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button class="study-button" type="button" data-quiz-check>
+                Check answer
+              </button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-answer hidden>
+                Yes — 8 isn't magic as a number, it's magic as a shared unit.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

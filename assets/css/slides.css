@@ -1,0 +1,616 @@
+/* === Viewport-fitting slide foundation ===
+   Shared implementation of the frontend-slides viewport rules. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.deck-page {
+  position: relative;
+}
+
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg-primary);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    visibility var(--duration-normal) var(--ease-out);
+}
+
+.slide.is-active,
+.deck:not(.deck-ready) .slide:first-child {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100%, 76rem);
+  max-height: 100%;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-inline: auto;
+  overflow: hidden;
+  padding: var(--space-pad-y) var(--space-pad-x)
+    clamp(5rem, 13vh, 8rem);
+}
+
+.slide h1,
+.slide h2,
+.slide h3,
+.slide p {
+  max-width: 44rem;
+}
+
+.slide h1,
+.slide h2 {
+  margin-block-end: var(--space-xs);
+}
+
+.slide p:last-child {
+  margin-block-end: 0;
+}
+
+.slide ul:not(.quiz-options) {
+  display: grid;
+  max-width: 48rem;
+  gap: var(--space-xs);
+  margin: 0;
+  padding-inline-start: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.slide li::marker {
+  color: var(--color-accent);
+}
+
+.slide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.08rem, 0.15vw, 0.13rem);
+  text-transform: uppercase;
+}
+
+.slide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.content-box,
+.study-component {
+  max-width: min(90vw, 62rem);
+  max-height: min(68vh, 42rem);
+  overflow: hidden;
+}
+
+.content-box {
+  padding: var(--card-padding);
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+}
+
+/* === Cartesian drafting geometry === */
+.geo-ring {
+  position: absolute;
+  z-index: 0;
+  width: clamp(18rem, 42vw, 42rem);
+  aspect-ratio: 1;
+  border: var(--line-hairline);
+  border-radius: var(--radius-circle);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.geo-ring::before {
+  position: absolute;
+  inset: 15%;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-circle);
+  content: "";
+}
+
+.geo-ring--top-right {
+  top: clamp(-14rem, -14vw, -5rem);
+  right: clamp(-12rem, -12vw, -4rem);
+}
+
+.geo-ring--bottom-left {
+  bottom: clamp(-15rem, -16vw, -6rem);
+  left: clamp(-12rem, -12vw, -4rem);
+}
+
+.drafting-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(2rem, 8vw, 8rem);
+  width: 1px;
+  background: var(--color-line);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* === Entrance motion === */
+.reveal {
+  opacity: 0;
+  transform: translateY(clamp(0.75rem, 2vw, 1.8rem));
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.slide.is-active .reveal,
+.deck:not(.deck-ready) .slide:first-child .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide.is-active .reveal:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.slide.is-active .reveal:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.slide.is-active .reveal:nth-child(4) {
+  transition-delay: 260ms;
+}
+
+/* === Shared deck chrome === */
+.deck-home-link {
+  position: fixed;
+  top: clamp(0.7rem, 2vh, 1.15rem);
+  left: 0;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.35rem, 0.7vw, 0.55rem);
+  padding:
+    clamp(0.3rem, 0.7vh, 0.45rem) clamp(0.45rem, 1vw, 0.75rem)
+    clamp(0.3rem, 0.7vh, 0.45rem) 0;
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  font-weight: 500;
+  letter-spacing: clamp(0.055rem, 0.1vw, 0.08rem);
+  line-height: 1;
+  opacity: 0.72;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    color var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.deck-home-link__line {
+  width: clamp(0.8rem, 1.6vw, 1.35rem);
+  height: 1px;
+  background: currentColor;
+  transition: width var(--duration-fast) ease;
+}
+
+.deck-home-link:hover,
+.deck-home-link:focus-visible {
+  color: var(--color-text-primary);
+  opacity: 1;
+}
+
+.deck-home-link:hover .deck-home-link__line,
+.deck-home-link:focus-visible .deck-home-link__line {
+  width: clamp(1.1rem, 2.3vw, 1.8rem);
+}
+
+.deck-progress {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.deck-progress__fill {
+  width: 0;
+  height: 100%;
+  background: var(--color-text-primary);
+  transform-origin: left center;
+  transition: width var(--duration-fast) ease;
+}
+
+.deck-controls {
+  position: fixed;
+  bottom: var(--space-pad-y);
+  left: var(--space-pad-x);
+  z-index: 20;
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.deck-button,
+.study-button {
+  display: inline-grid;
+  min-height: var(--control-size);
+  place-items: center;
+  border: var(--line-hairline);
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.deck-button {
+  width: var(--control-size);
+  padding: 0;
+}
+
+.study-button {
+  width: fit-content;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--type-label);
+  font-weight: 500;
+  letter-spacing: clamp(0.08rem, 0.15vw, 0.13rem);
+  text-transform: uppercase;
+}
+
+.deck-button:hover:not(:disabled),
+.deck-button:focus-visible,
+.study-button:hover,
+.study-button:focus-visible {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+}
+
+.deck-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.deck-counter {
+  position: fixed;
+  right: var(--space-pad-x);
+  bottom: var(--space-pad-y);
+  z-index: 20;
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  letter-spacing: clamp(0.08rem, 0.15vw, 0.13rem);
+}
+
+.deck-dots {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.75rem, 2vw, 2rem);
+  z-index: 20;
+  display: grid;
+  gap: var(--space-xs);
+  transform: translateY(-50%);
+}
+
+.deck-dot {
+  width: clamp(0.45rem, 0.7vw, 0.5rem);
+  height: clamp(0.45rem, 0.7vw, 0.5rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-circle);
+  background: var(--color-line);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.deck-dot[aria-current="step"] {
+  background: var(--color-text-primary);
+  transform: scale(1.3);
+}
+
+/* === Multiple-choice quiz === */
+[data-quiz] {
+  width: min(100%, 48rem);
+  padding: var(--card-padding);
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+}
+
+[data-quiz] fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-sm);
+  padding: 0;
+  border: 0;
+}
+
+[data-quiz] legend {
+  margin-block-end: var(--space-sm);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  line-height: 1.1;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-option {
+  position: relative;
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  padding-block: var(--space-xs);
+  border-bottom: var(--line-hairline);
+  cursor: pointer;
+}
+
+.quiz-option:first-child {
+  border-top: var(--line-hairline);
+}
+
+.quiz-option input {
+  accent-color: var(--color-text-primary);
+}
+
+.quiz-option.is-correct::after,
+.quiz-option.is-incorrect::after {
+  margin-left: auto;
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.06rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.quiz-option.is-correct::after {
+  content: "Correct answer";
+}
+
+.quiz-option.is-incorrect::after {
+  content: "Your choice";
+}
+
+.quiz-feedback {
+  margin-block: var(--space-sm) 0;
+  padding-block-start: var(--space-sm);
+  border-top: var(--line-hairline);
+}
+
+.quiz-feedback p {
+  margin-block-end: 0;
+}
+
+/* === Flip flashcard === */
+[data-flashcard] {
+  position: relative;
+  width: min(100%, 44rem);
+  min-height: clamp(14rem, 38vh, 22rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-none);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  perspective: 70rem;
+  text-align: left;
+}
+
+.flashcard-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+[data-flashcard][aria-pressed="true"] .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--card-padding);
+  border: var(--line-hairline);
+  backface-visibility: hidden;
+}
+
+.flashcard-heading {
+  display: block;
+  margin-block: auto;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h2);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.flashcard-face--front {
+  background: var(--color-white-overlay);
+}
+
+.flashcard-face--back {
+  background: var(--color-bg-secondary);
+  transform: rotateY(180deg);
+}
+
+.flashcard-hint {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.08rem, 0.15vw, 0.13rem);
+  text-transform: uppercase;
+}
+
+/* === Collapsible explanation === */
+[data-collapse] {
+  width: min(100%, 48rem);
+  border-block: var(--line-hairline);
+}
+
+[data-collapse-toggle] {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-sm) 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  text-align: left;
+}
+
+[data-collapse-toggle]::after {
+  color: var(--color-accent);
+  content: "+";
+  font-family: var(--font-body);
+}
+
+[data-collapse-toggle][aria-expanded="true"]::after {
+  content: "−";
+}
+
+[data-collapse-content] {
+  padding-block: 0 var(--space-sm);
+}
+
+/* === Tabbed examples === */
+[data-tabs] {
+  width: min(100%, 56rem);
+}
+
+.tab-list {
+  display: flex;
+  gap: var(--space-sm);
+  border-bottom: var(--line-hairline);
+}
+
+[data-tab] {
+  padding: var(--space-xs) 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+  font-size: var(--type-label);
+  font-weight: 500;
+  letter-spacing: clamp(0.08rem, 0.15vw, 0.13rem);
+  text-transform: uppercase;
+}
+
+[data-tab][aria-selected="true"] {
+  border-bottom-color: var(--color-text-primary);
+  color: var(--color-text-primary);
+}
+
+[data-tab-panel] {
+  padding-block-start: var(--space-sm);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* === Responsive height safeguards required by frontend-slides === */
+@media (max-height: 700px) {
+  :root {
+    --space-pad-y: clamp(0.75rem, 3vh, 2rem);
+    --space-pad-x: clamp(0.75rem, 3vw, 2.5rem);
+    --type-h1: clamp(1.8rem, 4.5vw, 3rem);
+    --type-h2: clamp(1.4rem, 3vw, 2rem);
+  }
+
+  .slide-content {
+    padding-bottom: clamp(4.25rem, 12vh, 6rem);
+  }
+}
+
+@media (max-height: 600px) {
+  :root {
+    --space-pad-y: clamp(0.5rem, 2.5vh, 1.5rem);
+    --space-sm: clamp(0.4rem, 1.5vh, 0.75rem);
+    --type-h1: clamp(1.5rem, 4vw, 2.25rem);
+    --type-h2: clamp(1.2rem, 3vw, 1.65rem);
+    --type-body: clamp(0.72rem, 1.1vw, 0.9rem);
+  }
+
+  .deck-dots,
+  .decorative {
+    display: none;
+  }
+}
+
+@media (max-height: 500px) {
+  :root {
+    --space-pad-y: clamp(0.4rem, 2vh, 1rem);
+    --type-h1: clamp(1.25rem, 3.5vw, 1.75rem);
+    --type-h2: clamp(1rem, 2.5vw, 1.35rem);
+    --type-body: clamp(0.66rem, 1vw, 0.8rem);
+  }
+
+  .slide-content {
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-width: 600px), (max-aspect-ratio: 4 / 3) {
+  .slide-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .slide-grid > :last-child {
+    max-height: min(42vh, 19rem);
+  }
+
+  .deck-dots {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .reveal,
+  .flashcard-inner {
+    transition-duration: 0.01ms !important;
+  }
+}

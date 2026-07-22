@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A reference deck for the Systems in UI static slide foundation."
+    >
+    <title>Getting started — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page">
+    <main class="deck" data-deck data-deck-title="Getting started" data-home-href="../../">
+      <!-- Slide 1: title -->
+      <section class="slide" aria-labelledby="slide-title">
+        <span class="geo-ring geo-ring--top-right decorative" aria-hidden="true"></span>
+        <div class="slide-content">
+          <p class="eyebrow reveal">Foundation reference</p>
+          <h1 class="reveal" id="slide-title">Getting started</h1>
+          <p class="reveal">
+            A four-slide tour of the shared deck engine and interactive study components.
+          </p>
+          <div class="slide-meta reveal">
+            <span>Use ← → or space</span>
+            <span>Share any #/N route</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: normal content -->
+      <section class="slide" aria-labelledby="content-title">
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content">
+          <p class="eyebrow reveal">Authoring model</p>
+          <div class="slide-grid">
+            <div>
+              <h2 class="reveal" id="content-title">One section, one idea</h2>
+              <p class="reveal">
+                Each slide is a semantic section. Shared styles keep it inside the
+                viewport; shared JavaScript handles navigation and routes.
+              </p>
+            </div>
+            <div class="content-box reveal">
+              <ul>
+                <li>Write content in plain HTML.</li>
+                <li>Add no deck-specific JavaScript.</li>
+                <li>Keep the composition sparse and focused.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: quiz component -->
+      <section class="slide" aria-labelledby="quiz-slide-title">
+        <span class="geo-ring geo-ring--bottom-left decorative" aria-hidden="true"></span>
+        <div class="slide-content">
+          <p class="eyebrow reveal">Knowledge check</p>
+          <h2 class="reveal" id="quiz-slide-title">Try the quiz contract</h2>
+          <div class="reveal" data-quiz>
+            <fieldset>
+              <legend>What makes a slide linkable?</legend>
+              <ul class="quiz-options">
+                <li>
+                  <label class="quiz-option">
+                    <input type="radio" name="routing-demo">
+                    A build-time router
+                  </label>
+                </li>
+                <li>
+                  <label class="quiz-option">
+                    <input type="radio" name="routing-demo" data-correct>
+                    Its #/N hash route
+                  </label>
+                </li>
+                <li>
+                  <label class="quiz-option">
+                    <input type="radio" name="routing-demo">
+                    A server-side session
+                  </label>
+                </li>
+              </ul>
+            </fieldset>
+            <button class="study-button" type="button" data-quiz-check>
+              Check answer
+            </button>
+            <div class="quiz-feedback" data-quiz-feedback hidden></div>
+            <div class="quiz-feedback" data-quiz-answer hidden>
+              The hash stores the current one-based slide number, so refreshes and
+              copied links return to the same slide.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: flashcard component -->
+      <section class="slide" aria-labelledby="flashcard-slide-title">
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content">
+          <p class="eyebrow reveal">Recall prompt</p>
+          <h2 class="reveal" id="flashcard-slide-title">Flip the flashcard</h2>
+          <button class="reveal" type="button" data-flashcard>
+            <span class="flashcard-inner">
+              <span class="flashcard-face flashcard-face--front" data-flashcard-front>
+                <span class="eyebrow">Front</span>
+                <span class="flashcard-heading">What does a deck page need to initialize?</span>
+                <span class="flashcard-hint">Select to reveal</span>
+              </span>
+              <span class="flashcard-face flashcard-face--back" data-flashcard-back>
+                <span class="eyebrow">Back</span>
+                <span class="flashcard-heading">Only shared CSS, shared JS, and .slide sections.</span>
+                <span class="flashcard-hint">Select to return</span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

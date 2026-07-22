@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Replace with a short deck description.">
+    <title>Deck title — Systems in UI</title>
+
+    <!-- These paths are correct for deck-template/. After copying this file to
+         decks/<slug>/, change each ../assets path below to ../../assets. -->
+    <link rel="stylesheet" href="../assets/css/theme.css">
+    <link rel="stylesheet" href="../assets/css/slides.css">
+    <script src="../assets/js/deck.js" defer></script>
+    <script src="../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page">
+    <!-- Update data-deck-title; deck.js initializes this element automatically.
+         Keep data-home-href pointed at the site homepage. -->
+    <main class="deck" data-deck data-deck-title="Deck title" data-home-href="../">
+      <!-- Title slide: one heading, one subtitle, optional short metadata. -->
+      <section class="slide" aria-labelledby="template-title">
+        <span class="geo-ring geo-ring--top-right decorative" aria-hidden="true"></span>
+        <div class="slide-content">
+          <p class="eyebrow reveal">Topic label</p>
+          <h1 class="reveal" id="template-title">Deck title</h1>
+          <p class="reveal">One-sentence description.</p>
+        </div>
+      </section>
+
+      <!-- Normal content slide: keep to one idea and 4–6 bullets at most. -->
+      <section class="slide" aria-labelledby="template-content-title">
+        <div class="slide-content">
+          <p class="eyebrow reveal">Section label</p>
+          <h2 class="reveal" id="template-content-title">Slide title</h2>
+          <!-- Add a short paragraph, list, diagram, or compact two-column layout. -->
+        </div>
+      </section>
+
+      <!-- Quiz slide. The correct radio receives data-correct. -->
+      <section class="slide" aria-labelledby="template-quiz-title">
+        <div class="slide-content">
+          <p class="eyebrow reveal">Knowledge check</p>
+          <h2 class="reveal" id="template-quiz-title">Quiz title</h2>
+          <!-- Paste the QUIZ contract documented at the top of components.js here. -->
+        </div>
+      </section>
+
+      <!-- Flashcard slide. Front and back live inside one data-flashcard button. -->
+      <section class="slide" aria-labelledby="template-card-title">
+        <div class="slide-content">
+          <p class="eyebrow reveal">Recall prompt</p>
+          <h2 class="reveal" id="template-card-title">Flashcard title</h2>
+          <!-- Paste the FLASHCARD contract documented in components.js here. -->
+        </div>
+      </section>
+
+      <!-- components.js also documents optional data-collapse and data-tabs markup. -->
+    </main>
+  </body>
+</html>

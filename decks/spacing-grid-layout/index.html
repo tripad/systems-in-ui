@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Space, grid, and layout foundations for calm, coherent interface design."
+    >
+    <title>Space, Grid &amp; Layout — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./spacing-grid-layout.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./spacing-grid-layout.js" defer></script>
+  </head>
+  <body class="deck-page sgl-deck">
+    <main class="deck" data-deck data-deck-title="Space, Grid &amp; Layout" data-home-href="../../">
+      <!-- Slide 1: title -->
+      <section class="slide sgl-slide sgl-slide--title" aria-labelledby="sgl-title">
+        <span class="sgl-title-grid decorative" aria-hidden="true"></span>
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">Day 3 · Foundations</p>
+          <h1 class="reveal" id="sgl-title">Space, Grid &amp; Layout</h1>
+          <p class="sgl-slide__subtitle reveal">The skeleton every screen hangs on</p>
+          <p class="sgl-slide__hook reveal">
+            The most invisible foundation — and the one that decides whether a screen feels calm or chaotic.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: arbitrary gaps compared with one shared spacing scale -->
+      <section class="slide sgl-slide sgl-slide--mess" aria-labelledby="sgl-mess-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">Consistency you can feel</p>
+          <div class="sgl-study-grid">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-mess-title">A tour of the mess</h2>
+              <p class="sgl-story-lead">
+                Here's a card built the way most first drafts get built — every gap chosen by eye. <code>13px</code> here, <code>17px</code> there, <code>22px</code> below, <code>9px</code> inside.
+              </p>
+              <div class="sgl-contrast" aria-label="Ad-hoc spacing compared with systematized spacing">
+                <p><code>13 · 17 · 22 · 9</code><span>Unrelated choices</span></p>
+                <p><code>8 · 16 · 24</code><span>Shared scale</span></p>
+              </div>
+              <p class="sgl-story-close">
+                The noise comes from disagreement. One shared scale makes the same content feel quiet.
+              </p>
+              <p class="sgl-kicker">The difference isn't taste. It's a system.</p>
+            </div>
+
+            <div class="spacing-mess reveal" data-spacing-mess>
+              <div class="spacing-mess__toggle" role="group" aria-label="Card spacing mode">
+                <button class="spacing-mess__option" type="button" aria-pressed="true" data-spacing-mess-mode="adhoc">
+                  Ad-hoc
+                </button>
+                <button class="spacing-mess__option" type="button" aria-pressed="false" data-spacing-mess-mode="system">
+                  Systematized
+                </button>
+              </div>
+
+              <article class="spacing-mess__card" aria-label="The same article card with changing spacing">
+                <div class="spacing-mess__meta">
+                  <span>Layout note</span>
+                  <span>4 min</span>
+                </div>
+                <div class="spacing-mess__body">
+                  <span class="spacing-mess__marker spacing-mess__marker--one" aria-hidden="true">
+                    <span class="spacing-mess__value spacing-mess__value--adhoc">13</span>
+                    <span class="spacing-mess__value spacing-mess__value--system">16</span>
+                  </span>
+                  <div class="spacing-mess__title-row">
+                    <h3>Make the page feel settled</h3>
+                    <span class="spacing-mess__marker spacing-mess__marker--copy" aria-hidden="true">
+                      <span class="spacing-mess__value spacing-mess__value--adhoc">9</span>
+                      <span class="spacing-mess__value spacing-mess__value--system">8</span>
+                    </span>
+                  </div>
+                  <p>Use a small set of repeatable gaps so every relationship speaks the same language.</p>
+                </div>
+                <div class="spacing-mess__footer">
+                  <span class="spacing-mess__marker spacing-mess__marker--two" aria-hidden="true">
+                    <span class="spacing-mess__value spacing-mess__value--adhoc">22</span>
+                    <span class="spacing-mess__value spacing-mess__value--system">24</span>
+                  </span>
+                  <span class="spacing-mess__author" aria-hidden="true"></span>
+                  <span>Systems practice</span>
+                  <span class="spacing-mess__action">Read</span>
+                </div>
+
+                <div class="spacing-mess__inspector" aria-hidden="true">
+                  <p class="spacing-mess__inspector-title">
+                    <span class="spacing-mess__crosshair"></span>
+                    Spacing inspector
+                  </p>
+                  <dl class="spacing-mess__metrics">
+                    <div class="spacing-mess__metric spacing-mess__metric--inset">
+                      <dt>Card inset</dt>
+                      <dd>
+                        <code>
+                          <span class="spacing-mess__value--adhoc">17px</span>
+                          <span class="spacing-mess__value--system">16px</span>
+                        </code>
+                        <small>
+                          <span class="spacing-mess__value--adhoc">off-scale</span>
+                          <span class="spacing-mess__value--system">2 × 8</span>
+                        </small>
+                        <span class="spacing-mess__metric-bar"></span>
+                      </dd>
+                    </div>
+                    <div class="spacing-mess__metric spacing-mess__metric--header">
+                      <dt>Header gap</dt>
+                      <dd>
+                        <code>
+                          <span class="spacing-mess__value--adhoc">13px</span>
+                          <span class="spacing-mess__value--system">16px</span>
+                        </code>
+                        <small>
+                          <span class="spacing-mess__value--adhoc">off-scale</span>
+                          <span class="spacing-mess__value--system">2 × 8</span>
+                        </small>
+                        <span class="spacing-mess__metric-bar"></span>
+                      </dd>
+                    </div>
+                    <div class="spacing-mess__metric spacing-mess__metric--copy">
+                      <dt>Title gap</dt>
+                      <dd>
+                        <code>
+                          <span class="spacing-mess__value--adhoc">9px</span>
+                          <span class="spacing-mess__value--system">8px</span>
+                        </code>
+                        <small>
+                          <span class="spacing-mess__value--adhoc">off-scale</span>
+                          <span class="spacing-mess__value--system">1 × 8</span>
+                        </small>
+                        <span class="spacing-mess__metric-bar"></span>
+                      </dd>
+                    </div>
+                    <div class="spacing-mess__metric spacing-mess__metric--footer">
+                      <dt>Footer gap</dt>
+                      <dd>
+                        <code>
+                          <span class="spacing-mess__value--adhoc">22px</span>
+                          <span class="spacing-mess__value--system">24px</span>
+                        </code>
+                        <small>
+                          <span class="spacing-mess__value--adhoc">off-scale</span>
+                          <span class="spacing-mess__value--system">3 × 8</span>
+                        </small>
+                        <span class="spacing-mess__metric-bar"></span>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+
+              <p class="spacing-mess__readout" aria-live="polite" data-spacing-mess-readout>
+                Inspector: four relationships, four unrelated values.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: proximity changes the form's grouping -->
+      <section class="slide sgl-slide sgl-slide--proximity" aria-labelledby="sgl-proximity-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">Proximity before polish</p>
+          <div class="sgl-study-grid">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-proximity-title">Spacing isn't decoration. It's grouping.</h2>
+              <p class="sgl-story-lead">
+                Space tells the eye what belongs together. Proximity groups things whether you mean to or not.
+              </p>
+              <dl class="sgl-glossary" aria-label="How proximity changes grouping">
+                <div><dt>Close</dt><dd>Things read as one group.</dd></div>
+                <div><dt>Far apart</dt><dd>Things read as separate groups.</dd></div>
+              </dl>
+              <blockquote class="sgl-formula">
+                <span class="sgl-formula__measure"><code>4px</code><span>label → input</span></span>
+                <span class="sgl-formula__measure"><code>24px</code><span>field → next field</span></span>
+                <span class="sgl-formula__meaning">“These two go together. That one's next.”</span>
+              </blockquote>
+              <p class="sgl-story-close">
+                Get proximity wrong and no amount of polish makes the form readable.
+              </p>
+              <p class="sgl-kicker">Spacing is how a layout says what relates to what.</p>
+            </div>
+
+            <div class="spacing-proximity reveal" data-spacing-proximity>
+              <div class="spacing-proximity__toggle" role="group" aria-label="Form grouping mode">
+                <button class="spacing-proximity__option" type="button" aria-pressed="true" data-spacing-proximity-mode="even">
+                  Even spacing
+                </button>
+                <button class="spacing-proximity__option" type="button" aria-pressed="false" data-spacing-proximity-mode="grouped">
+                  Grouped spacing
+                </button>
+              </div>
+
+              <form class="spacing-proximity__form" aria-label="Example contact form">
+                <label class="spacing-proximity__field">
+                  <span>Name</span>
+                  <input type="text" value="Ari Rao" readonly>
+                </label>
+                <label class="spacing-proximity__field">
+                  <span>Email</span>
+                  <input type="email" value="ari@example.com" readonly>
+                </label>
+                <label class="spacing-proximity__field">
+                  <span>Role</span>
+                  <input type="text" value="Product designer" readonly>
+                </label>
+              </form>
+
+              <div class="spacing-proximity__legend" aria-live="polite">
+                <span class="spacing-proximity__gap-key spacing-proximity__gap-key--inside">
+                  <span>Inside a pair</span>
+                  <strong data-spacing-proximity-inside>12px</strong>
+                </span>
+                <span class="spacing-proximity__gap-key spacing-proximity__gap-key--between">
+                  <span>Between pairs</span>
+                  <strong data-spacing-proximity-between>12px</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: one fixed spacing scale -->
+      <section class="slide sgl-slide sgl-slide--scale" aria-labelledby="sgl-scale-title">
+        <div class="slide-content sgl-slide__content sgl-slide__content--scale">
+          <article class="sgl-scale-story">
+            <header class="sgl-scale-story__header reveal">
+              <p class="eyebrow">Constraint creates rhythm</p>
+              <h2 id="sgl-scale-title">Stop picking numbers. Pick a scale.</h2>
+              <p class="sgl-story-lead">
+                Decide your spacing values once, up front, as a short fixed set. Then every gap on every screen comes from that set—no more choosing <code>13px</code> versus <code>14px</code> in the moment.
+              </p>
+            </header>
+
+            <figure class="spacing-scale reveal" aria-labelledby="spacing-scale-caption">
+              <div class="spacing-scale__plot" role="img" aria-label="Spacing bars growing from 4 to 64 pixels">
+                <div class="spacing-scale__row spacing-scale__row--4"><code>4px</code><span class="spacing-scale__bar"></span><small>micro</small></div>
+                <div class="spacing-scale__row spacing-scale__row--8"><code>8px</code><span class="spacing-scale__bar"></span><small>tight interior</small></div>
+                <div class="spacing-scale__row spacing-scale__row--12"><code>12px</code><span class="spacing-scale__bar"></span><small>compact control</small></div>
+                <div class="spacing-scale__row spacing-scale__row--16"><code>16px</code><span class="spacing-scale__bar"></span><small>component</small></div>
+                <div class="spacing-scale__row spacing-scale__row--24"><code>24px</code><span class="spacing-scale__bar"></span><small>group</small></div>
+                <div class="spacing-scale__row spacing-scale__row--32"><code>32px</code><span class="spacing-scale__bar"></span><small>large group</small></div>
+                <div class="spacing-scale__row spacing-scale__row--48"><code>48px</code><span class="spacing-scale__bar"></span><small>section</small></div>
+                <div class="spacing-scale__row spacing-scale__row--64"><code>64px</code><span class="spacing-scale__bar"></span><small>major section</small></div>
+              </div>
+              <figcaption id="spacing-scale-caption">One vocabulary, from tight interiors to whole sections.</figcaption>
+            </figure>
+
+            <div class="sgl-scale-story__closing reveal">
+              <p class="sgl-story-close">
+                Small steps handle tight interiors; big jumps separate sections. The constraint is the point: fewer choices, more consistency, and alignment that emerges because every gap shares the same vocabulary.
+              </p>
+              <p class="sgl-kicker">A scale turns a thousand tiny decisions into one decision made once.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 5: an eight-point unit aligns otherwise separate decisions -->
+      <section class="slide sgl-slide sgl-slide--eight" aria-labelledby="sgl-eight-title">
+        <div class="slide-content sgl-slide__content sgl-slide__content--eight">
+          <article class="sgl-eight-story">
+            <header class="sgl-eight-story__header reveal">
+              <div>
+                <p class="eyebrow">One common denominator</p>
+                <h2 id="sgl-eight-title">Why 8, actually</h2>
+                <p class="sgl-story-lead">
+                  Why keep landing on <code>8</code>? Divisibility. One number produces a useful scale and gives separate interface systems a shared denominator.
+                </p>
+              </div>
+
+              <dl class="sgl-eight-facts" aria-label="Three reasons for an eight point unit">
+                <div><dt>Scale</dt><dd><code>8 · 16 · 24 · 32</code>; halve to <code>4</code>.</dd></div>
+                <div><dt>Pixels</dt><dd>Whole values avoid blurry half-pixels.</dd></div>
+                <div><dt>Agreement</dt><dd><code>24px</code> icon · <code>48px</code> target · <code>16px</code> line-height.</dd></div>
+              </dl>
+            </header>
+
+            <div class="eight-snap reveal" data-eight-snap>
+              <div class="eight-snap__controls">
+                <button class="eight-snap__toggle" type="button" aria-pressed="true" data-eight-grid-toggle>
+                  <span class="eight-snap__toggle-mark" aria-hidden="true"></span>
+                  Show 8px grid
+                </button>
+                <button class="eight-snap__toggle" type="button" aria-pressed="false" data-eight-snap-toggle>
+                  <span class="eight-snap__toggle-mark" aria-hidden="true"></span>
+                  Snap to 8pt
+                </button>
+              </div>
+
+              <div class="eight-snap__stage is-grid-visible" data-eight-stage>
+                <div class="eight-snap__row">
+                  <article class="eight-snap__card eight-snap__card--wide">
+                    <span class="eight-snap__card-line"></span>
+                    <span class="eight-snap__card-line eight-snap__card-line--short"></span>
+                  </article>
+                  <article class="eight-snap__card eight-snap__card--small">
+                    <span class="eight-snap__card-line"></span>
+                    <span class="eight-snap__card-line eight-snap__card-line--short"></span>
+                  </article>
+                  <span class="eight-snap__icon" aria-label="24 pixel icon">+</span>
+                  <span class="eight-snap__button">Continue</span>
+                </div>
+              </div>
+
+              <div class="eight-snap__readout" aria-live="polite">
+                <span data-eight-gap-readout>Gap 13px</span>
+                <span data-eight-icon-readout>Icon 21px</span>
+                <span data-eight-target-readout>Target 43px</span>
+                <span data-eight-card-readout>Card 75px</span>
+              </div>
+              <p class="eight-snap__caption" data-eight-caption hidden>
+                Nobody aligned these on purpose. One shared unit did it for them.
+              </p>
+            </div>
+
+            <div class="sgl-eight-story__closing reveal">
+              <p>Pick <code>8</code> and separate systems start agreeing.</p>
+              <p class="sgl-kicker">8 isn't magic as a number. It's magic as a common denominator.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 6: a four-point half-step keeps dense interiors on-grid -->
+      <section class="slide sgl-slide sgl-slide--halfstep" aria-labelledby="sgl-halfstep-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">Density without drift</p>
+          <div class="sgl-study-grid">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-halfstep-title">8 by default, 4 when it's tight</h2>
+              <p class="sgl-story-lead">
+                <code>8px</code> is your default step — but sometimes it's too coarse. Inside a dense table cell, between an icon and its label, in a compact toolbar, <code>8px</code> leaves too much air.
+              </p>
+              <div class="sgl-contrast" aria-label="Default and half-step spacing roles">
+                <p><code>8px</code><span>Default step</span></p>
+                <p><code>4px</code><span>Tight interiors</span></p>
+              </div>
+              <p class="sgl-story-close">
+                That's what <code>4px</code> is for: a half-step for tight interiors. The rule isn't “use 4 everywhere,” it's “8 by default, 4 when density forces it, and never the numbers in between.” <code>4px</code> keeps you on the grid at double resolution instead of falling back to arbitrary values like <code>5px</code> or <code>6px</code>.
+              </p>
+              <p class="sgl-kicker">4 is a half-step, not a free-for-all.</p>
+            </div>
+
+            <div class="half-step reveal" data-half-step>
+              <div class="half-step__toggle" role="group" aria-label="Compact component spacing mode">
+                <button class="half-step__option" type="button" aria-pressed="true" data-half-step-mode="eight">
+                  8pt only
+                </button>
+                <button class="half-step__option" type="button" aria-pressed="false" data-half-step-mode="four">
+                  Allow 4pt
+                </button>
+              </div>
+
+              <div class="half-step__stage">
+                <div class="half-step__measure half-step__measure--inset" aria-hidden="true">
+                  <span></span><code data-half-step-inset-overlay>8px</code><span></span>
+                </div>
+                <div class="half-step__measure half-step__measure--gap" aria-hidden="true">
+                  <span></span><code data-half-step-gap-overlay>8px</code><span></span>
+                </div>
+                <article class="half-step__row" aria-label="Compact pending reviews row">
+                  <span class="half-step__icon" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span class="half-step__label">
+                    <strong>Pending reviews</strong>
+                    <small>Updated moments ago</small>
+                  </span>
+                  <span class="half-step__count">12</span>
+                  <span class="half-step__arrow" aria-hidden="true">→</span>
+                </article>
+              </div>
+
+              <dl class="half-step__readout" aria-live="polite">
+                <div><dt>Row inset</dt><dd><code data-half-step-inset>8px</code></dd></div>
+                <div><dt>Icon gap</dt><dd><code data-half-step-gap>8px</code></dd></div>
+                <div><dt>Grid status</dt><dd data-half-step-status>Base step</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: padding, margin, and gap annotated on one component -->
+      <section class="slide sgl-slide sgl-slide--inside-between" aria-labelledby="sgl-inside-between-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">An anatomy of space</p>
+          <div class="sgl-study-grid sgl-study-grid--anatomy">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-inside-between-title">Inside a thing, or between things?</h2>
+              <p class="sgl-story-lead">
+                Space shows up in three roles, and mixing them up is where layouts quietly break.
+              </p>
+              <dl class="sgl-glossary" aria-label="The three roles of spacing">
+                <div><dt>Padding</dt><dd>Space inside an element — between a button's edge and its label.</dd></div>
+                <div><dt>Margin</dt><dd>Space pushed outward from an element.</dd></div>
+                <div><dt>Gap</dt><dd>Space between siblings in a row or stack.</dd></div>
+              </dl>
+              <p class="sgl-story-close">
+                The distinction that matters to the eye: space inside a thing versus space between things. Padding holds one component together; gap holds a group together. Back on the grouping slide, “this label belongs to this input” was just a small gap inside the pair and a bigger gap between pairs — same scale, different job.
+              </p>
+              <p class="sgl-kicker">Inside vs between is the decision the eye reads.</p>
+            </div>
+
+            <div class="inside-between reveal" data-inside-between>
+              <div class="inside-between__legend" aria-label="Highlight a spacing role">
+                <button class="inside-between__key inside-between__key--padding" type="button" aria-pressed="false" data-inside-toggle="padding">
+                  <span aria-hidden="true"></span>Padding
+                </button>
+                <button class="inside-between__key inside-between__key--margin" type="button" aria-pressed="false" data-inside-toggle="margin">
+                  <span aria-hidden="true"></span>Margin
+                </button>
+                <button class="inside-between__key inside-between__key--gap" type="button" aria-pressed="false" data-inside-toggle="gap">
+                  <span aria-hidden="true"></span>Gap
+                </button>
+              </div>
+
+              <div class="inside-between__stage">
+                <div class="inside-between__margin-zone" aria-label="Example card with annotated spacing">
+                  <span class="inside-between__margin-band inside-between__margin-band--top" aria-hidden="true"></span>
+                  <span class="inside-between__margin-band inside-between__margin-band--right" aria-hidden="true"></span>
+                  <span class="inside-between__margin-band inside-between__margin-band--bottom" aria-hidden="true"></span>
+                  <span class="inside-between__margin-band inside-between__margin-band--left" aria-hidden="true"></span>
+                  <article class="inside-between__card">
+                    <span class="inside-between__padding-band inside-between__padding-band--top" aria-hidden="true"></span>
+                    <span class="inside-between__padding-band inside-between__padding-band--right" aria-hidden="true"></span>
+                    <span class="inside-between__padding-band inside-between__padding-band--bottom" aria-hidden="true"></span>
+                    <span class="inside-between__padding-band inside-between__padding-band--left" aria-hidden="true"></span>
+                    <div class="inside-between__content">
+                      <p class="inside-between__overline">Workspace</p>
+                      <span class="inside-between__gap" aria-hidden="true"><code>8px</code></span>
+                      <h3>Quarterly planning</h3>
+                      <span class="inside-between__gap" aria-hidden="true"><code>16px</code></span>
+                      <p>Goals, milestones, and owners for the next release.</p>
+                      <span class="inside-between__gap inside-between__gap--large" aria-hidden="true"><code>24px</code></span>
+                      <button type="button">Open project</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <p class="inside-between__readout" aria-live="polite" data-inside-readout>
+                Hover, focus, or select a label to trace that space through the component.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: equal mathematical spacing compared with an optical nudge -->
+      <section class="slide sgl-slide sgl-slide--optical" aria-labelledby="sgl-optical-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">Math, then perception</p>
+          <div class="sgl-study-grid">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-optical-title">When the ruler lies</h2>
+              <p class="sgl-story-lead">
+                The math gets you most of the way, then your eye overrules it. Spacing is full of this. Put an icon <code>8px</code> from a word and it can look farther apart than two words <code>8px</code> apart, because the icon carries different visual weight.
+              </p>
+              <blockquote class="sgl-formula sgl-formula--optical">
+                <span class="sgl-formula__measure"><code>8px</code><span>mathematically equal</span></span>
+                <span class="sgl-formula__measure"><code>6px</code><span>optically balanced</span></span>
+                <span class="sgl-formula__meaning">A documented exception, not a new scale.</span>
+              </blockquote>
+              <p class="sgl-story-close">
+                A button with a leading icon usually needs the gap on the icon side trimmed a touch. Equal on the ruler, unequal to the eye. The fix isn't a new rule — it's permission to nudge a value off the scale when perception disagrees, and to write down why you did.
+              </p>
+              <p class="sgl-kicker">Measure first. Then trust your eye. That's the craft.</p>
+            </div>
+
+            <div class="optical-spacing reveal" data-optical-spacing>
+              <div class="optical-spacing__toggle" role="group" aria-label="Optical spacing mode">
+                <button class="optical-spacing__option" type="button" aria-pressed="true" data-optical-mode="equal">
+                  Equal by the ruler
+                </button>
+                <button class="optical-spacing__option" type="button" aria-pressed="false" data-optical-mode="nudged">
+                  Nudged by eye
+                </button>
+              </div>
+
+              <div class="optical-spacing__stage">
+                <div class="optical-spacing__reference" aria-label="Two words separated by eight pixels">
+                  <span>Save</span><span class="optical-spacing__reference-gap"><code>8px</code></span><span>changes</span>
+                </div>
+                <div class="optical-spacing__button" aria-label="Save changes button with measured icon gap">
+                  <span class="optical-spacing__icon" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span class="optical-spacing__measured-gap" aria-hidden="true">
+                    <i></i><code data-optical-gap-overlay>8px</code><i></i>
+                  </span>
+                  <strong>Save changes</strong>
+                </div>
+                <div class="optical-spacing__ruler" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <code data-optical-ruler>Exact scale value · 8px</code>
+                </div>
+              </div>
+
+              <p class="optical-spacing__caption">
+                Same value on both sides of the ruler. Your eye still prefers the nudge.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: column grids align page regions at a larger scale -->
+      <section class="slide sgl-slide sgl-slide--grid-intro" aria-labelledby="sgl-grid-intro-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">The same system, one level up</p>
+          <div class="sgl-study-grid">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-grid-intro-title">Zoom out: from gaps to structure</h2>
+              <p class="sgl-story-lead">
+                Everything so far was the space between and inside elements. Zoom out and there's a second structure: where the big regions of a page live.
+              </p>
+              <div class="sgl-contrast" aria-label="Spacing and layout grid responsibilities">
+                <p><code>8px</code><span>Aligns details</span></p>
+                <p><code>12 col</code><span>Aligns regions</span></p>
+              </div>
+              <p class="sgl-story-close">
+                That's the layout grid — not the <code>8px</code> spacing grid, but a set of vertical columns the major blocks snap to. Same idea, one level up. Instead of placing a sidebar, a table, and a panel by eye, you define columns once and align every region to them. Same payoff as the spacing scale: things line up because they share a system, not because you nudged them.
+              </p>
+              <p class="sgl-kicker">The spacing scale aligns the details. The column grid aligns the regions.</p>
+            </div>
+
+            <div class="grid-intro reveal" data-grid-intro>
+              <button class="grid-intro__toggle" type="button" aria-pressed="false" data-grid-intro-toggle>
+                <span class="grid-intro__toggle-mark" aria-hidden="true"></span>
+                Show column grid
+              </button>
+
+              <div class="grid-intro__stage">
+                <div class="grid-intro__columns" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="grid-intro__page" aria-label="Page skeleton aligned to twelve columns">
+                  <header class="grid-intro__region grid-intro__region--header"><span>Header · 12 columns</span></header>
+                  <aside class="grid-intro__region grid-intro__region--sidebar"><span>Sidebar · 3</span></aside>
+                  <main class="grid-intro__region grid-intro__region--main"><span>Main · 6</span></main>
+                  <aside class="grid-intro__region grid-intro__region--panel"><span>Panel · 3</span></aside>
+                </div>
+              </div>
+
+              <p class="grid-intro__readout" aria-live="polite" data-grid-intro-readout>
+                The structure is already there. Reveal the shared boundaries.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: grid anatomy and divisibility explored together -->
+      <section class="slide sgl-slide sgl-slide--columns" aria-labelledby="sgl-columns-title">
+        <div class="slide-content sgl-slide__content sgl-slide__content--columns">
+          <article class="sgl-columns-story">
+            <header class="sgl-columns-story__header reveal">
+              <div class="sgl-columns-story__intro">
+                <p class="eyebrow">Divisibility becomes layout</p>
+                <h2 id="sgl-columns-title">Columns, gutters, margins — and why 12</h2>
+                <p class="sgl-story-lead">
+                  A column grid has three parts. Choose the count and those three numbers and the skeleton is set.
+                </p>
+              </div>
+
+              <dl class="sgl-glossary sgl-glossary--grid-parts" aria-label="Parts of a column grid">
+                <div><dt>Columns</dt><dd>The vertical tracks content sits in.</dd></div>
+                <div><dt>Gutters</dt><dd>The fixed gaps between columns.</dd></div>
+                <div><dt>Margins</dt><dd>The breathing room at the outer edges.</dd></div>
+              </dl>
+
+              <div class="sgl-columns-story__why">
+                <p class="sgl-story-close">
+                  So why <code>12</code> columns so often? Because <code>12</code> divides cleanly by <code>2</code>, <code>3</code>, <code>4</code>, and <code>6</code> — so you can split a row into halves, thirds, quarters, or sixths and always land on whole columns. An <code>11</code>-column grid can't. <code>12</code> is to layout what <code>8</code> is to spacing: the number with the most clean divisions.
+                </p>
+                <p class="sgl-kicker">Same move as 8 — pick the number that divides the most ways.</p>
+              </div>
+            </header>
+
+            <div class="column-grid reveal" data-column-grid>
+              <div class="column-grid__toolbar">
+                <div class="column-grid__legend" aria-label="Highlight grid anatomy">
+                  <button class="column-grid__key column-grid__key--columns" type="button" aria-pressed="true" data-column-layer="columns"><span aria-hidden="true"></span>Columns</button>
+                  <button class="column-grid__key column-grid__key--gutters" type="button" aria-pressed="true" data-column-layer="gutters"><span aria-hidden="true"></span>Gutters</button>
+                  <button class="column-grid__key column-grid__key--margins" type="button" aria-pressed="true" data-column-layer="margins"><span aria-hidden="true"></span>Margins</button>
+                </div>
+
+                <div class="column-grid__counts" role="group" aria-label="Column count">
+                  <span>Count</span>
+                  <button type="button" aria-pressed="false" data-column-count="6">6</button>
+                  <button type="button" aria-pressed="true" data-column-count="12">12</button>
+                  <button type="button" aria-pressed="false" data-column-count="16">16</button>
+                </div>
+
+                <div class="column-grid__splits" role="group" aria-label="Content split">
+                  <button type="button" aria-pressed="true" data-column-split="2">Halves</button>
+                  <button type="button" aria-pressed="false" data-column-split="3">Thirds</button>
+                  <button type="button" aria-pressed="false" data-column-split="4">Quarters</button>
+                </div>
+              </div>
+
+              <div class="column-grid__canvas">
+                <span class="column-grid__margin column-grid__margin--left" aria-hidden="true"></span>
+                <span class="column-grid__margin column-grid__margin--right" aria-hidden="true"></span>
+                <div class="column-grid__tracks" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="column-grid__blocks" aria-label="Content blocks snapped to the selected column split">
+                  <article><strong>6</strong><span>columns</span></article>
+                  <article><strong>6</strong><span>columns</span></article>
+                  <article hidden><strong></strong><span>columns</span></article>
+                  <article hidden><strong></strong><span>columns</span></article>
+                </div>
+              </div>
+
+              <p class="column-grid__status" aria-live="polite" data-column-status>
+                <code>12 ÷ 2</code> → <strong>6 + 6</strong>. Every block lands on a whole column.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 11: proportional mythology compared with practical alignment -->
+      <section class="slide sgl-slide sgl-slide--ratios" aria-labelledby="sgl-ratios-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">Heuristic, not hidden law</p>
+          <div class="sgl-study-grid">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-ratios-title">Golden ratio: useful tool, oversold myth</h2>
+              <p class="sgl-story-lead">
+                You'll hear the golden ratio (about <code>1.618</code>) is a universal key to beauty — that great design secretly obeys it. Be skeptical.
+              </p>
+              <dl class="sgl-glossary" aria-label="Useful and oversold claims about ratios">
+                <div><dt>Useful</dt><dd>Ratios can suggest pleasing relationships between sizes and help build type scales.</dd></div>
+                <div><dt>Oversold</dt><dd>Excellent interfaces rarely need a golden spiral traced over everything.</dd></div>
+              </dl>
+              <p class="sgl-story-close">
+                Proportional systems are real: the golden ratio and the rule of thirds can give pleasing relationships between sizes, and ratios are genuinely useful for building type scales (next deck). But the mythology is oversold. Most excellent interfaces run on a plain modular scale and a column grid, not a golden spiral traced over everything. Treat ratios as one heuristic for proportion, not a law of nature. When a ratio helps you pick between two sizes, great. When you're bending a layout to fit a spiral, stop.
+              </p>
+              <p class="sgl-kicker">Useful as a nudge. Not a religion.</p>
+            </div>
+
+            <div class="ratios reveal" data-ratios>
+              <div class="ratios__toggle" role="group" aria-label="Ratio explanation mode">
+                <button class="ratios__option" type="button" aria-pressed="true" data-ratios-mode="myth">The myth</button>
+                <button class="ratios__option" type="button" aria-pressed="false" data-ratios-mode="reality">The reality</button>
+              </div>
+
+              <div class="ratios__stage">
+                <div class="ratios__layout" aria-label="Editorial page layout">
+                  <header><span></span><span></span></header>
+                  <article><span></span><span></span><span></span></article>
+                  <aside><span></span><span></span></aside>
+                  <footer><span></span></footer>
+                </div>
+
+                <svg class="ratios__myth-overlay" viewBox="0 0 800 480" role="img" aria-label="Golden spiral and rule of thirds overlay">
+                  <g class="ratios__thirds">
+                    <path d="M266 0V480M533 0V480M0 160H800M0 320H800"></path>
+                  </g>
+                  <path class="ratios__spiral" d="M494 299C494 232 440 178 373 178C283 178 210 251 210 341C210 458 305 553 422 553C576 553 701 428 701 274C701 75 540 -86 341 -86"></path>
+                  <circle cx="494" cy="299" r="6"></circle>
+                </svg>
+
+                <div class="ratios__grid-overlay" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <code class="ratios__annotation" data-ratios-annotation>φ · 1.618 · hidden magic?</code>
+              </div>
+
+              <p class="ratios__caption">The grid did the work. The spiral was decoration.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: several component grids share one underlying unit -->
+      <section class="slide sgl-slide sgl-slide--nested" aria-labelledby="sgl-nested-title">
+        <div class="slide-content sgl-slide__content">
+          <p class="eyebrow reveal">One product, several densities</p>
+          <div class="sgl-study-grid sgl-study-grid--nested">
+            <div class="sgl-study-grid__copy reveal">
+              <h2 id="sgl-nested-title">Grids inside grids</h2>
+              <p class="sgl-story-lead">
+                Real products aren't one grid — they're grids nested inside grids. The page has its column grid.
+              </p>
+              <dl class="sgl-glossary" aria-label="Nested grid responsibilities">
+                <div><dt>Card</dt><dd>A card sitting on that grid has its own internal spacing.</dd></div>
+                <div><dt>Table</dt><dd>A data table has its own column structure and row rhythm.</dd></div>
+                <div><dt>Panel</dt><dd>A detail panel has yet another.</dd></div>
+              </dl>
+              <p class="sgl-story-close">
+                Each wants slightly different internal spacing because it's doing a different job at a different density — and yet it all has to feel like one product, drawn from one scale. Reconciling the page grid with the little grids inside dense components is the actual craft of a complex layout. It's exactly what your logistics-dashboard brief will make you solve.
+              </p>
+              <p class="sgl-kicker">Page grid, card grid, table grid — different jobs, one shared unit.</p>
+            </div>
+
+            <div class="nested-grids reveal" data-nested-grids>
+              <div class="nested-grids__layers" role="group" aria-label="Grid overlay level">
+                <button type="button" aria-pressed="true" data-nested-layer="page">Page grid</button>
+                <button type="button" aria-pressed="false" data-nested-layer="card">Card grid</button>
+                <button type="button" aria-pressed="false" data-nested-layer="table">Table grid</button>
+              </div>
+
+              <div class="nested-grids__stage">
+                <div class="nested-grids__page-overlay" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="nested-grids__shell" aria-label="Logistics dashboard with nested grids">
+                  <aside class="nested-grids__sidebar">
+                    <strong>Transit</strong><span></span><span></span><span></span>
+                  </aside>
+                  <header class="nested-grids__topbar">
+                    <span>Shipment control</span><i aria-hidden="true"></i>
+                  </header>
+                  <section class="nested-grids__stats" aria-label="Shipment statistics">
+                    <article class="nested-grids__stat nested-grids__stat--focus">
+                      <small>In transit</small><strong>248</strong>
+                      <span class="nested-grids__card-overlay" aria-hidden="true"></span>
+                    </article>
+                    <article class="nested-grids__stat"><small>Delayed</small><strong>12</strong></article>
+                    <article class="nested-grids__stat"><small>Delivered</small><strong>806</strong></article>
+                  </section>
+                  <section class="nested-grids__table" aria-label="Recent shipments table">
+                    <div class="nested-grids__table-overlay" aria-hidden="true"></div>
+                    <div class="nested-grids__table-row nested-grids__table-row--head"><span>ID</span><span>Route</span><span>Status</span></div>
+                    <div class="nested-grids__table-row"><span>CL-208</span><span>Pune → Delhi</span><span>Moving</span></div>
+                    <div class="nested-grids__table-row"><span>CL-191</span><span>Surat → Kochi</span><span>Delayed</span></div>
+                  </section>
+                  <aside class="nested-grids__detail">
+                    <small>Selected load</small><strong>CL-208</strong><span></span><span></span>
+                  </aside>
+                </div>
+              </div>
+
+              <div class="nested-grids__readout" aria-live="polite">
+                <code data-nested-value>Page gutter 24px = 3×8</code>
+                <span data-nested-description>Outer regions share twelve column boundaries.</span>
+              </div>
+              <p class="nested-grids__caption">Three different grids. One shared unit underneath.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 13: the dashboard follows responsive rules as its grid changes -->
+      <section class="slide sgl-slide sgl-slide--responsive" aria-labelledby="sgl-responsive-title">
+        <div class="slide-content sgl-slide__content sgl-slide__content--responsive">
+          <article class="sgl-responsive-story">
+            <header class="sgl-responsive-story__header reveal">
+              <div>
+                <p class="eyebrow">Rules produce the screens</p>
+                <h2 id="sgl-responsive-title">The grid reflows</h2>
+                <p class="sgl-story-lead">
+                  A grid isn't one fixed thing — it reflows. As the viewport narrows, the column count drops (say <code>12 → 8 → 4</code>), margins tighten, and regions rearrange: a sidebar folds into a top bar, a three-across card row stacks into one column, a detail panel becomes its own screen.
+                </p>
+              </div>
+
+              <dl class="sgl-responsive-rules" aria-label="Responsive grid rules">
+                <div><dt><code>≥1200</code></dt><dd><strong>12 columns</strong><span>Persistent sidebar · 4-up stats · side detail</span></dd></div>
+                <div><dt><code>≥768</code></dt><dd><strong>8 columns</strong><span>Persistent sidebar · 2-up stats · full detail</span></dd></div>
+                <div><dt><code>&lt;768</code></dt><dd><strong>4 columns</strong><span>Top navigation · stacked stats · condensed table</span></dd></div>
+              </dl>
+
+              <div class="sgl-responsive-story__close">
+                <p class="sgl-story-close">
+                  The mistake is drawing each screen size separately. The system way is to define the rules — the breakpoints, the columns at each, and how each region behaves when the grid changes under it. Design the reflow logic once; the screens fall out of it.
+                </p>
+                <p class="sgl-kicker">Don't design three screens. Design the rules that produce them.</p>
+              </div>
+            </header>
+
+            <div class="responsive-grid reveal" data-responsive-grid>
+              <div class="responsive-grid__controls">
+                <label class="responsive-grid__width-control">
+                  <span>Viewport width</span>
+                  <input type="range" min="480" max="1280" step="16" value="1280" data-responsive-width>
+                </label>
+                <output class="responsive-grid__readout" data-responsive-readout><code>1280px</code> · Desktop · 12 columns</output>
+                <button class="responsive-grid__toggle" type="button" aria-pressed="true" data-responsive-grid-toggle>
+                  <span aria-hidden="true"></span>Show column grid
+                </button>
+              </div>
+
+              <div class="responsive-grid__stage">
+                <div class="responsive-grid__frame" data-responsive-frame data-breakpoint="wide">
+                  <div class="responsive-grid__columns" aria-hidden="true" data-responsive-columns>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="responsive-grid__shell">
+                    <aside class="responsive-grid__sidebar"><strong>T</strong><span></span><span></span><span></span></aside>
+                    <header class="responsive-grid__topbar"><span>Shipment control</span><i></i></header>
+                    <section class="responsive-grid__stats">
+                      <article><small>Moving</small><strong>248</strong></article>
+                      <article><small>Delayed</small><strong>12</strong></article>
+                      <article><small>Delivered</small><strong>806</strong></article>
+                      <article><small>Exceptions</small><strong>9</strong></article>
+                    </section>
+                    <section class="responsive-grid__table">
+                      <div><span>CL-208</span><span>Pune → Delhi</span><span>Moving</span></div>
+                      <div><span>CL-191</span><span>Surat → Kochi</span><span>Delayed</span></div>
+                    </section>
+                    <aside class="responsive-grid__detail"><small>Selected</small><strong>CL-208</strong><span></span></aside>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 14: stock tabs compare three reusable layout patterns -->
+      <section class="slide sgl-slide sgl-slide--patterns" aria-labelledby="sgl-patterns-title">
+        <div class="slide-content sgl-slide__content sgl-slide__content--patterns">
+          <article class="sgl-patterns-story">
+            <header class="sgl-patterns-story__header reveal">
+              <div>
+                <p class="eyebrow">Reusable regional skeletons</p>
+                <h2 id="sgl-patterns-title">You don't start from a blank page</h2>
+              </div>
+              <p class="sgl-story-lead">
+                You don't invent layout from nothing every time — a handful of patterns cover most apps. Learn them and you start from a solid skeleton instead of a blank canvas. Each is just a particular assignment of regions to column spans on the grid you already know.
+              </p>
+              <p class="sgl-kicker">Patterns are pre-solved skeletons — start there, then adjust.</p>
+            </header>
+
+            <div class="pattern-tabs reveal" data-tabs>
+              <div class="tab-list" role="tablist" aria-label="Common application layout patterns">
+                <button type="button" data-tab="sidebar-app">Sidebar app</button>
+                <button type="button" data-tab="dashboard-shell">Dashboard shell</button>
+                <button type="button" data-tab="split-view">Split view</button>
+              </div>
+
+              <div class="pattern-tabs__panel" data-tab-panel="sidebar-app">
+                <figure class="pattern-tabs__figure">
+                  <div class="pattern-tabs__wireframe pattern-tabs__wireframe--sidebar" role="img" aria-label="Sidebar application wireframe on a column grid">
+                    <aside><span>Navigation</span></aside><header><span>Toolbar</span></header><main><span>Content</span></main>
+                  </div>
+                  <figcaption><strong>Sidebar app</strong><span>Persistent left navigation, content on the right. The default for tools and admin apps.</span></figcaption>
+                </figure>
+              </div>
+
+              <div class="pattern-tabs__panel" data-tab-panel="dashboard-shell" hidden>
+                <figure class="pattern-tabs__figure">
+                  <div class="pattern-tabs__wireframe pattern-tabs__wireframe--dashboard" role="img" aria-label="Dashboard shell wireframe on a column grid">
+                    <header><span>Top bar</span></header><aside class="pattern-tabs__left"><span>Nav</span></aside><main><span>Main work area</span></main><aside class="pattern-tabs__right"><span>Detail</span></aside>
+                  </div>
+                  <figcaption><strong>Dashboard shell</strong><span>Top bar for global controls, left nav, a main work area, and an optional right detail panel. Your logistics console is this one.</span></figcaption>
+                </figure>
+              </div>
+
+              <div class="pattern-tabs__panel" data-tab-panel="split-view" hidden>
+                <figure class="pattern-tabs__figure">
+                  <div class="pattern-tabs__wireframe pattern-tabs__wireframe--split" role="img" aria-label="Split-view wireframe on a column grid">
+                    <aside><span>List</span></aside><main><span>Selected item detail</span></main>
+                  </div>
+                  <figcaption><strong>Split view</strong><span>A list on one side, the selected item's detail on the other. Email, inboxes, file browsers.</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 15: two-question knowledge check using the stock quiz component -->
+      <section class="slide sgl-slide sgl-slide--check" aria-labelledby="sgl-check-title">
+        <div class="slide-content sgl-slide__content sgl-slide__content--check">
+          <p class="eyebrow reveal">Before you leave</p>
+          <h2 class="reveal" id="sgl-check-title">Quick check</h2>
+
+          <div class="sgl-check-grid">
+            <div class="reveal" data-quiz>
+              <fieldset>
+                <legend>Why do layout grids so often use 12 columns?</legend>
+                <ul class="quiz-options">
+                  <li><label class="quiz-option"><input type="radio" name="grid-twelve">12 is a lucky number</label></li>
+                  <li><label class="quiz-option"><input type="radio" name="grid-twelve" data-correct>It divides cleanly into halves, thirds, quarters, and sixths</label></li>
+                  <li><label class="quiz-option"><input type="radio" name="grid-twelve">Screens are 12 inches wide</label></li>
+                  <li><label class="quiz-option"><input type="radio" name="grid-twelve">It's the maximum most tools allow</label></li>
+                </ul>
+              </fieldset>
+              <button class="study-button" type="button" data-quiz-check>Check answer</button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-answer hidden>
+                Right — like 8 for spacing, 12 is the count with the most clean divisions.
+              </div>
+            </div>
+
+            <div class="reveal" data-quiz>
+              <fieldset>
+                <legend>What does “responsive” really mean for a grid?</legend>
+                <ul class="quiz-options">
+                  <li><label class="quiz-option"><input type="radio" name="grid-responsive">Drawing a separate screen for each device</label></li>
+                  <li><label class="quiz-option"><input type="radio" name="grid-responsive">Making everything smaller on mobile</label></li>
+                  <li><label class="quiz-option"><input type="radio" name="grid-responsive" data-correct>Defining rules for how columns and regions reflow across breakpoints</label></li>
+                  <li><label class="quiz-option"><input type="radio" name="grid-responsive">Using percentages instead of pixels</label></li>
+                </ul>
+              </fieldset>
+              <button class="study-button" type="button" data-quiz-check>Check answer</button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-answer hidden>
+                Yes — you design the reflow rules once, and the screens fall out of them.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

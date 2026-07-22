@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "foundations",
+    "title": "Below the Atom",
+    "description": "The foundations a design system is built on — the sub-atomic layer beneath atomic design.",
+    "tags": ["foundations", "day-3"],
+    "updated": "2026-07-22"
+  },
+  {
+    "slug": "spacing-grid-layout",
+    "title": "Space, Grid & Layout",
+    "description": "The spacing systems, grids, and layout decisions that make interfaces feel calm and coherent.",
+    "tags": ["spacing", "grid", "layout", "day-3"],
+    "updated": "2026-07-22"
+  },
+  {
+    "slug": "typography",
+    "title": "Typography",
+    "description": "Type scales, rhythm, and the baseline grid — how text sits on the spacing skeleton.",
+    "tags": ["foundations", "day-3"],
+    "updated": "2026-07-22"
+  },
+  {
+    "slug": "brief-logistics-dashboard",
+    "title": "Activity: Logistics Dashboard",
+    "description": "The two-day build brief — a Laneview Ops console. What must exist, the spacing rules, and how it's judged.",
+    "tags": ["activity", "day-3", "day-4"],
+    "updated": "2026-07-22"
+  }
+]

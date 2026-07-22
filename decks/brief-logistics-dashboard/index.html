@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="The two-day build brief — a Laneview Ops console. What must exist, the spacing rules, and how it's judged."
+    >
+    <title>Activity: Logistics Dashboard — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./brief-logistics-dashboard.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./brief-logistics-dashboard.js" defer></script>
+  </head>
+  <body class="deck-page brief-deck">
+    <main class="deck" data-deck data-deck-title="Activity: Logistics Dashboard" data-home-href="../../">
+      <!-- Slide 1: title -->
+      <section class="slide brief-slide brief-slide--title" aria-labelledby="brief-title">
+        <div class="brief-route-field decorative" aria-hidden="true">
+          <span class="brief-route-field__lane brief-route-field__lane--one"></span>
+          <span class="brief-route-field__lane brief-route-field__lane--two"></span>
+          <span class="brief-route-field__lane brief-route-field__lane--three"></span>
+          <span class="brief-route-field__node brief-route-field__node--one"></span>
+          <span class="brief-route-field__node brief-route-field__node--two"></span>
+          <span class="brief-route-field__node brief-route-field__node--three"></span>
+        </div>
+        <div class="slide-content brief-slide__content brief-slide__content--title">
+          <p class="eyebrow reveal">Day 3–4 · Activity</p>
+          <h1 class="reveal" id="brief-title">Laneview Ops Console</h1>
+          <p class="brief-slide__subtitle reveal">Your two-day build brief</p>
+          <p class="brief-slide__hook reveal">
+            One screen. You'll layer onto it today, take it home, and build on it all week.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: situation -->
+      <section class="slide brief-slide brief-slide--situation" aria-labelledby="brief-situation-title">
+        <div class="slide-content brief-slide__content">
+          <div class="brief-situation-grid">
+            <article class="brief-story reveal">
+              <h2 id="brief-situation-title">The situation</h2>
+              <p class="brief-story__lead">
+                Laneview is a SaaS platform freight companies use to track shipments across carriers and lanes.
+              </p>
+              <p>
+                You've been handed its Operations Console — the screen an ops manager watches all day to keep freight moving and catch problems early.
+              </p>
+              <p>
+                This is not a landing page. Ten kinds of information compete for one screen, and the user has to scan, spot exceptions, and drill in fast. Your spacing and grid decisions decide whether that's possible.
+              </p>
+              <p class="brief-kicker">For the next two days, this is the only screen you're building.</p>
+            </article>
+
+            <figure class="brief-signal-stack reveal" aria-label="Ten kinds of information competing for one operations screen">
+              <ol class="brief-signal-stack__rows" aria-hidden="true">
+                <li><span>01</span><i></i></li>
+                <li><span>02</span><i></i></li>
+                <li><span>03</span><i></i></li>
+                <li><span>04</span><i></i></li>
+                <li><span>05</span><i></i></li>
+                <li><span>06</span><i></i></li>
+                <li><span>07</span><i></i></li>
+                <li><span>08</span><i></i></li>
+                <li><span>09</span><i></i></li>
+                <li><span>10</span><i></i></li>
+              </ol>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: users -->
+      <section class="slide brief-slide brief-slide--users" aria-labelledby="brief-users-title">
+        <div class="slide-content brief-slide__content brief-slide__content--users">
+          <div class="brief-users-grid">
+            <header class="brief-users-grid__header reveal">
+              <h2 id="brief-users-title">Who uses it</h2>
+              <p class="brief-users-grid__primary">
+                Primary — Priya, Operations Manager. Monitors 40–200 active shipments, lives here 6+ hours a day, needs to spot a delayed shipment in seconds.
+              </p>
+              <p>
+                Secondary — a dispatcher who works mostly in the table.
+              </p>
+            </header>
+
+            <blockquote class="brief-user-quote reveal">
+              <p>Their #1 complaint about today's tool: "Everything's crammed and nothing lines up, so I can't scan it."</p>
+              <footer>That complaint is your actual assignment.</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: required module inventory -->
+      <section class="slide brief-slide brief-slide--inventory" aria-labelledby="brief-inventory-title">
+        <div class="slide-content brief-slide__content brief-slide__content--inventory">
+          <header class="brief-inventory-intro reveal">
+            <div>
+              <h2 id="brief-inventory-title">What must be on the screen</h2>
+            </div>
+            <p>
+              Everything here must appear on your screen. How it's arranged, sized, and spaced is the exercise — that's what you're deciding. These cards are deliberately not a layout.
+            </p>
+          </header>
+
+          <div class="module-inventory reveal" data-module-inventory>
+            <div class="module-inventory__toolbar">
+              <p>Scatter is intentional — arranging these is your job.</p>
+              <output class="module-inventory__progress" aria-live="polite" data-module-progress>0 / 9 placed</output>
+            </div>
+            <div class="module-inventory__cards" role="group" aria-label="Required modules; mark each as placed">
+              <button class="module-inventory__card module-inventory__card--one" type="button" aria-pressed="false">
+                <span>Primary navigation</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--two" type="button" aria-pressed="false">
+                <span>Global toolbar (search + filter + date range)</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--three" type="button" aria-pressed="false">
+                <span>4+ metric tiles</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--four" type="button" aria-pressed="false">
+                <span>Dense data table (≥7 cols, ≥10 rows)</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--five" type="button" aria-pressed="false">
+                <span>Table filter/sort control</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--six" type="button" aria-pressed="false">
+                <span>Data-viz region (chart or map)</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--seven" type="button" aria-pressed="false">
+                <span>Status/badge system (≥3 states)</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--eight" type="button" aria-pressed="false">
+                <span>Detail view (panel, drawer, or modal)</span><small>Mark as placed</small>
+              </button>
+              <button class="module-inventory__card module-inventory__card--nine" type="button" aria-pressed="false">
+                <span>Secondary module (alerts / exceptions / activity)</span><small>Mark as placed</small>
+              </button>
+            </div>
+          </div>
+
+          <p class="brief-kicker brief-kicker--inventory reveal">What must exist — not where it goes.</p>
+        </div>
+      </section>
+
+      <!-- Slide 5: constraints -->
+      <section class="slide brief-slide brief-slide--constraints" aria-labelledby="brief-constraints-title">
+        <div class="slide-content brief-slide__content brief-slide__content--constraints">
+          <header class="brief-constraints-header reveal">
+            <h2 id="brief-constraints-title">The constraints — where the grade lives</h2>
+            <p>The layout is yours; the system under it isn't optional. Before you place anything:</p>
+          </header>
+
+          <ol class="brief-constraint-list reveal">
+            <li><span>Choose a spacing scale and write it down — every gap comes from it.</span></li>
+            <li><span>Everything on <code>8pt</code>; <code>4pt</code> half-step allowed for tight interiors; nothing on <code>5</code>, <code>7</code>, <code>13</code>, <code>17</code>.</span></li>
+            <li><span>Establish a page column grid — columns, gutter, margin — and make it visible.</span></li>
+            <li><span>Reconcile the density conflict: a table row, a tile, and a detail panel each want different internal spacing; making them feel like one product under one scale is the whole point.</span></li>
+            <li><span>Log at least <code>3</code> optical exceptions — where the math looked wrong and you nudged by eye.</span></li>
+          </ol>
+
+          <p class="brief-kicker reveal">Layout is taste. The system underneath is the assignment.</p>
+        </div>
+      </section>
+
+      <!-- Slide 6: scope -->
+      <section class="slide brief-slide brief-slide--scope" aria-labelledby="brief-scope-title">
+        <div class="slide-content brief-slide__content brief-slide__content--scope">
+          <header class="brief-scope-header reveal">
+            <h2 id="brief-scope-title">What you're not deciding (yet)</h2>
+            <p>To keep the focus on structure, these are out of scope for now:</p>
+          </header>
+
+          <div class="brief-scope-list reveal">
+            <p><span aria-hidden="true">×</span> color, brand, and visual style — greyscale / wireframe fidelity is fine;</p>
+            <p><span aria-hidden="true">×</span> final icons, illustration, imagery;</p>
+            <p><span aria-hidden="true">×</span> copywriting.</p>
+          </div>
+
+          <aside class="brief-scope-stop reveal">
+            If you catch yourself picking a brand blue, stop — that's not today.
+          </aside>
+          <p class="brief-kicker reveal">Structure now. Style later.</p>
+        </div>
+      </section>
+
+      <!-- Slide 7: deliverables -->
+      <section class="slide brief-slide brief-slide--deliverables" aria-labelledby="brief-deliverables-title">
+        <div class="slide-content brief-slide__content brief-slide__content--deliverables">
+          <header class="brief-deliverables-header reveal">
+            <h2 id="brief-deliverables-title">Deliverables</h2>
+          </header>
+
+          <div class="brief-deliverable-grid reveal">
+            <article>
+              <span class="brief-deliverable-grid__index">01</span>
+              <p>
+                In class: the console in Figma on a visible grid, plus a one-page spacing spec — your scale (actual values), your column grid (columns / gutter / margin), and your 3+ optical exceptions.
+              </p>
+            </article>
+            <article>
+              <span class="brief-deliverable-grid__index">02</span>
+              <p>
+                Take-home (pick one): make it responsive across two more breakpoints, OR add a screen the brief never asked for — using only the system you established, no new spacing values.
+              </p>
+            </article>
+            <article class="brief-deliverable-grid__reflection">
+              <span class="brief-deliverable-grid__index">03</span>
+              <p>Then one paragraph: where did your system hold, and where did it break?</p>
+            </article>
+          </div>
+
+          <p class="brief-kicker reveal">Build it, then document the system behind it.</p>
+        </div>
+      </section>
+
+      <!-- Slide 8: review criteria -->
+      <section class="slide brief-slide brief-slide--review" aria-labelledby="brief-review-title">
+        <div class="slide-content brief-slide__content brief-slide__content--review">
+          <header class="brief-review-header reveal">
+            <h2 id="brief-review-title">How you'll be reviewed</h2>
+            <p>Not on whether it's pretty. On three things:</p>
+          </header>
+
+          <div class="brief-review-grid reveal" aria-label="Three review criteria">
+            <p><span>01</span>does every value trace back to your scale;</p>
+            <p><span>02</span>does the dense stuff actually line up;</p>
+            <p><span>03</span>can you defend your exceptions.</p>
+          </div>
+
+          <blockquote class="brief-review-defense reveal">
+            <p>"It looked right" is not a defense. "It's 24 because the scale steps 8/16/24/32, and this is the section gap" is.</p>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Slide 9: static cheat sheet -->
+      <section class="slide brief-slide brief-slide--cheat" aria-labelledby="brief-cheat-title">
+        <div class="slide-content brief-slide__content brief-slide__content--cheat">
+          <header class="brief-cheat-header reveal">
+            <h2 id="brief-cheat-title">Keep this open while you build</h2>
+          </header>
+
+          <article class="brief-cheat reveal" aria-label="Laneview build checklist">
+            <ul>
+              <li><span>01</span><p>Scale first — every gap from your set</p></li>
+              <li><span>02</span><p><code>8pt</code> default, <code>4pt</code> for tight interiors</p></li>
+              <li><span>03</span><p>Visible column grid: columns · gutter · margin</p></li>
+              <li><span>04</span><p>Reconcile table vs tile vs panel under one scale</p></li>
+              <li><span>05</span><p>Log 3+ optical exceptions</p></li>
+              <li><span>06</span><p>Greyscale only — no color/brand yet</p></li>
+              <li><span>07</span><p>Deliver: Figma screen + 1-page spacing spec</p></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

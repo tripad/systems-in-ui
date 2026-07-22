@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Typography foundations: scales, hierarchy, and weight as a deliberate system."
+    >
+    <title>Typography — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./typography.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./typography.js" defer></script>
+  </head>
+  <body class="deck-page typo-deck">
+    <main class="deck" data-deck data-deck-title="Typography" data-home-href="../../">
+      <!-- Slide 1: title -->
+      <section class="slide typo-slide typo-slide--title" aria-labelledby="typo-title">
+        <figure class="typo-baselines decorative" aria-hidden="true">
+          <figcaption>
+            <span>One baseline system</span>
+            <strong>8px</strong>
+          </figcaption>
+          <div class="typo-baselines__row typo-baselines__row--body">
+            <span class="typo-baselines__sample">Aa</span>
+            <span class="typo-baselines__role">Body · 16 / 24</span>
+          </div>
+          <div class="typo-baselines__row typo-baselines__row--heading">
+            <span class="typo-baselines__sample">Aa</span>
+            <span class="typo-baselines__role">Heading · 31 / 40</span>
+          </div>
+          <div class="typo-baselines__row typo-baselines__row--display">
+            <span class="typo-baselines__sample">Aa</span>
+            <span class="typo-baselines__role">Display · 49 / 56</span>
+          </div>
+        </figure>
+        <div class="slide-content typo-slide__content">
+          <p class="eyebrow reveal">Day 3 · Foundations</p>
+          <h1 class="reveal" id="typo-title">Typography</h1>
+          <p class="typo-slide__subtitle reveal">Type as a system, not a font picker</p>
+          <p class="typo-slide__hook reveal">
+            The same handful of rules that made spacing calm make text readable — and they snap to the same grid.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: fourteen ad-hoc styles compared with one five-step scale -->
+      <section class="slide typo-slide typo-slide--mess" aria-labelledby="typo-mess-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-mess-title">The mess: fourteen type styles</h2>
+              <p class="typo-story-lead">
+                Open most student files and count the text styles: <code>14px</code>, <code>15px</code>, <code>16px</code>, <code>18px</code>, <code>19px</code>, <code>21px</code>… a new size every time something needed to look &quot;a bit bigger.&quot; Nothing's wrong individually, but there's no system, so hierarchy is mushy and nothing feels deliberate. The fix is the same as spacing: stop picking sizes in the moment. Choose a small set once.
+              </p>
+              <p class="typo-kicker">Fewer sizes, clearer hierarchy.</p>
+            </div>
+
+            <div class="type-mess reveal" data-type-mess>
+              <div class="type-mess__toggle typo-segmented" role="group" aria-label="Type style mode">
+                <button type="button" aria-pressed="true" data-type-mess-mode="adhoc">Ad-hoc</button>
+                <button type="button" aria-pressed="false" data-type-mess-mode="scaled">Scaled</button>
+              </div>
+
+              <article class="type-mess__page" aria-label="The same editorial page with changing type styles">
+                <header class="type-mess__masthead">
+                  <span class="type-mess__brand">Field Notes</span>
+                  <span class="type-mess__issue">Issue 03</span>
+                </header>
+                <p class="type-mess__category">Interface foundations</p>
+                <h3 class="type-mess__headline">A quieter way to build hierarchy</h3>
+                <p class="type-mess__standfirst">A small type scale gives every role a reason to exist.</p>
+                <p class="type-mess__body">
+                  Start with body text, then make each larger role a deliberate step. The page becomes easier to scan because every change carries meaning.
+                </p>
+                <dl class="type-mess__facts">
+                  <div><dt>Base</dt><dd>16px</dd></div>
+                  <div><dt>Steps</dt><dd>5</dd></div>
+                  <div><dt>Ratio</dt><dd>1.25</dd></div>
+                </dl>
+                <footer class="type-mess__footer">
+                  <span class="type-mess__byline">Notes by Mira</span>
+                  <span class="type-mess__link">Read the study →</span>
+                </footer>
+              </article>
+
+              <p class="type-mess__readout" aria-live="polite" data-type-mess-readout>
+                8 sizes · 14 · 15 · 16 · 18 · 19 · 21 · 26px… compete for attention.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: live modular type-scale generator -->
+      <section class="slide typo-slide typo-slide--scale" aria-labelledby="typo-scale-title">
+        <div class="slide-content typo-slide__content typo-slide__content--scale">
+          <article class="typo-scale-story">
+            <header class="typo-scale-story__header reveal">
+              <div class="typo-scale-story__copy">
+                <h2 id="typo-scale-title">Pick a ratio, generate a scale</h2>
+                <p class="typo-story-lead typo-scale-story__lead">
+                  <span>A type scale is built like a spacing scale, but multiplied not added.</span>
+                  <span>Pick a base (say <code>16px</code>) and a ratio, then each step multiplies the last. Ratio <code>1.25</code> (major third): <code>16 → 20 → 25 → 31 → 39</code>.</span>
+                  <span>Smaller ratio = tight, subtle hierarchy; larger = dramatic, high-contrast.</span>
+                  <span>One decision — base plus ratio — and the whole scale falls out, every size in deliberate proportion instead of picked by eye.</span>
+                </p>
+                <p class="typo-kicker">One base, one ratio, a whole scale.</p>
+              </div>
+
+              <div class="type-scale__controls" aria-label="Type scale controls">
+                <fieldset>
+                  <legend>Base</legend>
+                  <div class="typo-segmented" data-type-scale-bases>
+                    <button type="button" aria-pressed="false" data-type-scale-base="14">14</button>
+                    <button type="button" aria-pressed="true" data-type-scale-base="16">16</button>
+                    <button type="button" aria-pressed="false" data-type-scale-base="18">18</button>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>Ratio</legend>
+                  <div class="typo-segmented typo-segmented--ratios" data-type-scale-ratios>
+                    <button type="button" aria-pressed="false" data-type-scale-ratio="1.2">1.2 <small>Minor third</small></button>
+                    <button type="button" aria-pressed="true" data-type-scale-ratio="1.25">1.25 <small>Major third</small></button>
+                    <button type="button" aria-pressed="false" data-type-scale-ratio="1.333">1.333 <small>Perfect fourth</small></button>
+                    <button type="button" aria-pressed="false" data-type-scale-ratio="1.618">1.618 <small>Golden</small></button>
+                  </div>
+                </fieldset>
+                <output class="type-scale__equation" data-type-scale-equation aria-live="polite">
+                  16px × 1.25 = 20px
+                </output>
+              </div>
+            </header>
+
+            <div class="type-scale reveal" data-type-scale>
+              <div class="type-scale__plot" data-type-scale-plot aria-label="Generated six-step type scale"></div>
+              <p class="type-scale__readout" aria-live="polite" data-type-scale-readout></p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 4: a compact scale yields many roles -->
+      <section class="slide typo-slide typo-slide--hierarchy" aria-labelledby="typo-hierarchy-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid typo-study-grid--matrix">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-hierarchy-title">You need fewer styles than you think</h2>
+              <p class="typo-story-lead">
+                Most interfaces run on ~5 sizes and ~2 weights. Hierarchy comes from combining size, weight, and color — not from inventing new sizes. Same <code>16px</code> can be body (regular), a label (bold), or muted (regular, lower-contrast color). Before adding a size, ask if weight or color already gives the emphasis. A tight scale plus two weights covers almost everything.
+              </p>
+              <p class="typo-kicker">Combine size, weight, color — don't add sizes.</p>
+            </div>
+
+            <figure class="hierarchy-matrix reveal">
+              <figcaption>One scale, nine useful roles</figcaption>
+              <div class="hierarchy-matrix__grid">
+                <span class="hierarchy-matrix__corner" aria-hidden="true"></span>
+                <span class="hierarchy-matrix__column">Regular</span>
+                <span class="hierarchy-matrix__column">Semibold</span>
+                <span class="hierarchy-matrix__column">Muted</span>
+
+                <code class="hierarchy-matrix__row">16px</code>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--16">Body copy</span>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--16 hierarchy-matrix__sample--bold">Label text</span>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--16 hierarchy-matrix__sample--muted">Supporting note</span>
+
+                <code class="hierarchy-matrix__row">20px</code>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--20">Lead text</span>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--20 hierarchy-matrix__sample--bold">Card title</span>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--20 hierarchy-matrix__sample--muted">Pull detail</span>
+
+                <code class="hierarchy-matrix__row">25px</code>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--25">Section lead</span>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--25 hierarchy-matrix__sample--bold">Page title</span>
+                <span class="hierarchy-matrix__sample hierarchy-matrix__sample--25 hierarchy-matrix__sample--muted">Quiet display</span>
+              </div>
+              <p class="hierarchy-matrix__note"><code>3 sizes × 3 treatments = 9 roles</code></p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: size contrast compared with weight contrast -->
+      <section class="slide typo-slide typo-slide--weight" aria-labelledby="typo-weight-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-weight-title">Weight earns its keep</h2>
+              <p class="typo-story-lead">
+                Weight is the most underused hierarchy tool. Bumping weight (<code>400 → 600</code>) often separates a heading from body better than bumping size — it adds emphasis without eating vertical space, which matters in dense UI. But weights aren't free: very light weights break at small sizes and low contrast. Rule of thumb: two, maybe three weights total. Regular for body, a heavier one for emphasis, occasionally a light for large display only.
+              </p>
+              <p class="typo-kicker">Reach for weight before size.</p>
+            </div>
+
+            <div class="type-weight reveal" data-type-weight>
+              <div class="type-weight__toggle typo-segmented" role="group" aria-label="Hierarchy method">
+                <button type="button" aria-pressed="true" data-type-weight-mode="size">Separate by size</button>
+                <button type="button" aria-pressed="false" data-type-weight-mode="weight">Separate by weight</button>
+              </div>
+
+              <article class="type-weight__panel">
+                <p class="type-weight__context">Project summary</p>
+                <h3>Make the important thing clear</h3>
+                <p class="type-weight__body">
+                  The supporting copy stays readable while the heading establishes a clear place to begin.
+                </p>
+                <dl class="type-weight__values" aria-live="polite">
+                  <div><dt>Heading</dt><dd data-type-weight-heading>30px · 400</dd></div>
+                  <div><dt>Body</dt><dd data-type-weight-body>16px · 400</dd></div>
+                  <div><dt>Block height</dt><dd data-type-weight-height>More vertical space</dd></div>
+                </dl>
+              </article>
+
+              <p class="type-weight__readout" aria-live="polite" data-type-weight-readout>
+                Size creates hierarchy by making the heading physically larger.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: line-height reconnects type to the eight-point grid -->
+      <section class="slide typo-slide typo-slide--lineheight" aria-labelledby="typo-lineheight-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-lineheight-title">Line-height: the air between lines</h2>
+              <p class="typo-story-lead">
+                Line-height is vertical space from one line's baseline to the next. Too tight and text suffocates; too loose and lines stop reading as a paragraph. Set it as a ratio of font size, not a fixed number: ~1.5× for body, tighter (~1.1–1.25×) for big headings since large text needs proportionally less air. So <code>16px</code> body → <code>24px</code> line-height. Note that number — 24 is 3×8. Line-height is where type quietly rejoins the spacing grid.
+              </p>
+              <p class="typo-kicker">Set line-height as a ratio — and watch it land on 8.</p>
+            </div>
+
+            <div class="line-height reveal" data-line-height>
+              <div class="line-height__toolbar">
+                <label for="line-height-ratio">Line-height ratio</label>
+                <output for="line-height-ratio" data-line-height-readout aria-live="polite">1.5 × 16 = 24px</output>
+              </div>
+              <input
+                id="line-height-ratio"
+                class="line-height__slider"
+                type="range"
+                min="1"
+                max="2"
+                step="0.1"
+                value="1.5"
+                data-line-height-slider
+              >
+
+              <article class="line-height__sample">
+                <p>
+                  A paragraph becomes readable when each baseline leaves enough room for the next. The words stay connected, but the lines never crowd one another. Rhythm lives in the space you barely notice.
+                </p>
+                <span class="line-height__interval" data-line-height-interval aria-hidden="true">24px</span>
+                <div class="line-height__ruler" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </article>
+
+              <p class="line-height__status is-on-grid" data-line-height-status aria-live="polite">
+                On the 8px grid · 3 × 8
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: adjustable text measure and the readable character window -->
+      <section class="slide typo-slide typo-slide--measure" aria-labelledby="typo-measure-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-measure-title">Measure: how long is too long</h2>
+              <p class="typo-story-lead">
+                Measure is characters per line. Too long and the eye loses its place returning to the left; too short and rhythm breaks from constant wrapping. The readable window is ~45–75 characters, ~66 ideal for body. This is why body text on wide screens is capped in width instead of filling the viewport — you constrain the column to hold the measure. A readability rule most people never learned they were breaking.
+              </p>
+              <p class="typo-kicker">45–75 characters. Cap the column, not the eye.</p>
+            </div>
+
+            <div class="measure reveal" data-measure>
+              <div class="measure__toolbar">
+                <label for="measure-width">Column width</label>
+                <output for="measure-width" data-measure-readout aria-live="polite">66 characters per line · ideal</output>
+              </div>
+              <input
+                id="measure-width"
+                class="measure__slider"
+                type="range"
+                min="280"
+                max="780"
+                step="10"
+                value="560"
+                data-measure-slider
+              >
+
+              <div class="measure__zones" aria-label="Readable character-per-line zones">
+                <span data-measure-zone="short">Too short · &lt;45</span>
+                <span data-measure-zone="readable">Readable · 45–75 <strong>66 ideal</strong></span>
+                <span data-measure-zone="long">Too long · &gt;75</span>
+              </div>
+
+              <div class="measure__stage">
+                <article class="measure__column" data-measure-column>
+                  <p>
+                    Reading is a repeated journey across a line and back again. A good measure keeps that journey long enough to feel fluid, but short enough that the eye can find the next line without effort.
+                  </p>
+                </article>
+                <span class="measure__probe" data-measure-probe aria-hidden="true">abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: type and spacing lock to one shared baseline grid -->
+      <section class="slide typo-slide typo-slide--rhythm" aria-labelledby="typo-rhythm-title">
+        <div class="slide-content typo-slide__content typo-slide__content--rhythm">
+          <article class="typo-rhythm-story">
+            <header class="typo-rhythm-story__header reveal">
+              <div class="typo-rhythm-story__copy">
+                <h2 id="typo-rhythm-title">Vertical rhythm: type sits on the skeleton</h2>
+                <div class="typo-rhythm-story__lead">
+                  <p class="typo-story-lead">This is where the two days fuse. If line-heights and spacing are multiples of the same base (8), every line of text lands on a shared baseline grid — and text, headings, and boxes all align to the same invisible horizontal lines.</p>
+                  <p class="typo-story-lead">That alignment is vertical rhythm, and it's why systematized pages feel calm: nothing floats.</p>
+                  <p class="typo-story-lead">The spacing skeleton from the last deck and the type scale from this one are the same skeleton. Line-height was the hinge all along.</p>
+                </div>
+                <p class="typo-kicker">Space and type were never two systems. One grid, one skeleton.</p>
+              </div>
+
+              <div class="baseline-rhythm__controls">
+                <span>Baseline mode</span>
+                <div class="typo-segmented" role="group" aria-label="Baseline rhythm mode">
+                  <button type="button" aria-pressed="true" data-rhythm-mode="on">On grid</button>
+                  <button type="button" aria-pressed="false" data-rhythm-mode="off">Off grid</button>
+                </div>
+              </div>
+            </header>
+
+            <div class="baseline-rhythm reveal" data-baseline-rhythm data-mode="on">
+              <div class="baseline-rhythm__stage">
+                <article class="baseline-rhythm__page">
+                  <div class="baseline-rhythm__copy">
+                    <p class="baseline-rhythm__eyebrow">Field study · 08</p>
+                    <h3>Everything shares a line</h3>
+                    <p>
+                      Text feels settled when its lines repeat a dependable vertical interval. The grid is invisible, but every baseline remembers it.
+                    </p>
+                    <p>
+                      Headings, paragraphs, and space between them become one continuous rhythm instead of separate guesses.
+                    </p>
+                  </div>
+                  <aside class="baseline-rhythm__box">
+                    <span>Shared unit</span>
+                    <strong>8px</strong>
+                    <small>Type + space</small>
+                  </aside>
+                </article>
+              </div>
+              <p class="baseline-rhythm__caption" aria-live="polite" data-rhythm-caption>
+                On the grid, text and boxes share the same lines. That's rhythm.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 9: optical tracking changes with type size -->
+      <section class="slide typo-slide typo-slide--optical" aria-labelledby="typo-optical-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-optical-title">The eye overrules the math (again)</h2>
+              <p class="typo-story-lead">
+                Spine 2 returns for type. Optical size: fonts need subtle shifts at extremes — big display text wants tighter letter-spacing, tiny text wants looser spacing and a touch more weight to stay legible. Numerically &quot;the same&quot; font behaves differently at <code>12px</code> and <code>72px</code>. Headlines often need negative tracking to stop looking loose; captions need positive tracking to stop looking cramped. Measure first, then trust your eye.
+              </p>
+              <p class="typo-kicker">Same font, different sizes, different tuning.</p>
+            </div>
+
+            <div class="type-optical reveal" data-type-optical>
+              <div class="type-optical__toggle typo-segmented" role="group" aria-label="Optical tuning preset">
+                <button type="button" aria-pressed="true" data-optical-preset="default">Default</button>
+                <button type="button" aria-pressed="false" data-optical-preset="tuned">Tuned</button>
+              </div>
+
+              <div class="type-optical__stage">
+                <section class="type-optical__sample type-optical__sample--display">
+                  <div class="type-optical__sample-header">
+                    <span>Display · 64px</span>
+                    <output for="display-tracking" data-display-tracking-output>0em</output>
+                  </div>
+                  <p data-display-word>SYSTEMS</p>
+                  <label for="display-tracking">Display tracking</label>
+                  <input id="display-tracking" type="range" min="-0.1" max="0.1" step="0.01" value="0" data-display-tracking>
+                </section>
+
+                <section class="type-optical__sample type-optical__sample--caption">
+                  <div class="type-optical__sample-header">
+                    <span>Caption · 12px</span>
+                    <output for="caption-tracking" data-caption-tracking-output>0em</output>
+                  </div>
+                  <p data-caption-word>SYSTEMS</p>
+                  <label for="caption-tracking">Caption tracking</label>
+                  <input id="caption-tracking" type="range" min="-0.02" max="0.16" step="0.01" value="0" data-caption-tracking>
+                </section>
+              </div>
+
+              <p class="type-optical__caption">Equal by the numbers. Your eye still wants the nudge.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: three font-pairing strategies in the stock tabs component -->
+      <section class="slide typo-slide typo-slide--pairing" aria-labelledby="typo-pairing-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-pairing-title">Pairing fonts, briefly</h2>
+              <p class="typo-story-lead">
+                Font pairing gets over-discussed; for systems, keep it boring. Safest: one well-made family with a full weight range — near-impossible to clash, and enough range for full hierarchy. If you pair two, make them clearly contrast (a distinct display face + a neutral text face) so it reads as intentional, not accidental. When unsure, one family, many weights.
+              </p>
+              <p class="typo-kicker">One good family beats two mediocre ones.</p>
+            </div>
+
+            <div class="font-pairing reveal" data-tabs>
+              <div class="tab-list" role="tablist" aria-label="Font pairing strategies">
+                <button type="button" data-tab="one-family">One family, many weights</button>
+                <button type="button" data-tab="contrast-pair">Contrasting pair</button>
+                <button type="button" data-tab="similar-pair">Too-similar pair</button>
+              </div>
+
+              <div class="font-pairing__panel" data-tab-panel="one-family">
+                <div class="font-pairing__sample font-pairing__sample--one">
+                  <span class="font-pairing__label">Inter · 400 / 600</span>
+                  <strong>Freight in motion</strong>
+                  <p>One family changes role through weight, scale, and color.</p>
+                </div>
+                <p class="font-pairing__verdict">Safest default. Full hierarchy from weight alone.</p>
+              </div>
+
+              <div class="font-pairing__panel" data-tab-panel="contrast-pair" hidden>
+                <div class="font-pairing__sample font-pairing__sample--contrast">
+                  <span class="font-pairing__label">Display + text</span>
+                  <strong>Freight in motion</strong>
+                  <p>A distinct title voice sits above neutral working copy.</p>
+                </div>
+                <p class="font-pairing__verdict">Distinct display + neutral text. Clear contrast reads as intentional.</p>
+              </div>
+
+              <div class="font-pairing__panel" data-tab-panel="similar-pair" hidden>
+                <div class="font-pairing__sample font-pairing__sample--similar">
+                  <span class="font-pairing__label">Sans A + almost-Sans A</span>
+                  <strong>Freight in motion</strong>
+                  <p>The heading and body disagree by just enough to feel accidental.</p>
+                </div>
+                <p class="font-pairing__verdict">Two near-identical sans faces — looks like a mistake, not a choice.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 11: raw type values bundle into named roles -->
+      <section class="slide typo-slide typo-slide--tokens" aria-labelledby="typo-tokens-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid typo-study-grid--tokens">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-tokens-title">From sizes to roles</h2>
+              <p class="typo-story-lead">
+                A preview of what's coming. Right now you have raw values — <code>16px</code>, <code>24px</code> line-height, <code>600</code> weight. The next step is bundling them into named roles: &quot;body&quot; = 16 / 1.5 / 400; &quot;heading-lg&quot; = 31 / 1.2 / 600. You stop applying numbers and start applying roles. That bundle-with-a-name is a token — the bridge from these foundations to a real design system, and exactly where we go after these two days.
+              </p>
+              <p class="typo-kicker">Values become roles. Roles become tokens. That's next.</p>
+            </div>
+
+            <figure class="type-tokens reveal">
+              <figcaption>Three decisions collapse into one reusable name</figcaption>
+
+              <div class="type-tokens__bundle">
+                <div class="type-tokens__values">
+                  <span><small>size</small><code>16px</code></span>
+                  <span><small>line-height</small><code>1.5</code></span>
+                  <span><small>weight</small><code>400</code></span>
+                </div>
+                <span class="type-tokens__collapse" aria-hidden="true">→</span>
+                <div class="type-tokens__role">
+                  <span>role token</span>
+                  <strong>body</strong>
+                  <code>16 / 1.5 / 400</code>
+                </div>
+              </div>
+
+              <div class="type-tokens__bundle">
+                <div class="type-tokens__values">
+                  <span><small>size</small><code>31px</code></span>
+                  <span><small>line-height</small><code>1.2</code></span>
+                  <span><small>weight</small><code>600</code></span>
+                </div>
+                <span class="type-tokens__collapse" aria-hidden="true">→</span>
+                <div class="type-tokens__role">
+                  <span>role token</span>
+                  <strong>heading-lg</strong>
+                  <code>31 / 1.2 / 600</code>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: one tight type system working across a logistics dashboard -->
+      <section class="slide typo-slide typo-slide--applied" aria-labelledby="typo-applied-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid typo-study-grid--applied">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-applied-title">Type in the wild</h2>
+              <p class="typo-story-lead">
+                Bring it together on the thing you're about to build. A logistics dashboard is a typography stress test: dense tables need tabular numbers (figures that align in columns) and small legible labels; stat tiles need a big value with a quiet caption; nav needs clear-but-recessive labels. Same tight scale, same two weights, same baseline grid — doing very different jobs across one screen.
+              </p>
+              <p class="typo-kicker">One type system, many jobs, one dashboard.</p>
+            </div>
+
+            <div class="type-applied reveal" data-type-applied data-number-mode="proportional">
+              <div class="type-applied__controls">
+                <button class="type-applied__scale-toggle" type="button" aria-pressed="false" data-type-applied-scale>
+                  Show type scale
+                </button>
+                <div class="typo-segmented" role="group" aria-label="Dashboard number style">
+                  <button type="button" aria-pressed="false" data-type-applied-numbers="tabular">Tabular</button>
+                  <button type="button" aria-pressed="true" data-type-applied-numbers="proportional">Proportional numbers</button>
+                </div>
+              </div>
+
+              <div class="type-applied__dashboard">
+                <nav class="type-applied__nav" aria-label="Logistics example navigation">
+                  <strong>Northstar</strong>
+                  <span>Overview</span>
+                  <span>Shipments</span>
+                  <span>Exceptions</span>
+                  <small class="type-applied__role">nav-label · 12px / 600</small>
+                </nav>
+
+                <div class="type-applied__workspace">
+                  <article class="type-applied__stat">
+                    <span>In transit</span>
+                    <strong>1,248</strong>
+                    <small>+8.2% this week</small>
+                    <em class="type-applied__role">stat-value · 31px / 600</em>
+                  </article>
+
+                  <div class="type-applied__table-wrap">
+                    <div class="type-applied__table-heading">
+                      <strong>Active lanes</strong>
+                      <span>Updated 8 min ago</span>
+                      <small class="type-applied__role">section-label · 14px / 600</small>
+                    </div>
+                    <table class="type-applied__table">
+                      <thead>
+                        <tr><th>Lane</th><th>Loads</th><th>On time</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td>DEL → BOM</td><td class="type-applied__number">1,187</td><td class="type-applied__number">91.8%</td></tr>
+                        <tr><td>BLR → HYD</td><td class="type-applied__number">842</td><td class="type-applied__number">88.1%</td></tr>
+                        <tr><td>MAA → PNQ</td><td class="type-applied__number">1,111</td><td class="type-applied__number">97.4%</td></tr>
+                      </tbody>
+                    </table>
+                    <small class="type-applied__role type-applied__role--table">table-body · 13px / 400</small>
+                  </div>
+                </div>
+              </div>
+
+              <p class="type-applied__readout" aria-live="polite" data-type-applied-readout>
+                Proportional figures: the guides expose uneven digit widths and visual drift.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 13: one compact reference card for type and spacing -->
+      <section class="slide typo-slide typo-slide--cheatsheet" aria-labelledby="typo-cheatsheet-title">
+        <div class="slide-content typo-slide__content">
+          <div class="typo-study-grid typo-study-grid--cheatsheet">
+            <div class="typo-study-grid__copy reveal">
+              <h2 id="typo-cheatsheet-title">The type–space cheat sheet</h2>
+              <p class="typo-story-lead">Everything from both decks, one card.</p>
+              <p class="typo-kicker">Screenshot this one.</p>
+            </div>
+
+            <figure class="cheatsheet reveal">
+              <figcaption>Foundations · quick reference</figcaption>
+              <dl class="cheatsheet__list">
+                <div><dt>Spacing scale</dt><dd><code>4·8·12·16·24·32·48·64</code></dd></div>
+                <div><dt>Base unit</dt><dd><code>8</code> <span>(4 for tight interiors)</span></dd></div>
+                <div><dt>Type scale</dt><dd><code>base × ratio</code> <span>(1.2–1.333)</span></dd></div>
+                <div><dt>Body line-height</dt><dd><code>~1.5</code> <span>→ lands on 8</span></dd></div>
+                <div><dt>Measure</dt><dd><code>45–75 chars</code></dd></div>
+                <div><dt>Weights</dt><dd><code>2, maybe 3</code></dd></div>
+                <div><dt>Column grid</dt><dd><code>often 12</code></dd></div>
+                <div class="cheatsheet__rule"><dt>Rule</dt><dd>measure first, then trust your eye</dd></div>
+              </dl>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 14: final two-question knowledge check -->
+      <section class="slide typo-slide typo-slide--check" aria-labelledby="typo-check-title">
+        <div class="slide-content typo-slide__content typo-slide__content--check">
+          <header class="typo-check__header reveal">
+            <h2 id="typo-check-title">Quick check</h2>
+            <p>Two foundations. One shared system.</p>
+          </header>
+
+          <div class="typo-quiz-grid reveal">
+            <div class="typo-quiz" data-quiz>
+              <fieldset>
+                <legend>How do you build a type scale?</legend>
+                <div class="quiz-options">
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q1">
+                    <span>Pick each size by eye as needed</span>
+                  </label>
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q1" data-correct>
+                    <span>Multiply a base size by a fixed ratio</span>
+                  </label>
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q1">
+                    <span>Add 2px per step</span>
+                  </label>
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q1">
+                    <span>Copy a font's defaults</span>
+                  </label>
+                </div>
+              </fieldset>
+              <button type="button" class="study-button" data-quiz-check>Check answer</button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="typo-quiz__answer" data-quiz-answer hidden>
+                Right — base × ratio, multiplied not added, like a musical scale.
+              </div>
+            </div>
+
+            <div class="typo-quiz" data-quiz>
+              <fieldset>
+                <legend>Why do body line-heights tend to land on multiples of 8?</legend>
+                <div class="quiz-options">
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q2">
+                    <span>Coincidence</span>
+                  </label>
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q2">
+                    <span>Fonts require it</span>
+                  </label>
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q2" data-correct>
+                    <span>Line-height set as a ratio of an 8-based size lands on the baseline grid — type rejoins the spacing skeleton</span>
+                  </label>
+                  <label class="quiz-option">
+                    <input type="radio" name="typo-check-q2">
+                    <span>Browsers round to 8</span>
+                  </label>
+                </div>
+              </fieldset>
+              <button type="button" class="study-button" data-quiz-check>Check answer</button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="typo-quiz__answer" data-quiz-answer hidden>
+                Yes — that shared grid is vertical rhythm. Space and type are one system.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

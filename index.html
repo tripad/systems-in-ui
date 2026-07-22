@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Visual study notes and interactive guides about systems in user interfaces."
+    >
+    <title>Systems in UI — Study decks</title>
+    <link rel="stylesheet" href="./assets/css/theme.css">
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="site-header">
+        <p class="eyebrow">Study notes / interactive guides</p>
+        <h1>Systems in UI</h1>
+        <p class="site-intro">
+          Visual, topic-by-topic decks for studying the systems behind interfaces.
+        </p>
+      </header>
+
+      <section class="deck-index" aria-labelledby="deck-index-title">
+        <div class="deck-index__heading">
+          <h2 id="deck-index-title">Deck index</h2>
+          <p class="eyebrow" id="deck-status">2 decks</p>
+        </div>
+
+        <!-- These checked-in cards are the file:// fallback. When served, the
+             script below replaces them with cards rendered from decks.json. -->
+        <div class="deck-grid" id="deck-grid">
+          <article class="deck-card">
+            <a class="deck-card__link" href="./decks/foundations/">
+              <span class="deck-card__number" aria-hidden="true">01</span>
+              <h3>Below the Atom</h3>
+              <p>
+                The foundations a design system is built on — the sub-atomic layer
+                beneath atomic design.
+              </p>
+              <ul class="tag-list" aria-label="Tags">
+                <li>foundations</li>
+                <li>day-3</li>
+              </ul>
+            </a>
+          </article>
+          <article class="deck-card">
+            <a class="deck-card__link" href="./decks/spacing-grid-layout/">
+              <span class="deck-card__number" aria-hidden="true">02</span>
+              <h3>Space, Grid &amp; Layout</h3>
+              <p>
+                The spacing systems, grids, and layout decisions that make
+                interfaces feel calm and coherent.
+              </p>
+              <ul class="tag-list" aria-label="Tags">
+                <li>spacing</li>
+                <li>grid</li>
+                <li>layout</li>
+                <li>day-3</li>
+              </ul>
+            </a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      /* Fetch the manifest when HTTP-served. Browsers commonly block file://
+         fetches, so the checked-in cards above remain as a local fallback. */
+      const deckGrid = document.querySelector("#deck-grid");
+      const deckStatus = document.querySelector("#deck-status");
+
+      function makeDeckCard(deck, index) {
+        const article = document.createElement("article");
+        article.className = "deck-card";
+
+        const link = document.createElement("a");
+        link.className = "deck-card__link";
+        link.href = `./decks/${encodeURIComponent(deck.slug)}/`;
+
+        const number = document.createElement("span");
+        number.className = "deck-card__number";
+        number.setAttribute("aria-hidden", "true");
+        number.textContent = String(index + 1).padStart(2, "0");
+
+        const title = document.createElement("h3");
+        title.textContent = deck.title;
+
+        const description = document.createElement("p");
+        description.textContent = deck.description;
+
+        const tags = document.createElement("ul");
+        tags.className = "tag-list";
+        tags.setAttribute("aria-label", "Tags");
+        (deck.tags || []).forEach((tag) => {
+          const item = document.createElement("li");
+          item.textContent = tag;
+          tags.append(item);
+        });
+
+        link.append(number, title, description, tags);
+        article.append(link);
+        return article;
+      }
+
+      fetch("./decks.json", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error(`Manifest request failed: ${response.status}`);
+          return response.json();
+        })
+        .then((decks) => {
+          deckGrid.replaceChildren();
+
+          if (!decks.length) {
+            const empty = document.createElement("p");
+            empty.className = "empty-state";
+            empty.textContent = "No study decks have been added yet.";
+            deckGrid.append(empty);
+          } else {
+            decks.forEach((deck, index) => deckGrid.append(makeDeckCard(deck, index)));
+          }
+
+          deckStatus.textContent = `${decks.length} ${decks.length === 1 ? "deck" : "decks"}`;
+        })
+        .catch(() => {
+          deckStatus.title = "Using the local fallback card because decks.json could not be fetched.";
+        });
+    </script>
+  </body>
+</html>
