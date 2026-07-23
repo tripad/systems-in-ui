@@ -1,0 +1,1539 @@
+/* Deck-local editorial extensions for Reading Real Interfaces. */
+.tear-deck {
+  --color-bg-primary: #eeeeee;
+  --color-bg-secondary: #dedede;
+  --color-text-primary: #191919;
+  --color-text-secondary: #565656;
+  --color-accent: #858585;
+  --color-line: #b7b7b7;
+  --color-white-overlay: rgba(255, 255, 255, 0.32);
+  --font-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono", "Liberation Mono", monospace;
+  --tear-type-body-small: clamp(0.82rem, 1vw, 0.96rem);
+  --tear-type-code: clamp(0.76rem, 0.9vw, 0.88rem);
+  --tear-type-value: clamp(1.2rem, 1.8vw, 1.55rem);
+  --tear-space-3xs: clamp(0.2rem, 0.45vh, 0.34rem);
+  --tear-space-2xs: clamp(0.35rem, 0.8vh, 0.58rem);
+  --tear-space-tight: clamp(0.55rem, 1.3vh, 0.9rem);
+  --tear-space-panel: clamp(0.85rem, 2vh, 1.35rem);
+  --tear-content-max: 90rem;
+  --tear-reading-line: 1.48;
+  --tear-thumbnail-height: clamp(8rem, 22vh, 12.5rem);
+  --tear-line-soft: color-mix(in srgb, var(--color-line) 62%, transparent);
+  --tear-surface-soft: color-mix(in srgb, var(--color-bg-secondary) 52%, transparent);
+}
+
+.tear-deck .slide-content {
+  width: min(100%, var(--tear-content-max));
+}
+
+.tear-deck code {
+  display: inline-block;
+  padding: var(--tear-space-3xs) var(--tear-space-2xs);
+  border: var(--line-hairline);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--tear-type-code);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tear-slide__content {
+  gap: var(--tear-space-tight);
+}
+
+.tear-story-lead,
+.tear-story-turn,
+.tear-story-close {
+  margin: 0;
+  line-height: var(--tear-reading-line);
+}
+
+.tear-story-lead {
+  color: var(--color-text-primary);
+  font-size: var(--type-body);
+}
+
+.tear-story-turn {
+  padding-block: var(--tear-space-tight);
+  border-block: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-subtitle);
+}
+
+.tear-story-close {
+  font-size: var(--tear-type-body-small);
+}
+
+.tear-kicker,
+.tear-library-rule {
+  width: fit-content;
+  max-width: none;
+  margin: 0;
+  padding-block-start: var(--tear-space-tight);
+  border-top: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--tear-type-body-small);
+  font-weight: 600;
+  line-height: var(--tear-reading-line);
+}
+
+/* Slide 1: an interface specimen being measured, not decorated. */
+.tear-slide--title .tear-slide__content {
+  align-items: flex-start;
+}
+
+.tear-slide--title h1 {
+  max-width: 10ch;
+  margin-block: 0;
+  font-size: var(--type-display);
+}
+
+.tear-slide__subtitle {
+  max-width: 31rem;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-subtitle);
+}
+
+.tear-slide__hook {
+  max-width: 39rem;
+  margin: var(--space-sm) 0 0;
+  padding-block-start: var(--space-sm);
+  border-top: var(--line-hairline);
+}
+
+.tear-title-specimen {
+  position: absolute;
+  top: 50%;
+  right: clamp(3rem, 8vw, 7rem);
+  width: clamp(18rem, 34vw, 31rem);
+  aspect-ratio: 4 / 3;
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.tear-title-specimen__frame {
+  position: absolute;
+  inset: var(--space-sm);
+  border: var(--line-hairline);
+}
+
+.tear-title-specimen__sidebar {
+  position: absolute;
+  top: var(--space-sm);
+  bottom: var(--space-sm);
+  left: var(--space-sm);
+  width: 24%;
+  border-right: var(--line-hairline);
+  background: var(--tear-surface-soft);
+}
+
+.tear-title-specimen__topbar {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  left: calc(var(--space-sm) + 24%);
+  height: 15%;
+  border-bottom: var(--line-hairline);
+}
+
+.tear-title-specimen__measure {
+  position: absolute;
+  display: grid;
+  min-width: clamp(1.7rem, 3vw, 2.25rem);
+  min-height: clamp(1.35rem, 2.5vw, 1.8rem);
+  padding-inline: var(--tear-space-3xs);
+  place-items: center;
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+}
+
+.tear-title-specimen__measure--x {
+  right: 18%;
+  bottom: 23%;
+}
+
+.tear-title-specimen__measure--y {
+  top: 22%;
+  left: 30%;
+}
+
+/* Slide 2: creation's two questions collapse to one measurable problem. */
+.tear-why-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.85fr) minmax(31rem, 1.15fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.tear-why-copy {
+  display: grid;
+  gap: var(--tear-space-tight);
+}
+
+.tear-why-copy h2,
+.tear-why-copy p {
+  margin: 0;
+}
+
+.tear-question-frame {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+}
+
+.tear-question-frame__row {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-sm);
+  align-items: start;
+  padding: var(--space-sm);
+}
+
+.tear-question-frame__row--muted {
+  color: var(--color-accent);
+}
+
+.tear-question-frame__index {
+  display: grid;
+  width: var(--control-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border: var(--line-hairline);
+  border-radius: var(--radius-circle);
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+}
+
+.tear-question-frame__row p,
+.tear-question-frame__row small,
+.tear-question-frame__row strong {
+  display: block;
+  margin: 0;
+}
+
+.tear-question-frame__row small {
+  margin-block-end: var(--tear-space-2xs);
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.06rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.tear-question-frame__row strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--tear-type-value);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.tear-question-frame__operator {
+  display: grid;
+  padding-inline: var(--tear-space-tight);
+  place-items: center;
+  border-inline: var(--line-hairline);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+}
+
+.tear-question-frame__resolution {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--tear-space-tight) var(--space-sm);
+  border-top: var(--line-hairline);
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+}
+
+.tear-question-frame__resolution span {
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.06rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.tear-question-frame__resolution strong {
+  font-size: var(--tear-type-body-small);
+}
+
+/* Slide 3: five references presented as one continuous comparative shelf. */
+.tear-slide__content--library {
+  gap: var(--space-sm);
+}
+
+.tear-page-head {
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.9fr) minmax(24rem, 1.1fr);
+  gap: var(--tear-space-2xs) var(--space-md);
+  align-items: end;
+}
+
+.tear-page-head .eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.tear-page-head h2,
+.tear-page-head > p:last-child {
+  max-width: none;
+  margin: 0;
+}
+
+.tear-page-head > p:last-child {
+  font-size: var(--tear-type-body-small);
+  line-height: var(--tear-reading-line);
+}
+
+.tear-library {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: var(--line-hairline);
+}
+
+.tear-reference {
+  min-width: 0;
+  padding: var(--tear-space-panel);
+}
+
+.tear-reference + .tear-reference {
+  border-left: var(--line-hairline);
+}
+
+.tear-reference__thumb {
+  position: relative;
+  height: var(--tear-thumbnail-height);
+  overflow: hidden;
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+}
+
+.tear-reference__thumb span {
+  position: absolute;
+  display: block;
+  border: var(--line-hairline);
+  background: var(--tear-surface-soft);
+}
+
+.tear-reference__thumb--github span:nth-child(1) {
+  inset: 0 0 auto;
+  height: 18%;
+}
+
+.tear-reference__thumb--github span:nth-child(2) {
+  top: 28%;
+  bottom: 8%;
+  left: 8%;
+  width: 28%;
+}
+
+.tear-reference__thumb--github span:nth-child(3) {
+  top: 28%;
+  right: 8%;
+  bottom: 46%;
+  left: 44%;
+}
+
+.tear-reference__thumb--github span:nth-child(4) {
+  right: 8%;
+  bottom: 8%;
+  left: 44%;
+  height: 28%;
+}
+
+.tear-reference__thumb--grafana span:nth-child(1) {
+  inset: 0 auto 0 0;
+  width: 18%;
+}
+
+.tear-reference__thumb--grafana span:nth-child(2) {
+  top: 8%;
+  right: 7%;
+  left: 25%;
+  height: 22%;
+}
+
+.tear-reference__thumb--grafana span:nth-child(3) {
+  top: 38%;
+  bottom: 8%;
+  left: 25%;
+  width: 31%;
+}
+
+.tear-reference__thumb--grafana span:nth-child(4) {
+  top: 38%;
+  right: 7%;
+  bottom: 8%;
+  width: 31%;
+}
+
+.tear-reference__thumb--shadcn span:nth-child(1) {
+  inset: 8% 7% auto;
+  height: 15%;
+}
+
+.tear-reference__thumb--shadcn span:nth-child(2) {
+  top: 31%;
+  right: 7%;
+  left: 7%;
+  height: 16%;
+}
+
+.tear-reference__thumb--shadcn span:nth-child(3) {
+  top: 55%;
+  right: 7%;
+  left: 7%;
+  height: 12%;
+}
+
+.tear-reference__thumb--shadcn span:nth-child(4) {
+  top: 75%;
+  right: 7%;
+  left: 7%;
+  height: 12%;
+}
+
+.tear-reference__thumb--notion span:nth-child(1) {
+  inset: 0 auto 0 0;
+  width: 21%;
+}
+
+.tear-reference__thumb--notion span:nth-child(2) {
+  top: 12%;
+  right: 14%;
+  left: 31%;
+  height: 12%;
+}
+
+.tear-reference__thumb--notion span:nth-child(3) {
+  top: 34%;
+  right: 22%;
+  left: 31%;
+  height: 8%;
+}
+
+.tear-reference__thumb--notion span:nth-child(4) {
+  top: 50%;
+  right: 14%;
+  bottom: 12%;
+  left: 31%;
+}
+
+.tear-reference__thumb--content span:nth-child(1) {
+  top: 8%;
+  right: 8%;
+  left: 8%;
+  height: 26%;
+}
+
+.tear-reference__thumb--content span:nth-child(2) {
+  top: 42%;
+  bottom: 8%;
+  left: 8%;
+  width: 24%;
+}
+
+.tear-reference__thumb--content span:nth-child(3) {
+  top: 42%;
+  bottom: 8%;
+  left: 38%;
+  width: 24%;
+}
+
+.tear-reference__thumb--content span:nth-child(4) {
+  top: 42%;
+  right: 8%;
+  bottom: 8%;
+  width: 24%;
+}
+
+.tear-reference__copy {
+  display: grid;
+  gap: var(--tear-space-3xs);
+  padding-block-start: var(--tear-space-tight);
+}
+
+.tear-reference__copy p {
+  max-width: none;
+  margin: 0;
+}
+
+.tear-reference__copy p:first-child {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--tear-space-2xs);
+  align-items: baseline;
+}
+
+.tear-reference__copy span {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+}
+
+.tear-reference__copy strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-subtitle);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.tear-reference__copy p:last-child {
+  font-size: var(--type-label);
+  line-height: 1.4;
+}
+
+/* Slide 4: a strict vertical reading order with the reason beside it. */
+.tear-protocol-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.82fr) minmax(31rem, 1.18fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.tear-protocol-copy {
+  display: grid;
+  gap: var(--tear-space-tight);
+}
+
+.tear-protocol-copy h2,
+.tear-protocol-copy p {
+  margin: 0;
+}
+
+.tear-protocol-warning {
+  margin: 0;
+  padding: var(--tear-space-tight) 0 var(--tear-space-tight) var(--space-sm);
+  border-left: clamp(0.12rem, 0.2vw, 0.18rem) solid var(--color-text-primary);
+  color: var(--color-text-primary);
+  font-size: var(--tear-type-body-small);
+  line-height: var(--tear-reading-line);
+}
+
+.tear-protocol-flow {
+  display: grid !important;
+  max-width: none !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: var(--line-hairline);
+  list-style: none;
+}
+
+.tear-protocol-flow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-sm);
+  align-items: center;
+  min-width: 0;
+  padding: var(--tear-space-tight) var(--space-sm);
+}
+
+.tear-protocol-flow li + li {
+  border-top: var(--line-hairline);
+}
+
+.tear-protocol-flow li + li::before {
+  position: absolute;
+  top: calc(-1 * var(--tear-space-tight));
+  left: calc(var(--space-sm) + (var(--control-size) / 2));
+  z-index: 2;
+  padding-inline: var(--tear-space-3xs);
+  background: var(--color-bg-primary);
+  color: var(--color-accent);
+  content: "↓";
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  transform: translateX(-50%);
+}
+
+.tear-protocol-flow > li > span {
+  display: grid;
+  width: var(--control-size);
+  aspect-ratio: 1;
+  place-items: center;
+  border: var(--line-hairline);
+  border-radius: var(--radius-circle);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+}
+
+.tear-protocol-flow p,
+.tear-protocol-flow strong,
+.tear-protocol-flow small {
+  display: block;
+  max-width: none;
+  margin: 0;
+}
+
+.tear-protocol-flow strong {
+  color: var(--color-text-primary);
+  font-size: var(--tear-type-body-small);
+}
+
+.tear-protocol-flow small {
+  margin-block-start: var(--tear-space-3xs);
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  line-height: 1.35;
+}
+
+/* Slide 5: nearby readings converge on a repeating value. */
+.tear-noise-layout {
+  display: grid;
+  grid-template-columns: minmax(21rem, 0.88fr) minmax(31rem, 1.12fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.tear-noise-copy {
+  display: grid;
+  gap: var(--tear-space-tight);
+}
+
+.tear-noise-copy h2,
+.tear-noise-copy p {
+  margin: 0;
+}
+
+.tear-noise-rules {
+  display: grid;
+  margin: 0;
+}
+
+.tear-noise-rules > div {
+  display: grid;
+  grid-template-columns: minmax(11rem, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--space-sm);
+  padding-block: var(--tear-space-tight);
+  border-top: var(--line-hairline);
+}
+
+.tear-noise-rules > div:last-child {
+  border-bottom: var(--line-hairline);
+}
+
+.tear-noise-rules dt,
+.tear-noise-rules dd {
+  margin: 0;
+  font-size: var(--type-label);
+  line-height: 1.4;
+}
+
+.tear-noise-rules dt {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.tear-noise-plot {
+  display: grid;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-sm);
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+}
+
+.tear-noise-plot__axis {
+  position: relative;
+  height: clamp(8rem, 19vh, 11rem);
+  border-bottom: var(--line-hairline);
+  background-image:
+    linear-gradient(to right, var(--tear-line-soft) 1px, transparent 1px);
+  background-size: 25% 100%;
+}
+
+.tear-noise-plot__axis::before {
+  position: absolute;
+  top: 12%;
+  right: 25%;
+  bottom: 0;
+  left: 25%;
+  border-inline: 1px dashed var(--color-line);
+  background: var(--tear-surface-soft);
+  content: "";
+}
+
+.tear-noise-plot__mark {
+  position: absolute;
+  bottom: var(--tear-space-2xs);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  transform: translateX(-50%);
+}
+
+.tear-noise-plot__mark--22 {
+  left: 0;
+  transform: none;
+}
+
+.tear-noise-plot__mark--23 {
+  left: 25%;
+}
+
+.tear-noise-plot__mark--24 {
+  left: 50%;
+  color: var(--color-text-primary);
+  font-size: var(--tear-type-value);
+  font-weight: 600;
+}
+
+.tear-noise-plot__mark--25 {
+  left: 75%;
+}
+
+.tear-noise-plot__mark--26 {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.tear-noise-plot__target {
+  position: absolute;
+  top: var(--tear-space-tight);
+  left: 50%;
+  padding: var(--tear-space-3xs) var(--tear-space-2xs);
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.06rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.tear-noise-plot__readings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: var(--line-hairline);
+}
+
+.tear-noise-plot__readings > span {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--tear-space-tight);
+  align-items: center;
+  padding: var(--tear-space-tight);
+}
+
+.tear-noise-plot__readings > span + span {
+  border-left: var(--line-hairline);
+}
+
+.tear-noise-plot__readings small {
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.05rem, 0.1vw, 0.08rem);
+  text-transform: uppercase;
+}
+
+.tear-noise-plot__readings strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--tear-type-value);
+}
+
+.tear-noise-plot figcaption {
+  max-width: none;
+  color: var(--color-text-primary);
+  font-size: var(--tear-type-body-small);
+  line-height: var(--tear-reading-line);
+}
+
+/* Slide 6: a reserved full-width stage for the measuring instrument. */
+.tear-slide__content--measure-demo {
+  gap: var(--tear-space-tight);
+}
+
+.tear-page-head--single {
+  grid-template-columns: 1fr;
+}
+
+.tear-page-head--single > p:last-child {
+  max-width: 62rem;
+}
+
+.tear-embed-measure {
+  display: grid;
+  width: 100%;
+  height: clamp(16rem, 42vh, 25rem);
+  overflow: hidden;
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+}
+
+.tear-embed-measure > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tear-measure-callout {
+  max-width: none;
+  margin: 0;
+  padding-block-start: var(--tear-space-tight);
+  border-top: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--tear-type-body-small);
+  line-height: var(--tear-reading-line);
+}
+
+/* Slide 7: the stock tabs contract, composed as a measuring field guide. */
+.tear-slide__content--tools {
+  gap: var(--space-sm);
+}
+
+.tear-tools-tabs {
+  width: 100%;
+}
+
+.tear-tools-tabs .tab-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border: var(--line-hairline);
+}
+
+.tear-tools-tabs [data-tab] {
+  min-height: var(--control-size);
+  padding: var(--tear-space-tight) var(--space-sm);
+  border: 0;
+  border-bottom: clamp(0.12rem, 0.2vw, 0.18rem) solid transparent;
+  text-align: left;
+}
+
+.tear-tools-tabs [data-tab] + [data-tab] {
+  border-left: var(--line-hairline);
+}
+
+.tear-tools-tabs [data-tab][aria-selected="true"] {
+  border-bottom-color: var(--color-text-primary);
+  background: var(--color-white-overlay);
+}
+
+.tear-tool-panel {
+  min-height: clamp(11.5rem, 25vh, 15rem);
+  padding: var(--space-sm);
+  border: var(--line-hairline);
+  border-top: 0;
+  background: var(--color-white-overlay);
+}
+
+.tear-tool-panel__lead {
+  max-width: none;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  line-height: 1.2;
+}
+
+.tear-tool-panel__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: var(--space-sm) 0 0;
+  border-block: var(--line-hairline);
+}
+
+.tear-tool-panel__steps > div {
+  min-width: 0;
+  padding: var(--tear-space-tight);
+}
+
+.tear-tool-panel__steps > div + div {
+  border-left: var(--line-hairline);
+}
+
+.tear-tool-panel__steps dt,
+.tear-tool-panel__steps dd {
+  margin: 0;
+}
+
+.tear-tool-panel__steps dt {
+  margin-block-end: var(--tear-space-2xs);
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: clamp(0.06rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.tear-tool-panel__steps dd {
+  color: var(--color-text-primary);
+  font-size: var(--tear-type-body-small);
+  line-height: var(--tear-reading-line);
+}
+
+/* Slide 8: fixed shell and independent scroll regions in one dense skeleton. */
+.tear-anatomy-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.82fr) minmax(34rem, 1.18fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.tear-anatomy-copy {
+  display: grid;
+  gap: var(--tear-space-tight);
+}
+
+.tear-anatomy-copy h2,
+.tear-anatomy-copy p {
+  margin: 0;
+}
+
+.tear-app-anatomy {
+  display: grid;
+  gap: var(--tear-space-tight);
+  margin: 0;
+  padding: var(--tear-space-panel);
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+}
+
+.tear-app-anatomy__shell {
+  position: relative;
+  display: grid;
+  height: clamp(19rem, 44vh, 26rem);
+  grid-template:
+    "topbar topbar topbar" clamp(2.7rem, 7vh, 3.5rem)
+    "nav main utility" minmax(0, 1fr)
+    / minmax(6rem, 0.28fr) minmax(14rem, 1fr) minmax(7rem, 0.34fr);
+  overflow: hidden;
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+}
+
+.tear-app-anatomy__topbar,
+.tear-app-anatomy__nav,
+.tear-app-anatomy__main,
+.tear-app-anatomy__utility {
+  position: relative;
+  min-width: 0;
+  padding: var(--tear-space-tight);
+}
+
+.tear-app-anatomy__topbar {
+  grid-area: topbar;
+  display: flex;
+  gap: var(--tear-space-tight);
+  align-items: center;
+  border-bottom: var(--line-hairline);
+  background: var(--tear-surface-soft);
+}
+
+.tear-app-anatomy__nav {
+  grid-area: nav;
+  display: grid;
+  gap: var(--tear-space-tight);
+  align-content: start;
+  border-right: var(--line-hairline);
+}
+
+.tear-app-anatomy__main {
+  grid-area: main;
+  border-right: 1px dashed var(--color-line);
+  border-left: 1px dashed var(--color-line);
+}
+
+.tear-app-anatomy__utility {
+  grid-area: utility;
+  display: grid;
+  gap: var(--tear-space-tight);
+  align-content: start;
+  border-left: var(--line-hairline);
+}
+
+.tear-app-anatomy__topbar > span,
+.tear-app-anatomy__nav > span,
+.tear-app-anatomy__main > span,
+.tear-app-anatomy__utility > span {
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+  font-style: normal;
+  letter-spacing: clamp(0.04rem, 0.08vw, 0.06rem);
+  text-transform: uppercase;
+}
+
+.tear-app-anatomy__topbar i,
+.tear-app-anatomy__nav i,
+.tear-app-anatomy__utility i,
+.tear-app-anatomy__cards i,
+.tear-app-anatomy__rows i {
+  display: block;
+  border: var(--line-hairline);
+  background: var(--color-white-overlay);
+}
+
+.tear-app-anatomy__topbar i {
+  width: clamp(3rem, 7vw, 5rem);
+  height: clamp(0.75rem, 1.6vh, 1rem);
+}
+
+.tear-app-anatomy__topbar i:first-of-type {
+  margin-left: auto;
+}
+
+.tear-app-anatomy__nav i {
+  height: clamp(1rem, 2.8vh, 1.5rem);
+}
+
+.tear-app-anatomy__utility i {
+  height: clamp(4rem, 10vh, 6rem);
+}
+
+.tear-app-anatomy__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tear-space-tight);
+  margin-block-start: var(--space-sm);
+}
+
+.tear-app-anatomy__cards i {
+  height: clamp(4rem, 9vh, 5.4rem);
+}
+
+.tear-app-anatomy__rows {
+  display: grid;
+  gap: var(--tear-space-tight);
+  margin-block-start: var(--space-sm);
+}
+
+.tear-app-anatomy__rows i {
+  height: clamp(1.3rem, 3.2vh, 2rem);
+}
+
+.tear-app-anatomy__scroll {
+  position: absolute;
+  z-index: 2;
+  padding: var(--tear-space-3xs) var(--tear-space-2xs);
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.04rem, 0.08vw, 0.06rem);
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.tear-app-anatomy__scroll--main {
+  right: 25%;
+  bottom: var(--tear-space-tight);
+}
+
+.tear-app-anatomy__scroll--utility {
+  right: var(--tear-space-2xs);
+  bottom: var(--tear-space-tight);
+}
+
+.tear-app-anatomy figcaption {
+  max-width: none;
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  letter-spacing: clamp(0.04rem, 0.08vw, 0.06rem);
+  text-transform: uppercase;
+}
+
+/* Slide 9: five required fields, each paired with its evidence. */
+.tear-slide__content--deliverable {
+  gap: var(--space-sm);
+}
+
+.tear-deliverable {
+  display: grid;
+  margin: 0;
+  border: var(--line-hairline);
+}
+
+.tear-deliverable > div {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.7fr) minmax(15rem, 1.08fr) minmax(18rem, 1.22fr);
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--tear-space-tight) var(--space-sm);
+}
+
+.tear-deliverable > div + div {
+  border-top: var(--line-hairline);
+}
+
+.tear-deliverable dt,
+.tear-deliverable dd {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--type-label);
+  line-height: 1.38;
+}
+
+.tear-deliverable dt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--tear-space-tight);
+  align-items: center;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  letter-spacing: clamp(0.04rem, 0.08vw, 0.06rem);
+  text-transform: uppercase;
+}
+
+.tear-deliverable dt span {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--type-micro);
+}
+
+.tear-deliverable dd:nth-of-type(1) {
+  color: var(--color-text-primary);
+}
+
+.tear-deliverable dd:nth-of-type(2) {
+  color: var(--color-text-secondary);
+}
+
+.tear-deliverable-close {
+  max-width: none;
+  margin: 0;
+  padding: var(--tear-space-tight) 0 0 var(--space-sm);
+  border-top: var(--line-hairline);
+  border-left: clamp(0.12rem, 0.2vw, 0.18rem) solid var(--color-text-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-subtitle);
+  line-height: 1.35;
+}
+
+/* Decision at 1200: reduce the visual footprint before changing reading order. */
+@media (max-width: 1200px) {
+  .tear-title-specimen {
+    right: var(--space-pad-x);
+    width: clamp(17rem, 31vw, 24rem);
+  }
+
+  .tear-library {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tear-reference:nth-child(4),
+  .tear-reference:nth-child(5) {
+    border-top: var(--line-hairline);
+  }
+
+  .tear-reference:nth-child(4) {
+    border-left: 0;
+  }
+
+  .tear-reference__thumb {
+    height: clamp(5.2rem, 13vh, 7rem);
+  }
+
+  .tear-reference__copy strong {
+    font-size: var(--tear-type-body-small);
+  }
+
+  .tear-tool-panel {
+    min-height: clamp(11rem, 24vh, 14rem);
+  }
+
+  .tear-anatomy-layout {
+    grid-template-columns: minmax(18rem, 0.78fr) minmax(29rem, 1.22fr);
+    gap: var(--space-sm);
+  }
+
+  .tear-deliverable > div {
+    grid-template-columns: minmax(9rem, 0.68fr) minmax(14rem, 1fr) minmax(17rem, 1.32fr);
+  }
+}
+
+/* Decision at 1024: stack explanatory sections and keep comparisons intact. */
+@media (max-width: 1024px) {
+  .tear-title-specimen {
+    opacity: 0.48;
+  }
+
+  .tear-why-layout,
+  .tear-noise-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .tear-why-copy,
+  .tear-noise-copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--tear-space-tight) var(--space-sm);
+  }
+
+  .tear-why-copy h2,
+  .tear-noise-copy h2 {
+    grid-column: 1 / -1;
+  }
+
+  .tear-story-turn,
+  .tear-noise-rules {
+    grid-column: 1 / -1;
+  }
+
+  .tear-page-head {
+    grid-template-columns: 1fr;
+    gap: var(--tear-space-2xs);
+  }
+
+  .tear-page-head .eyebrow {
+    grid-column: auto;
+  }
+
+  .tear-protocol-layout {
+    grid-template-columns: minmax(17rem, 0.78fr) minmax(24rem, 1.22fr);
+    gap: var(--space-sm);
+  }
+
+  .tear-protocol-flow li {
+    padding-block: var(--tear-space-2xs);
+  }
+
+  .tear-tool-panel__steps dd {
+    font-size: var(--type-label);
+  }
+
+  .tear-app-anatomy__shell {
+    height: clamp(16rem, 38vh, 21rem);
+    grid-template-columns: minmax(5.5rem, 0.25fr) minmax(13rem, 1fr) minmax(6.5rem, 0.31fr);
+  }
+
+  .tear-deliverable > div {
+    gap: var(--tear-space-tight);
+    padding-block: var(--tear-space-2xs);
+  }
+
+  .tear-deliverable dd,
+  .tear-deliverable dt {
+    font-size: var(--type-micro);
+  }
+}
+
+/* Decision at 768: preserve the reading order in one column. */
+@media (max-width: 768px) {
+  .tear-slide--title .tear-slide__content {
+    justify-content: flex-start;
+    padding-block-start: clamp(5rem, 14vh, 7rem);
+  }
+
+  .tear-title-specimen {
+    top: auto;
+    right: var(--space-pad-x);
+    bottom: clamp(5rem, 12vh, 7rem);
+    left: var(--space-pad-x);
+    width: auto;
+    height: clamp(8rem, 20vh, 11rem);
+    aspect-ratio: auto;
+    transform: none;
+  }
+
+  .tear-why-copy,
+  .tear-noise-copy,
+  .tear-protocol-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tear-question-frame {
+    grid-template-columns: 1fr;
+  }
+
+  .tear-question-frame__operator {
+    min-height: var(--control-size);
+    border-block: var(--line-hairline);
+    border-inline: 0;
+  }
+
+  .tear-question-frame__resolution {
+    grid-column: auto;
+  }
+
+  .tear-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tear-reference {
+    border-top: var(--line-hairline);
+  }
+
+  .tear-reference:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .tear-reference:nth-child(-n + 2) {
+    border-top: 0;
+  }
+
+  .tear-reference__thumb {
+    display: none;
+  }
+
+  .tear-protocol-copy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tear-space-2xs) var(--space-sm);
+  }
+
+  .tear-protocol-copy .eyebrow,
+  .tear-protocol-copy h2 {
+    grid-column: 1 / -1;
+  }
+
+  .tear-protocol-warning {
+    padding-block: var(--tear-space-2xs);
+  }
+
+  .tear-protocol-flow li {
+    padding: var(--tear-space-3xs) var(--tear-space-tight);
+  }
+
+  .tear-noise-rules > div {
+    grid-template-columns: 1fr;
+    gap: var(--tear-space-3xs);
+  }
+
+  .tear-noise-plot__axis {
+    height: clamp(5rem, 12vh, 7rem);
+  }
+
+  .tear-embed-measure {
+    height: clamp(13rem, 31vh, 17rem);
+  }
+
+  .tear-tools-tabs .tab-list {
+    grid-template-columns: 1fr;
+  }
+
+  .tear-tools-tabs [data-tab] {
+    padding: var(--tear-space-2xs) var(--tear-space-tight);
+  }
+
+  .tear-tools-tabs [data-tab] + [data-tab] {
+    border-top: var(--line-hairline);
+    border-left: 0;
+  }
+
+  .tear-tool-panel {
+    min-height: 0;
+    padding: var(--tear-space-tight);
+  }
+
+  .tear-tool-panel__lead {
+    font-size: var(--type-subtitle);
+  }
+
+  .tear-tool-panel__steps {
+    grid-template-columns: 1fr;
+    margin-block-start: var(--tear-space-tight);
+  }
+
+  .tear-tool-panel__steps > div {
+    display: grid;
+    grid-template-columns: minmax(5rem, 0.36fr) minmax(0, 1.64fr);
+    gap: var(--tear-space-tight);
+    padding: var(--tear-space-2xs);
+  }
+
+  .tear-tool-panel__steps > div + div {
+    border-top: var(--line-hairline);
+    border-left: 0;
+  }
+
+  .tear-tool-panel__steps dt {
+    margin: 0;
+  }
+
+  .tear-anatomy-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .tear-anatomy-copy {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tear-space-2xs) var(--space-sm);
+  }
+
+  .tear-anatomy-copy .eyebrow,
+  .tear-anatomy-copy h2 {
+    grid-column: 1 / -1;
+  }
+
+  .tear-app-anatomy {
+    padding: var(--tear-space-tight);
+  }
+
+  .tear-app-anatomy__shell {
+    height: clamp(10rem, 23vh, 12rem);
+  }
+
+  .tear-app-anatomy__cards i {
+    height: clamp(2.6rem, 6vh, 3.5rem);
+  }
+
+  .tear-app-anatomy__rows {
+    gap: var(--tear-space-2xs);
+    margin-block-start: var(--tear-space-tight);
+  }
+
+  .tear-app-anatomy__rows i {
+    height: clamp(0.85rem, 2vh, 1.1rem);
+  }
+
+  .tear-app-anatomy__rows i:nth-child(n + 4) {
+    display: none;
+  }
+
+  .tear-app-anatomy__utility i {
+    height: clamp(2.7rem, 6.5vh, 3.7rem);
+  }
+
+  .tear-deliverable > div {
+    grid-template-columns: 1fr;
+    gap: var(--tear-space-3xs);
+  }
+
+  .tear-deliverable dt {
+    grid-template-columns: auto 1fr;
+  }
+
+  .tear-deliverable-close {
+    font-size: var(--tear-type-body-small);
+  }
+}
+
+@media (max-height: 700px) {
+  .tear-reference__thumb {
+    height: clamp(4.7rem, 12vh, 6rem);
+  }
+
+  .tear-question-frame__row {
+    padding: var(--tear-space-tight);
+  }
+
+  .tear-protocol-flow li {
+    padding-block: var(--tear-space-2xs);
+  }
+}
+
+@media (max-height: 600px) {
+  .tear-story-lead,
+  .tear-story-close,
+  .tear-kicker,
+  .tear-library-rule,
+  .tear-page-head > p:last-child {
+    font-size: var(--type-label);
+    line-height: 1.35;
+  }
+
+  .tear-reference__thumb {
+    display: none;
+  }
+
+  .tear-protocol-warning {
+    padding-block: var(--tear-space-2xs);
+    font-size: var(--type-label);
+  }
+
+  .tear-noise-plot__axis {
+    height: clamp(4.5rem, 14vh, 6rem);
+  }
+
+  .tear-embed-measure {
+    height: clamp(11rem, 36vh, 15rem);
+  }
+
+  .tear-measure-callout {
+    font-size: var(--type-label);
+    line-height: 1.35;
+  }
+
+  .tear-tool-panel__lead,
+  .tear-tool-panel__steps dd,
+  .tear-deliverable-close {
+    font-size: var(--type-label);
+  }
+
+  .tear-app-anatomy__shell {
+    height: clamp(11rem, 34vh, 15rem);
+  }
+
+  .tear-deliverable > div {
+    padding-block: var(--tear-space-3xs);
+  }
+
+  .tear-deliverable dd,
+  .tear-deliverable dt {
+    line-height: 1.25;
+  }
+}
+
+@media (max-height: 500px) {
+  .tear-question-frame__row {
+    padding: var(--tear-space-2xs);
+  }
+
+  .tear-reference {
+    padding: var(--tear-space-tight);
+  }
+
+  .tear-protocol-flow small,
+  .tear-noise-plot figcaption {
+    font-size: var(--type-micro);
+  }
+
+  .tear-tool-panel__lead {
+    font-size: var(--type-label);
+  }
+
+  .tear-embed-measure {
+    height: clamp(9rem, 33vh, 12rem);
+  }
+
+  .tear-measure-callout {
+    padding-block-start: var(--tear-space-2xs);
+    font-size: var(--type-micro);
+  }
+
+  .tear-tool-panel__steps {
+    margin-block-start: var(--tear-space-2xs);
+  }
+
+  .tear-tool-panel__steps > div {
+    padding: var(--tear-space-3xs);
+  }
+
+  .tear-app-anatomy__shell {
+    height: clamp(9rem, 31vh, 12rem);
+  }
+
+  .tear-deliverable-close {
+    padding-block-start: var(--tear-space-2xs);
+    font-size: var(--type-micro);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tear-title-specimen {
+    transition-duration: 0.01ms !important;
+  }
+}

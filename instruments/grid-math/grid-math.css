@@ -1,0 +1,396 @@
+.inst-grid-math-controls {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.25rem;
+  padding-top: 0.75rem;
+  border-top: var(--line-hairline);
+}
+
+.inst-grid-math-width-control {
+  display: inline-flex;
+  min-height: var(--inst-control-height);
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: 0.6rem;
+  border: var(--line-hairline);
+}
+
+.inst-grid-math-number {
+  width: 5.25rem;
+  min-height: calc(var(--inst-control-height) - 2px);
+  padding: 0.35rem 0.45rem;
+  border: 0;
+  border-left: var(--line-hairline);
+  border-radius: var(--radius-none);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-family: var(--inst-font-mono);
+  font-size: 0.78rem;
+}
+
+.inst-grid-math-number__unit {
+  padding-right: 0.55rem;
+  color: var(--color-accent);
+  font-family: var(--inst-font-mono);
+  font-size: 0.72rem;
+}
+
+.inst-grid-math-preset {
+  text-transform: none;
+}
+
+.inst-grid-math-demo {
+  --inst-grid-math-cols: 12;
+  --inst-grid-math-gutter: 24px;
+  --inst-grid-math-margin: 24px;
+  --inst-grid-math-bg: #f2f2f2;
+  --inst-grid-math-surface: #ffffff;
+  --inst-grid-math-surface-2: #e4e4e4;
+  --inst-grid-math-surface-3: #d2d2d2;
+  --inst-grid-math-line: #b8b8b8;
+  --inst-grid-math-ink: #202020;
+  --inst-grid-math-muted: #666666;
+  --inst-grid-math-demo-pad: clamp(16px, 3cqi, 40px);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 72px var(--inst-grid-math-demo-pad) 32px;
+  background: var(--inst-grid-math-bg);
+  color: var(--inst-grid-math-muted);
+  font-family: var(--font-body);
+  scrollbar-width: none;
+}
+
+.inst-grid-math-demo::-webkit-scrollbar {
+  display: none;
+}
+
+.inst-grid-math-result-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.62fr) minmax(0, 1.38fr);
+  gap: clamp(24px, 5cqi, 64px);
+  align-items: end;
+}
+
+.inst-grid-math-result {
+  position: relative;
+  min-width: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--inst-grid-math-line);
+  color: var(--inst-grid-math-ink);
+  white-space: nowrap;
+}
+
+.inst-grid-math-kicker,
+.inst-grid-math-render__title {
+  margin: 0;
+  color: var(--inst-grid-math-muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.inst-grid-math-result__value {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(3.75rem, 10cqi, 8rem);
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.9;
+}
+
+.inst-grid-math-result__unit {
+  margin-left: 0.4em;
+  font-family: var(--inst-font-mono);
+  font-size: clamp(0.8rem, 1.8cqi, 1.15rem);
+}
+
+.inst-grid-math-result__status {
+  margin: 12px 0 0;
+  color: var(--inst-grid-math-muted);
+  font-family: var(--inst-font-mono);
+  font-size: 11px;
+  white-space: normal;
+}
+
+.inst-root[data-inst-grid-math-fractional="true"]
+  .inst-grid-math-result__value {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.1em;
+}
+
+.inst-root[data-inst-grid-math-invalid="true"]
+  .inst-grid-math-result__value {
+  color: var(--inst-grid-math-muted);
+}
+
+.inst-grid-math-equation {
+  min-width: 0;
+}
+
+.inst-grid-math-equation__symbolic {
+  margin: 0 0 12px;
+  color: var(--inst-grid-math-muted);
+  font-family: var(--inst-font-mono);
+  font-size: clamp(0.72rem, 1.3cqi, 0.9rem);
+}
+
+.inst-grid-math-equation__live {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.inst-grid-math-equation__operator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--inst-grid-math-muted);
+  font-family: var(--inst-font-mono);
+  font-size: clamp(0.95rem, 2cqi, 1.35rem);
+}
+
+.inst-grid-math-term {
+  display: grid;
+  min-width: 64px;
+  gap: 5px;
+  padding: 8px 10px;
+  border-block: 1px solid var(--inst-grid-math-line);
+  transform: translateX(0);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.inst-grid-math-term__label {
+  color: var(--inst-grid-math-muted);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.06rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.inst-grid-math-term__value {
+  color: var(--inst-grid-math-ink);
+  font-family: var(--inst-font-mono);
+  font-size: clamp(0.95rem, 2cqi, 1.3rem);
+  line-height: 1;
+}
+
+.inst-grid-math-term--gap-count {
+  border-color: var(--inst-grid-math-ink);
+  background: var(--inst-grid-math-ink);
+}
+
+.inst-grid-math-term--gap-count .inst-grid-math-term__label,
+.inst-grid-math-term--gap-count .inst-grid-math-term__value {
+  color: #ffffff;
+}
+
+.inst-grid-math-gap-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--inst-grid-math-line);
+  font-size: 11px;
+}
+
+.inst-grid-math-gap-note strong {
+  color: var(--inst-grid-math-ink);
+  font-weight: 600;
+}
+
+.inst-grid-math-warning {
+  margin: 20px 0 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--inst-grid-math-ink);
+  color: var(--inst-grid-math-ink);
+  font-family: var(--inst-font-mono);
+  font-size: 11px;
+}
+
+.inst-grid-math-render {
+  margin-top: clamp(24px, 4cqi, 48px);
+  margin-inline: calc(-1 * var(--inst-grid-math-demo-pad));
+}
+
+.inst-grid-math-render__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding-inline: var(--inst-grid-math-demo-pad);
+}
+
+.inst-grid-math-render__meta {
+  margin: 0;
+  color: var(--inst-grid-math-muted);
+  font-family: var(--inst-font-mono);
+  font-size: 10px;
+  text-align: right;
+}
+
+.inst-grid-math-grid {
+  display: grid;
+  min-height: clamp(160px, 23cqi, 280px);
+  grid-template-columns:
+    var(--inst-grid-math-margin)
+    minmax(0, 1fr)
+    var(--inst-grid-math-margin);
+  overflow: hidden;
+  background: #d8d8d8;
+  box-shadow: inset 0 0 0 1px var(--inst-grid-math-line);
+}
+
+.inst-grid-math-margin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #eeeeee 0 6px,
+      #d8d8d8 6px 7px
+    );
+  color: var(--inst-grid-math-muted);
+  font-family: var(--inst-font-mono);
+  font-size: 8px;
+  letter-spacing: 0.04rem;
+  writing-mode: vertical-rl;
+}
+
+.inst-grid-math-margin--start {
+  border-right: 1px solid var(--inst-grid-math-line);
+}
+
+.inst-grid-math-margin--end {
+  border-left: 1px solid var(--inst-grid-math-line);
+}
+
+.inst-grid-math-columns {
+  display: grid;
+  min-width: 0;
+  grid-template-columns:
+    repeat(var(--inst-grid-math-cols), minmax(0, 1fr));
+  gap: var(--inst-grid-math-gutter);
+  background: #c8c8c8;
+}
+
+.inst-grid-math-column {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  background: #efefef;
+  color: var(--inst-grid-math-muted);
+  font-family: var(--inst-font-mono);
+  font-size: 9px;
+  outline: 1px solid rgba(24, 24, 24, 0.14);
+  outline-offset: -1px;
+  transition:
+    background-color var(--duration-fast) ease,
+    outline-color var(--duration-fast) ease;
+}
+
+.inst-grid-math-column:nth-child(even) {
+  background: #e5e5e5;
+}
+
+.inst-root[data-inst-overlay-columns="true"] .inst-grid-math-column {
+  background: #d5d5d5;
+  outline-color: rgba(24, 24, 24, 0.42);
+}
+
+.inst-root[data-inst-overlay-columns="true"]
+  .inst-grid-math-column:nth-child(even) {
+  background: #c8c8c8;
+}
+
+.inst-grid-math-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+  padding-inline: var(--inst-grid-math-demo-pad);
+}
+
+.inst-grid-math-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--inst-grid-math-muted);
+  font-size: 9px;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+}
+
+.inst-grid-math-legend__item::before {
+  width: 16px;
+  height: 8px;
+  border: 1px solid var(--inst-grid-math-line);
+  content: "";
+}
+
+.inst-grid-math-legend__item--margin::before {
+  background: #d8d8d8;
+}
+
+.inst-grid-math-legend__item--column::before {
+  background: #efefef;
+}
+
+.inst-grid-math-legend__item--gutter::before {
+  background: #c8c8c8;
+}
+
+@container instrument (max-width: 767px) {
+  .inst-grid-math-demo {
+    --inst-grid-math-demo-pad: 16px;
+    padding: 64px 16px 24px;
+  }
+
+  .inst-grid-math-result-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .inst-grid-math-result__value {
+    font-size: clamp(3.5rem, 20cqi, 6rem);
+  }
+
+  .inst-grid-math-equation__live {
+    gap: 4px;
+  }
+
+  .inst-grid-math-term {
+    min-width: 54px;
+    padding: 7px 8px;
+  }
+
+  .inst-grid-math-render__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .inst-grid-math-render__meta {
+    text-align: left;
+  }
+
+  .inst-grid-math-grid {
+    min-height: 180px;
+  }
+
+  .inst-grid-math-column {
+    font-size: 0;
+  }
+}

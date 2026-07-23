@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A resizable instrument for seeing how grid inputs determine column width."
+    >
+    <title>Grid math instrument — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../instrument.css">
+    <link rel="stylesheet" href="./grid-math.css">
+    <script src="../instrument.js" defer></script>
+    <script src="./grid-math.js" defer></script>
+  </head>
+  <body class="inst-page">
+    <main
+      class="inst-root"
+      data-inst-root
+      data-inst-min-width="320"
+      data-inst-max-width="1920"
+      data-inst-overlay-columns="false"
+      data-inst-overlay-grid="false"
+      data-inst-nudge-on="false"
+      data-inst-broken="false"
+    >
+      <header class="inst-controls" data-inst-controls>
+        <div class="inst-controls__identity">
+          <p class="inst-controls__eyebrow">Layout instrument 02</p>
+          <h1 class="inst-controls__title">Grid math</h1>
+        </div>
+
+        <fieldset class="inst-control-group">
+          <legend class="inst-control-group__label">Snap width</legend>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="1440"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">1440</span>
+          </button>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="1024"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">1024</span>
+          </button>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="768"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">768</span>
+          </button>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="375"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">375</span>
+          </button>
+        </fieldset>
+
+        <fieldset class="inst-control-group">
+          <legend class="inst-control-group__label">Overlay</legend>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="columns"
+            aria-pressed="false"
+          >
+            Columns
+          </button>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="grid"
+            aria-pressed="false"
+          >
+            <span class="inst-toggle__value">8px</span> grid
+          </button>
+        </fieldset>
+
+        <fieldset class="inst-control-group">
+          <legend class="inst-control-group__label">Faults</legend>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="nudge"
+            aria-pressed="false"
+          >
+            Nudge
+          </button>
+          <label class="inst-nudge-control">
+            <span class="inst-control-group__label">Offset</span>
+            <input
+              class="inst-nudge-control__range"
+              type="range"
+              min="1"
+              max="7"
+              step="1"
+              value="1"
+              data-inst-nudge-input
+            >
+            <output class="inst-nudge-control__output" data-inst-nudge-output>
+              1px
+            </output>
+          </label>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="broken"
+            aria-pressed="false"
+          >
+            Broken twin
+          </button>
+        </fieldset>
+
+        <button
+          class="inst-spec-toggle"
+          type="button"
+          data-inst-spec-toggle
+          aria-controls="inst-grid-math-spec"
+          aria-expanded="false"
+        >
+          Spec sheet
+        </button>
+
+        <div class="inst-grid-math-controls" aria-label="Grid settings">
+          <label class="inst-grid-math-width-control">
+            <span class="inst-control-group__label">Container width</span>
+            <input
+              class="inst-grid-math-number"
+              type="number"
+              min="320"
+              max="1920"
+              step="1"
+              value="1200"
+              inputmode="numeric"
+              data-inst-grid-math-width
+            >
+            <span class="inst-grid-math-number__unit">px</span>
+          </label>
+
+          <fieldset class="inst-control-group">
+            <legend class="inst-control-group__label">Columns</legend>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="cols"
+              data-inst-grid-math-value="4"
+              aria-pressed="false"
+            >4</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="cols"
+              data-inst-grid-math-value="8"
+              aria-pressed="false"
+            >8</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="cols"
+              data-inst-grid-math-value="12"
+              aria-pressed="true"
+            >12</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="cols"
+              data-inst-grid-math-value="16"
+              aria-pressed="false"
+            >16</button>
+          </fieldset>
+
+          <fieldset class="inst-control-group">
+            <legend class="inst-control-group__label">Gutter</legend>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="gutter"
+              data-inst-grid-math-value="8"
+              aria-pressed="false"
+            >8</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="gutter"
+              data-inst-grid-math-value="16"
+              aria-pressed="false"
+            >16</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="gutter"
+              data-inst-grid-math-value="24"
+              aria-pressed="true"
+            >24</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="gutter"
+              data-inst-grid-math-value="32"
+              aria-pressed="false"
+            >32</button>
+          </fieldset>
+
+          <fieldset class="inst-control-group">
+            <legend class="inst-control-group__label">Margin</legend>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="margin"
+              data-inst-grid-math-value="16"
+              aria-pressed="false"
+            >16</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="margin"
+              data-inst-grid-math-value="24"
+              aria-pressed="true"
+            >24</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="margin"
+              data-inst-grid-math-value="32"
+              aria-pressed="false"
+            >32</button>
+            <button
+              class="inst-button"
+              type="button"
+              data-inst-grid-math-choice="margin"
+              data-inst-grid-math-value="48"
+              aria-pressed="false"
+            >48</button>
+          </fieldset>
+
+          <fieldset class="inst-control-group">
+            <legend class="inst-control-group__label">Laneview preset</legend>
+            <button
+              class="inst-button inst-grid-math-preset"
+              type="button"
+              data-inst-grid-math-preset="laneview-1440"
+            >Laneview 1440</button>
+            <button
+              class="inst-button inst-grid-math-preset"
+              type="button"
+              data-inst-grid-math-preset="laneview-1024"
+            >Laneview 1024</button>
+            <button
+              class="inst-button inst-grid-math-preset"
+              type="button"
+              data-inst-grid-math-preset="laneview-768"
+            >Laneview 768</button>
+          </fieldset>
+        </div>
+      </header>
+
+      <section
+        class="inst-spec"
+        id="inst-grid-math-spec"
+        data-inst-spec
+        aria-label="Grid math constants"
+        hidden
+      >
+        <div class="inst-spec__intro">
+          <p class="inst-spec__eyebrow">Laneview constants</p>
+          <h2 class="inst-spec__title">
+            Page breakpoints become content-container widths.
+          </h2>
+        </div>
+        <div class="inst-spec__table-wrap">
+          <table class="inst-spec__table">
+            <thead>
+              <tr>
+                <th scope="col">Page preset</th>
+                <th scope="col">Container</th>
+                <th scope="col">Columns</th>
+                <th scope="col">Gutter</th>
+                <th scope="col">Margin</th>
+                <th scope="col">Column</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Laneview <code>1440</code></th>
+                <td><code>1200px</code></td>
+                <td><code>12</code></td>
+                <td><code>24px</code></td>
+                <td><code>24px</code></td>
+                <td><code>74px</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Laneview <code>1024</code></th>
+                <td><code>960px</code></td>
+                <td><code>8</code></td>
+                <td><code>24px</code></td>
+                <td><code>24px</code></td>
+                <td><code>93px</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Laneview <code>768</code></th>
+                <td><code>768px</code></td>
+                <td><code>8</code></td>
+                <td><code>24px</code></td>
+                <td><code>24px</code></td>
+                <td><code>69px</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="inst-stage">
+        <section
+          class="inst-frame"
+          data-inst-frame
+          aria-label="Resizable demo"
+          style="width: 1200px"
+        >
+          <output
+            class="inst-width-badge"
+            data-inst-width-readout
+            aria-live="polite"
+          >
+            1200 px
+          </output>
+
+          <article class="inst-grid-math-demo" data-inst-demo>
+            <section class="inst-grid-math-result-layout">
+              <div class="inst-grid-math-result">
+                <p class="inst-grid-math-kicker">Column width</p>
+                <output
+                  class="inst-grid-math-result__value"
+                  data-inst-grid-math-result
+                  aria-live="polite"
+                >74</output>
+                <span class="inst-grid-math-result__unit">px</span>
+                <p class="inst-grid-math-result__status" data-inst-grid-math-status>
+                  Whole-pixel fit.
+                </p>
+              </div>
+
+              <div class="inst-grid-math-equation">
+                <p class="inst-grid-math-equation__symbolic">
+                  (container − 2×margin − (cols−1)×gutter) ÷ cols
+                </p>
+                <div
+                  class="inst-grid-math-equation__live"
+                  data-inst-grid-math-equation
+                  aria-label="(1200 − 2×24 − (12−1)×24) ÷ 12"
+                >
+                  <span class="inst-grid-math-equation__operator" aria-hidden="true">(</span>
+                  <span class="inst-grid-math-term">
+                    <span class="inst-grid-math-term__label">container</span>
+                    <span class="inst-grid-math-term__value" data-inst-grid-math-term-value="container">1200</span>
+                  </span>
+                  <span class="inst-grid-math-equation__operator" aria-hidden="true">−</span>
+                  <span class="inst-grid-math-term">
+                    <span class="inst-grid-math-term__label">2 × margin</span>
+                    <span class="inst-grid-math-term__value" data-inst-grid-math-term-value="margin">2×24</span>
+                  </span>
+                  <span class="inst-grid-math-equation__operator" aria-hidden="true">−</span>
+                  <span
+                    class="inst-grid-math-term inst-grid-math-term--gap-count"
+                    data-inst-nudge
+                  >
+                    <span class="inst-grid-math-term__label">gutters = cols − 1</span>
+                    <span class="inst-grid-math-term__value" data-inst-grid-math-term-value="gap-count">(12−1)</span>
+                  </span>
+                  <span class="inst-grid-math-equation__operator" aria-hidden="true">×</span>
+                  <span class="inst-grid-math-term">
+                    <span class="inst-grid-math-term__label">gutter</span>
+                    <span class="inst-grid-math-term__value" data-inst-grid-math-term-value="gutter">24</span>
+                  </span>
+                  <span class="inst-grid-math-equation__operator" aria-hidden="true">)</span>
+                  <span class="inst-grid-math-equation__operator" aria-hidden="true">÷</span>
+                  <span class="inst-grid-math-term">
+                    <span class="inst-grid-math-term__label">columns</span>
+                    <span class="inst-grid-math-term__value" data-inst-grid-math-term-value="cols">12</span>
+                  </span>
+                </div>
+
+                <aside class="inst-grid-math-gap-note">
+                  <strong data-inst-grid-math-gap-note>12 columns make 11 gutters.</strong>
+                  <span>The spaces sit between columns, never after the last one.</span>
+                </aside>
+              </div>
+            </section>
+
+            <p
+              class="inst-grid-math-warning"
+              data-inst-grid-math-warning
+              role="status"
+              hidden
+            ></p>
+
+            <section class="inst-grid-math-render" aria-label="Live grid">
+              <header class="inst-grid-math-render__header">
+                <p class="inst-grid-math-render__title">Live grid</p>
+                <p class="inst-grid-math-render__meta" data-inst-grid-math-render-meta>
+                  1200 container · 24 margin · 12 columns · 24 gutter
+                </p>
+              </header>
+              <div class="inst-grid-math-grid">
+                <div class="inst-grid-math-margin inst-grid-math-margin--start">
+                  <span>margin</span>
+                </div>
+                <div class="inst-grid-math-columns" data-inst-grid-math-columns>
+                  <span class="inst-grid-math-column">1</span>
+                  <span class="inst-grid-math-column">2</span>
+                  <span class="inst-grid-math-column">3</span>
+                  <span class="inst-grid-math-column">4</span>
+                  <span class="inst-grid-math-column">5</span>
+                  <span class="inst-grid-math-column">6</span>
+                  <span class="inst-grid-math-column">7</span>
+                  <span class="inst-grid-math-column">8</span>
+                  <span class="inst-grid-math-column">9</span>
+                  <span class="inst-grid-math-column">10</span>
+                  <span class="inst-grid-math-column">11</span>
+                  <span class="inst-grid-math-column">12</span>
+                  <span class="inst-grid-math-column">13</span>
+                  <span class="inst-grid-math-column">14</span>
+                  <span class="inst-grid-math-column">15</span>
+                  <span class="inst-grid-math-column">16</span>
+                </div>
+                <div class="inst-grid-math-margin inst-grid-math-margin--end">
+                  <span>margin</span>
+                </div>
+              </div>
+              <div class="inst-grid-math-legend" aria-label="Grid legend">
+                <span class="inst-grid-math-legend__item inst-grid-math-legend__item--margin">Margin</span>
+                <span class="inst-grid-math-legend__item inst-grid-math-legend__item--column">Column</span>
+                <span class="inst-grid-math-legend__item inst-grid-math-legend__item--gutter">Gutter</span>
+              </div>
+            </section>
+
+            <div class="inst-overlay-8" aria-hidden="true"></div>
+          </article>
+
+          <button
+            class="inst-resize-handle"
+            type="button"
+            data-inst-resize
+            aria-label="Resize demo. Use pointer drag or arrow keys."
+          ></button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

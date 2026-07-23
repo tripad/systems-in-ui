@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A five-step method for measuring and reconstructing real interfaces."
+    >
+    <title>Reading Real Interfaces — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./teardown-method.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page tear-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Reading Real Interfaces"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: title -->
+      <section
+        class="slide tear-slide tear-slide--title"
+        aria-labelledby="tear-title"
+      >
+        <span class="tear-title-specimen decorative" aria-hidden="true">
+          <span class="tear-title-specimen__frame"></span>
+          <span class="tear-title-specimen__sidebar"></span>
+          <span class="tear-title-specimen__topbar"></span>
+          <span class="tear-title-specimen__measure tear-title-specimen__measure--x">24</span>
+          <span class="tear-title-specimen__measure tear-title-specimen__measure--y">56</span>
+        </span>
+        <div class="slide-content tear-slide__content">
+          <p class="eyebrow reveal">Day 4 · Method</p>
+          <h1 class="reveal" id="tear-title">Reading Real Interfaces</h1>
+          <p class="tear-slide__subtitle reveal">Measure before you make</p>
+          <p class="tear-slide__hook reveal">
+            The fastest way to learn a system is to take someone else's apart.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: why reconstruction isolates the spacing problem -->
+      <section
+        class="slide tear-slide tear-slide--why"
+        aria-labelledby="tear-why-title"
+      >
+        <div class="slide-content tear-slide__content">
+          <p class="eyebrow reveal">Why reconstruct first</p>
+          <div class="tear-why-layout">
+            <article class="tear-why-copy reveal">
+              <h2 id="tear-why-title">Remove the question that swamps the work</h2>
+              <p class="tear-story-lead">
+                Creating a dense layout asks two questions at once — what should
+                this be, and how should it be spaced.
+              </p>
+              <p class="tear-story-turn">
+                The first swamps the second every time.
+              </p>
+              <p class="tear-story-close">
+                Reconstruction removes it: the answer already exists, so all
+                that's left is the measuring.
+              </p>
+            </article>
+
+            <div
+              class="tear-question-frame reveal"
+              role="img"
+              aria-label="Creation combines a content question with a spacing question; reconstruction leaves only the spacing question"
+            >
+              <div class="tear-question-frame__row tear-question-frame__row--muted">
+                <span class="tear-question-frame__index">01</span>
+                <p>
+                  <small>Creation asks</small>
+                  <strong>What should this be?</strong>
+                </p>
+              </div>
+              <div class="tear-question-frame__operator" aria-hidden="true">+</div>
+              <div class="tear-question-frame__row">
+                <span class="tear-question-frame__index">02</span>
+                <p>
+                  <small>Creation asks</small>
+                  <strong>How should it be spaced?</strong>
+                </p>
+              </div>
+              <div class="tear-question-frame__resolution">
+                <span>Reconstruct</span>
+                <strong>Question 01 is already answered.</strong>
+              </div>
+            </div>
+          </div>
+          <p class="tear-kicker reveal">
+            Reconstruction is harder than creation. You have to measure, not
+            eyeball.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: the five recurring references -->
+      <section
+        class="slide tear-slide tear-slide--library"
+        aria-labelledby="tear-library-title"
+      >
+        <div class="slide-content tear-slide__content tear-slide__content--library">
+          <header class="tear-page-head reveal">
+            <p class="eyebrow">The reference library</p>
+            <h2 id="tear-library-title">Five interfaces. Five different lessons.</h2>
+            <p>
+              Return to the same small set until their underlying decisions
+              become familiar.
+            </p>
+          </header>
+
+          <div class="tear-library reveal" aria-label="Five reference interfaces">
+            <article class="tear-reference">
+              <div class="tear-reference__thumb tear-reference__thumb--github" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tear-reference__copy">
+                <p><span>01</span><strong>GitHub</strong></p>
+                <p>Dense, live, public — alignment under real content.</p>
+              </div>
+            </article>
+
+            <article class="tear-reference">
+              <div class="tear-reference__thumb tear-reference__thumb--grafana" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tear-reference__copy">
+                <p><span>02</span><strong>Grafana Play</strong></p>
+                <p>A genuinely open dashboard sandbox, no login.</p>
+              </div>
+            </article>
+
+            <article class="tear-reference">
+              <div class="tear-reference__thumb tear-reference__thumb--shadcn" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tear-reference__copy">
+                <p><span>03</span><strong>a shadcn dashboard demo</strong></p>
+                <p>Well-built and inspectable, real table states.</p>
+              </div>
+            </article>
+
+            <article class="tear-reference">
+              <div class="tear-reference__thumb tear-reference__thumb--notion" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tear-reference__copy">
+                <p><span>04</span><strong>Notion</strong></p>
+                <p>Restraint — very few values doing a lot.</p>
+              </div>
+            </article>
+
+            <article class="tear-reference">
+              <div class="tear-reference__thumb tear-reference__thumb--content" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="tear-reference__copy">
+                <p><span>05</span><strong>one content site</strong></p>
+                <p>The easy grid, and later the baseline grid.</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="tear-library-rule reveal">
+            We come back to these same five all course. Familiarity is the point.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 4: the fixed measurement protocol -->
+      <section
+        class="slide tear-slide tear-slide--protocol"
+        aria-labelledby="tear-protocol-title"
+      >
+        <div class="slide-content tear-slide__content">
+          <div class="tear-protocol-layout">
+            <article class="tear-protocol-copy reveal">
+              <p class="eyebrow">The protocol</p>
+              <h2 id="tear-protocol-title">Measure in this order, always</h2>
+              <p class="tear-story-lead">
+                Each answer constrains the next measurement. Start with the page,
+                then work inward.
+              </p>
+              <blockquote class="tear-protocol-warning">
+                Measuring gutters before you know the container width gives you
+                numbers you can't check.
+              </blockquote>
+              <p class="tear-story-close">
+                The order turns isolated pixel readings into a system you can
+                verify.
+              </p>
+            </article>
+
+            <ol class="tear-protocol-flow reveal" aria-label="Five-step measurement protocol">
+              <li>
+                <span>01</span>
+                <p><strong>Page anatomy first</strong><small>What are the regions? What scrolls?</small></p>
+              </li>
+              <li>
+                <span>02</span>
+                <p><strong>Container width and margins</strong><small>Find the outer frame.</small></p>
+              </li>
+              <li>
+                <span>03</span>
+                <p><strong>Columns and gutter</strong><small>Measure the internal structure.</small></p>
+              </li>
+              <li>
+                <span>04</span>
+                <p><strong>Repeating spacing values</strong><small>Look for the scale.</small></p>
+              </li>
+              <li>
+                <span>05</span>
+                <p><strong>The exceptions</strong><small>Record where the eye overrules the rule.</small></p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: measurement noise and repetition -->
+      <section
+        class="slide tear-slide tear-slide--noise"
+        aria-labelledby="tear-noise-title"
+      >
+        <div class="slide-content tear-slide__content">
+          <p class="eyebrow reveal">The honest slide</p>
+          <div class="tear-noise-layout">
+            <article class="tear-noise-copy reveal">
+              <h2 id="tear-noise-title">You'll measure 23, not 24</h2>
+              <p class="tear-story-lead">
+                Real measurement is noisy — screenshots scale, borders add a
+                pixel, browsers round.
+              </p>
+              <dl class="tear-noise-rules" aria-label="How to judge noisy measurements">
+                <div>
+                  <dt>Appears three times within <code>±2px</code></dt>
+                  <dd>It's a scale value.</dd>
+                </div>
+                <div>
+                  <dt>Appears once</dt>
+                  <dd>It's an exception or an error, and you note it either way.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <figure class="tear-noise-plot reveal" aria-labelledby="tear-noise-caption">
+              <div class="tear-noise-plot__axis" aria-hidden="true">
+                <span class="tear-noise-plot__mark tear-noise-plot__mark--22">22</span>
+                <span class="tear-noise-plot__mark tear-noise-plot__mark--23">23</span>
+                <span class="tear-noise-plot__mark tear-noise-plot__mark--24">24</span>
+                <span class="tear-noise-plot__mark tear-noise-plot__mark--25">25</span>
+                <span class="tear-noise-plot__mark tear-noise-plot__mark--26">26</span>
+                <span class="tear-noise-plot__target">scale value</span>
+              </div>
+              <div class="tear-noise-plot__readings">
+                <span><small>Reading A</small><strong>23</strong></span>
+                <span><small>Reading B</small><strong>24</strong></span>
+                <span><small>Reading C</small><strong>25</strong></span>
+              </div>
+              <figcaption id="tear-noise-caption">
+                Three nearby readings point to one repeating value:
+                <code>24px</code>.
+              </figcaption>
+            </figure>
+          </div>
+          <p class="tear-kicker reveal">
+            A scale is a value that repeats. One odd number is not a system.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: reserved full-width instrument embed -->
+      <section
+        class="slide tear-slide tear-slide--measure-demo"
+        aria-labelledby="tear-measure-demo-title"
+      >
+        <div class="slide-content tear-slide__content tear-slide__content--measure-demo">
+          <header class="tear-page-head tear-page-head--single reveal">
+            <p class="eyebrow">Measurement lab</p>
+            <h2 id="tear-measure-demo-title">Measure this one</h2>
+            <p>
+              This is the same console you built. You don't have its numbers.
+              Work the protocol on it — anatomy first, then container and
+              margins, then columns and gutter, then the repeating values.
+              Write your answers down before you open anything.
+            </p>
+          </header>
+
+          <div
+            class="tear-embed-measure reveal"
+            id="tear-embed-measure"
+            aria-label="Interactive console measuring instrument"
+          >
+            <iframe class="deck-instrument" src="../../instruments/shell/index.html" loading="lazy"></iframe>
+          </div>
+
+          <p class="tear-measure-callout reveal">
+            The instrument has a spec sheet built in. Open it only after you've
+            committed to your numbers — checking early feels like learning and
+            isn't.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 7: three measuring methods in the stock tabs component -->
+      <section
+        class="slide tear-slide tear-slide--tools"
+        aria-labelledby="tear-tools-title"
+      >
+        <div class="slide-content tear-slide__content tear-slide__content--tools">
+          <header class="tear-page-head reveal">
+            <p class="eyebrow">Three ways to measure</p>
+            <h2 id="tear-tools-title">Choose the ruler that fits the evidence</h2>
+            <p>
+              Accuracy, access, and speed change with the source. The method
+              should change too.
+            </p>
+          </header>
+
+          <div class="tear-tools-tabs reveal" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Measurement methods">
+              <button type="button" data-tab="devtools">Browser devtools</button>
+              <button type="button" data-tab="screenshot">Screenshot + ruler</button>
+              <button type="button" data-tab="figma">Figma overlay</button>
+            </div>
+
+            <article class="tear-tool-panel" data-tab-panel="devtools">
+              <p class="tear-tool-panel__lead">
+                Most accurate. Works on any live site.
+              </p>
+              <dl class="tear-tool-panel__steps">
+                <div>
+                  <dt>Inspect</dt>
+                  <dd>Choose the element whose boundary you can see.</dd>
+                </div>
+                <div>
+                  <dt>Read</dt>
+                  <dd>Computed <code>width</code>, <code>padding</code>, and <code>gap</code>.</dd>
+                </div>
+                <div>
+                  <dt>Remember</dt>
+                  <dd>This is not a coding exercise; you are using it as a ruler.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="tear-tool-panel" data-tab-panel="screenshot" hidden>
+              <p class="tear-tool-panel__lead">
+                Works on anything, including images and things behind a login.
+              </p>
+              <dl class="tear-tool-panel__steps">
+                <div>
+                  <dt>Strength</dt>
+                  <dd>No access to the live page is required.</dd>
+                </div>
+                <div>
+                  <dt>Cost</dt>
+                  <dd>Slower than reading computed values.</dd>
+                </div>
+                <div>
+                  <dt>Risk</dt>
+                  <dd>Scaling will lie to you if the capture wasn't at a known width.</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="tear-tool-panel" data-tab-panel="figma" hidden>
+              <p class="tear-tool-panel__lead">
+                Paste the screenshot, lay a column grid over it, adjust until it
+                fits.
+              </p>
+              <dl class="tear-tool-panel__steps">
+                <div>
+                  <dt>Best for</dt>
+                  <dd>Finding the column count, margins, and gutter pattern.</dd>
+                </div>
+                <div>
+                  <dt>Method</dt>
+                  <dd>Change the overlay until repeated edges agree.</dd>
+                </div>
+                <div>
+                  <dt>Weakest at</dt>
+                  <dd>Exact values. The screenshot can still be scaled.</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+
+          <p class="tear-kicker reveal">
+            Devtools for values. Overlay for grids. Never trust a screenshot
+            whose width you don't know.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 8: identify the page regions before measuring them -->
+      <section
+        class="slide tear-slide tear-slide--anatomy"
+        aria-labelledby="tear-anatomy-title"
+      >
+        <div class="slide-content tear-slide__content">
+          <div class="tear-anatomy-layout">
+            <article class="tear-anatomy-copy reveal">
+              <p class="eyebrow">Reading page anatomy</p>
+              <h2 id="tear-anatomy-title">Read the page before the pixels</h2>
+              <p class="tear-story-lead">
+                Before any numbers: what are the regions, which scroll
+                independently, what stays put when you scroll, what changes when
+                you resize.
+              </p>
+              <p class="tear-story-turn">
+                Scroll the page and watch what doesn't move. Then resize and
+                watch what doesn't change.
+              </p>
+              <p class="tear-story-close">
+                Fixed shells, independent rails, and scrolling content each
+                belong to a different measurement boundary.
+              </p>
+            </article>
+
+            <figure class="tear-app-anatomy reveal" aria-labelledby="tear-app-anatomy-caption">
+              <div
+                class="tear-app-anatomy__shell"
+                role="img"
+                aria-label="Dense application skeleton with a fixed top bar, fixed navigation rail, independently scrolling main region, and utility rail"
+              >
+                <div class="tear-app-anatomy__topbar">
+                  <span>Shell · stays put</span>
+                  <i aria-hidden="true"></i><i aria-hidden="true"></i>
+                </div>
+                <div class="tear-app-anatomy__nav">
+                  <span>Rail · fixed</span>
+                  <i aria-hidden="true"></i><i aria-hidden="true"></i>
+                  <i aria-hidden="true"></i><i aria-hidden="true"></i>
+                </div>
+                <div class="tear-app-anatomy__main">
+                  <span>Main · scrolls</span>
+                  <div class="tear-app-anatomy__cards" aria-hidden="true">
+                    <i></i><i></i><i></i>
+                  </div>
+                  <div class="tear-app-anatomy__rows" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+                <div class="tear-app-anatomy__utility">
+                  <span>Rail · independent</span>
+                  <i aria-hidden="true"></i><i aria-hidden="true"></i>
+                </div>
+                <span class="tear-app-anatomy__scroll tear-app-anatomy__scroll--main">scroll</span>
+                <span class="tear-app-anatomy__scroll tear-app-anatomy__scroll--utility">scroll</span>
+              </div>
+              <figcaption id="tear-app-anatomy-caption">
+                Solid boundary = fixed shell · dashed boundary = scroll region
+              </figcaption>
+            </figure>
+          </div>
+
+          <p class="tear-kicker reveal">
+            Anatomy first. You can't measure a region you haven't identified.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 9: the required teardown evidence, filled with a neutral example -->
+      <section
+        class="slide tear-slide tear-slide--deliverable"
+        aria-labelledby="tear-deliverable-title"
+      >
+        <div class="slide-content tear-slide__content tear-slide__content--deliverable">
+          <header class="tear-page-head reveal">
+            <p class="eyebrow">The finished teardown</p>
+            <h2 id="tear-deliverable-title">Five fields. Every number earns its place.</h2>
+            <p>
+              Example only: a made-up inventory console, documented to the
+              standard of evidence expected.
+            </p>
+          </header>
+
+          <dl class="tear-deliverable reveal" aria-label="Completed teardown example">
+            <div>
+              <dt><span>01</span>grid</dt>
+              <dd><code>10</code> columns · <code>20px</code> gutter · <code>32px</code> margins</dd>
+              <dd>Because the same vertical edges hold in list and detail views.</dd>
+            </div>
+            <div>
+              <dt><span>02</span>spacing scale</dt>
+              <dd><code>4 / 8 / 16 / 24 / 32 / 48 / 64</code></dd>
+              <dd>Because these seven values explain every repeated gap observed.</dd>
+            </div>
+            <div>
+              <dt><span>03</span>page anatomy</dt>
+              <dd><code>208px</code> fixed rail · <code>52px</code> fixed bar · one content scroller</dd>
+              <dd>Because the shell stays put while only the record region moves.</dd>
+            </div>
+            <div>
+              <dt><span>04</span>3 optical exceptions</dt>
+              <dd>Search icon <code>+1px</code> · badge <code>−2px</code> · empty state <code>+4px</code></dd>
+              <dd>Because each correction aligns the perceived center, not the box.</dd>
+            </div>
+            <div>
+              <dt><span>05</span>noticing counts</dt>
+              <dd><code>31</code> repeats · <code>3</code> exceptions · <code>2</code> unresolved</dd>
+              <dd>Because counts separate recurring evidence from isolated noise.</dd>
+            </div>
+          </dl>
+
+          <blockquote class="tear-deliverable-close reveal">
+            “24 because it repeats between every section” is a finding. “24” is
+            a guess that happened to be right.
+          </blockquote>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

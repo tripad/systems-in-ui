@@ -1,0 +1,883 @@
+/* Deck-local editorial system for Build the Shell. Day 4 stays greyscale. */
+.bld-deck {
+  --color-bg-primary: #eeeeee;
+  --color-bg-secondary: #dedede;
+  --color-text-primary: #181818;
+  --color-text-secondary: #555555;
+  --color-accent: #707070;
+  --color-line: #adadad;
+  --color-white-overlay: rgba(255, 255, 255, 0.42);
+  --bld-font-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono",
+    "Liberation Mono", monospace;
+  --bld-content-max: 90rem;
+  --bld-rule: var(--line-hairline);
+  --bld-tight: clamp(0.38rem, 0.9vh, 0.65rem);
+  --bld-small: clamp(0.76rem, 0.98vw, 0.92rem);
+  --bld-code: clamp(0.72rem, 0.88vw, 0.84rem);
+  --bld-panel: rgba(255, 255, 255, 0.32);
+  --bld-grid-line: rgba(24, 24, 24, 0.14);
+}
+
+.bld-deck .slide-content {
+  width: min(100%, var(--bld-content-max));
+}
+
+.bld-slide__content {
+  gap: var(--bld-tight);
+}
+
+.bld-deck code {
+  display: inline-block;
+  padding: 0.14em 0.36em;
+  border: var(--bld-rule);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-family: var(--bld-font-mono);
+  font-size: var(--bld-code);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.bld-kicker {
+  width: fit-content;
+  max-width: 48rem;
+  margin: 0;
+  padding-block-start: var(--bld-tight);
+  border-top: var(--bld-rule);
+  color: var(--color-text-primary);
+  font-size: var(--bld-small);
+  font-weight: 600;
+}
+
+/* Slide 1: the shell is present as structure, not decoration. */
+.bld-slide__content--title {
+  align-items: flex-start;
+}
+
+.bld-slide--title h1 {
+  max-width: 10ch;
+  font-size: var(--type-display);
+}
+
+.bld-slide__subtitle {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-subtitle);
+}
+
+.bld-slide__hook {
+  max-width: 36rem;
+  margin-block-start: var(--space-xs);
+  padding-block-start: var(--space-sm);
+  border-top: var(--bld-rule);
+}
+
+.bld-title-skeleton {
+  position: absolute;
+  top: 50%;
+  right: max(
+    clamp(2rem, 5vw, 5rem),
+    calc((100vw - var(--bld-content-max)) / 2 + var(--space-pad-x))
+  );
+  width: clamp(28rem, 45vw, 48rem);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: var(--bld-rule);
+  background: rgba(255, 255, 255, 0.18);
+  opacity: 0.72;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.bld-title-skeleton__sidebar,
+.bld-title-skeleton__topbar,
+.bld-title-skeleton__grid,
+.bld-title-skeleton__tiles {
+  position: absolute;
+}
+
+.bld-title-skeleton__sidebar {
+  inset: 0 auto 0 0;
+  width: 17%;
+  border-right: var(--bld-rule);
+  background: rgba(24, 24, 24, 0.08);
+}
+
+.bld-title-skeleton__topbar {
+  inset: 0 0 auto 17%;
+  height: 11%;
+  border-bottom: var(--bld-rule);
+}
+
+.bld-title-skeleton__grid {
+  inset: 17% 4% 7% 21%;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--bld-grid-line) 0 1px,
+    transparent 1px 8.333333%
+  );
+}
+
+.bld-title-skeleton__tiles {
+  inset: 20% 7% auto 24%;
+  height: 26%;
+  border-block: var(--bld-rule);
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(25% - 1px),
+    var(--color-line) calc(25% - 1px) 25%
+  );
+}
+
+/* Slide 2: the instrument owns its own visual and interaction system. */
+.bld-slide__content--target {
+  justify-content: center;
+}
+
+.bld-target-header {
+  display: grid;
+  grid-template-columns: minmax(21rem, 0.9fr) minmax(24rem, 1.1fr);
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.bld-target-header h2,
+.bld-target-header p {
+  margin: 0;
+}
+
+.bld-target-header__body {
+  color: var(--color-text-primary);
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+.bld-deck .deck-instrument {
+  display: block;
+  width: 100%;
+  height: clamp(23rem, 57vh, 27rem);
+  border: var(--bld-rule);
+  background: #eeeeee;
+}
+
+/* Slides 3–5: one reading order, three distinct instructional diagrams. */
+.bld-slide__content--checkpoint {
+  justify-content: center;
+}
+
+.bld-checkpoint-header {
+  display: grid;
+  grid-template-columns: minmax(22rem, 0.88fr) minmax(27rem, 1.12fr);
+  gap: var(--bld-tight) var(--space-md);
+  align-items: end;
+}
+
+.bld-checkpoint-header .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.bld-checkpoint-header h2,
+.bld-checkpoint-header p {
+  margin: 0;
+}
+
+.bld-checkpoint-header p:last-child {
+  color: var(--color-text-primary);
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+.bld-checkpoint-layout {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(30rem, 1.18fr) minmax(23rem, 0.82fr);
+  gap: var(--space-md);
+  align-items: start;
+}
+
+.bld-shell-diagram,
+.bld-tile-diagram {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(0.7rem, 1.5vw, 1.15rem);
+  border: var(--bld-rule);
+  background: var(--bld-panel);
+}
+
+.bld-shell-diagram__canvas {
+  position: relative;
+  height: clamp(12rem, 32vh, 16rem);
+  overflow: hidden;
+  border: var(--bld-rule);
+  background: #f4f4f4;
+}
+
+.bld-shell-diagram__sidebar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 18%;
+  border-right: var(--bld-rule);
+  background: #d5d5d5;
+}
+
+.bld-shell-diagram__content {
+  position: absolute;
+  inset: 9% 3% 6% 21%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2%;
+}
+
+.bld-shell-diagram__content i {
+  background: rgba(24, 24, 24, 0.1);
+  outline: 1px solid rgba(24, 24, 24, 0.12);
+}
+
+.bld-shell-diagram__topbar {
+  position: absolute;
+  inset: 0 0 auto 18%;
+  height: 18%;
+  border-bottom: var(--bld-rule);
+  background: #ebebeb;
+}
+
+.bld-shell-diagram__scroll {
+  position: absolute;
+  inset: 23% 4% 6% 22%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bld-tight);
+  overflow: hidden;
+}
+
+.bld-shell-diagram__scroll i {
+  min-height: 5rem;
+  border: var(--bld-rule);
+  background: rgba(24, 24, 24, 0.04);
+}
+
+.bld-shell-diagram__scroll i:last-child {
+  grid-column: 1 / -1;
+  min-height: 9rem;
+}
+
+.bld-shell-diagram figcaption,
+.bld-tile-diagram figcaption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--bld-tight);
+  margin-block-start: var(--bld-tight);
+  color: var(--color-text-secondary);
+  font-size: var(--bld-small);
+  line-height: 1.4;
+}
+
+.bld-shell-diagram figcaption strong,
+.bld-tile-diagram figcaption strong {
+  color: var(--color-text-primary);
+  font-size: var(--type-label);
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.bld-checkpoint-notes {
+  display: grid;
+  min-width: 0;
+  gap: var(--bld-tight);
+}
+
+.bld-wrong {
+  display: grid;
+  gap: 0.25rem;
+  padding: var(--bld-tight) 0;
+  border-block: var(--bld-rule);
+}
+
+.bld-wrong span {
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.bld-wrong p {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--bld-small);
+  line-height: 1.4;
+}
+
+.bld-constraint-list,
+.bld-spec-list {
+  display: grid;
+  margin: 0;
+}
+
+.bld-constraint-list > div,
+.bld-spec-list > div {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 0.7fr) minmax(0, 1.3fr);
+  gap: var(--bld-tight);
+  align-items: center;
+  padding-block: 0.38rem;
+  border-top: var(--bld-rule);
+}
+
+.bld-constraint-list > div:last-child,
+.bld-spec-list > div:last-child {
+  border-bottom: var(--bld-rule);
+}
+
+.bld-constraint-list dt,
+.bld-constraint-list dd,
+.bld-spec-list dt,
+.bld-spec-list dd {
+  margin: 0;
+  font-size: var(--bld-small);
+}
+
+.bld-constraint-list dt,
+.bld-spec-list dt {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.bld-spec-reveal[data-collapse] {
+  width: 100%;
+}
+
+.bld-spec-reveal [data-collapse-toggle] {
+  padding-block: 0.55rem;
+  font-size: clamp(1rem, 1.45vw, 1.3rem);
+}
+
+.bld-spec-reveal [data-collapse-content] {
+  padding-block: var(--bld-tight);
+}
+
+.bld-formula,
+.bld-worked-check {
+  max-width: none;
+  margin: var(--bld-tight) 0 0;
+}
+
+.bld-formula code,
+.bld-worked-check code {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  white-space: normal;
+}
+
+.bld-worked-check code {
+  color: var(--color-text-secondary);
+  font-size: clamp(0.66rem, 0.78vw, 0.76rem);
+}
+
+.bld-tile-diagram__grid {
+  display: grid;
+  height: clamp(12rem, 32vh, 16rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.25vw, 1.15rem);
+  padding: clamp(1.15rem, 2vw, 1.8rem);
+  border: var(--bld-rule);
+  background:
+    repeating-linear-gradient(
+      to right,
+      rgba(24, 24, 24, 0.07) 0 1px,
+      transparent 1px 8.333333%
+    ),
+    #f4f4f4;
+}
+
+.bld-tile-diagram__grid article {
+  display: grid;
+  min-width: 0;
+  align-content: space-between;
+  gap: var(--bld-tight);
+  padding: clamp(0.55rem, 1vw, 0.9rem);
+  border: var(--bld-rule);
+  background: #e5e5e5;
+}
+
+.bld-tile-diagram__grid i,
+.bld-tile-diagram__grid b,
+.bld-tile-diagram__grid span {
+  display: block;
+  background: #999999;
+}
+
+.bld-tile-diagram__grid i {
+  width: 55%;
+  height: 0.38rem;
+}
+
+.bld-tile-diagram__grid b {
+  width: 48%;
+  height: 1.5rem;
+  background: #555555;
+}
+
+.bld-tile-diagram__grid span {
+  width: 76%;
+  height: 0.46rem;
+  background: #b7b7b7;
+}
+
+.bld-interlock {
+  margin: var(--bld-tight) 0 0;
+  padding: var(--bld-tight);
+  border-left: 0.2rem solid var(--color-text-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  line-height: 1.4;
+}
+
+/* Slide 6: a dense table whose columns still answer to the page grid. */
+.bld-table-diagram,
+.bld-density-diagram,
+.bld-resize-drill {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(0.7rem, 1.5vw, 1.15rem);
+  border: var(--bld-rule);
+  background: var(--bld-panel);
+}
+
+.bld-table-diagram__grid {
+  position: relative;
+  display: grid;
+  height: clamp(12rem, 32vh, 16rem);
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  overflow: hidden;
+  border: var(--bld-rule);
+  background: #f4f4f4;
+}
+
+.bld-table-diagram__columns {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(24, 24, 24, 0.08) 0 1px,
+    transparent 1px 8.333333%
+  );
+}
+
+.bld-table-diagram__row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 2fr 3fr 2fr 3fr;
+  align-items: center;
+  border-bottom: var(--bld-rule);
+}
+
+.bld-table-diagram__row:last-child {
+  border-bottom: 0;
+}
+
+.bld-table-diagram__row--head {
+  background: rgba(24, 24, 24, 0.08);
+}
+
+.bld-table-diagram__row i {
+  width: 62%;
+  height: 0.42rem;
+  margin-inline-start: 12%;
+  background: #a5a5a5;
+}
+
+.bld-table-diagram__row--head i {
+  width: 44%;
+  height: 0.34rem;
+  background: #6f6f6f;
+}
+
+.bld-table-diagram figcaption,
+.bld-density-diagram figcaption,
+.bld-resize-drill figcaption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--bld-tight);
+  margin-block-start: var(--bld-tight);
+  color: var(--color-text-secondary);
+  font-size: var(--bld-small);
+  line-height: 1.4;
+}
+
+.bld-table-diagram figcaption strong,
+.bld-density-diagram figcaption strong,
+.bld-resize-drill figcaption strong {
+  color: var(--color-text-primary);
+  font-size: var(--type-label);
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+/* Slide 7: different densities shown as different landings on one grammar. */
+.bld-density-diagram__stage {
+  display: grid;
+  height: clamp(12rem, 32vh, 16rem);
+  grid-template-columns: 1.2fr 0.85fr 1fr;
+  gap: clamp(0.55rem, 1.2vw, 1rem);
+  align-items: center;
+  padding: clamp(0.9rem, 1.7vw, 1.45rem);
+  border: var(--bld-rule);
+  background:
+    repeating-linear-gradient(
+      to right,
+      rgba(24, 24, 24, 0.06) 0 1px,
+      transparent 1px 8.333333%
+    ),
+    #f4f4f4;
+}
+
+.bld-density-sample {
+  display: grid;
+  min-width: 0;
+  border: var(--bld-rule);
+  background: #e5e5e5;
+}
+
+.bld-density-sample i,
+.bld-density-sample b,
+.bld-density-sample span {
+  display: block;
+}
+
+.bld-density-sample--row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.7rem;
+}
+
+.bld-density-sample--row span {
+  width: 1rem;
+  aspect-ratio: 1;
+  border: var(--bld-rule);
+}
+
+.bld-density-sample--row i {
+  width: 72%;
+  height: 0.42rem;
+  background: #8f8f8f;
+}
+
+.bld-density-sample--row b {
+  width: 1.7rem;
+  height: 0.65rem;
+  background: #b0b0b0;
+}
+
+.bld-density-sample--tile {
+  min-height: 9.5rem;
+  align-content: space-between;
+  gap: var(--bld-tight);
+  padding: 1rem;
+}
+
+.bld-density-sample--tile i {
+  width: 55%;
+  height: 0.38rem;
+  background: #999999;
+}
+
+.bld-density-sample--tile b {
+  width: 48%;
+  height: 1.45rem;
+  background: #555555;
+}
+
+.bld-density-sample--tile span {
+  width: 76%;
+  height: 0.46rem;
+  background: #b7b7b7;
+}
+
+.bld-density-sample--field {
+  gap: 0.45rem;
+  padding: 0.6rem 0.7rem;
+  background: transparent;
+}
+
+.bld-density-sample--field i {
+  width: 42%;
+  height: 0.35rem;
+  background: #747474;
+}
+
+.bld-density-sample--field span {
+  height: 2rem;
+  border: var(--bld-rule);
+  background: #eeeeee;
+}
+
+.bld-system-rule {
+  margin: var(--bld-tight) 0 0;
+  padding: var(--bld-tight);
+  border-block: var(--bld-rule);
+  color: var(--color-text-primary);
+  font-size: var(--bld-small);
+  line-height: 1.42;
+}
+
+.bld-system-rule strong {
+  font-size: var(--type-label);
+  letter-spacing: 0.08rem;
+}
+
+/* Slide 8: prediction is visibly a separate step from observation. */
+.bld-resize-drill__stage {
+  display: grid;
+  height: clamp(12rem, 30vh, 15rem);
+  grid-template-columns: 1fr auto 1.15fr auto 1fr;
+  gap: clamp(0.5rem, 1vw, 0.85rem);
+  align-items: center;
+  padding: clamp(0.8rem, 1.6vw, 1.35rem);
+  border: var(--bld-rule);
+  background: #f4f4f4;
+}
+
+.bld-resize-drill__stage > article {
+  display: grid;
+  min-width: 0;
+  gap: var(--bld-tight);
+}
+
+.bld-resize-drill__stage > article > span {
+  color: var(--color-text-primary);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+}
+
+.bld-resize-drill__stage > article > i {
+  display: block;
+  width: var(--drill-line, 86%);
+  height: 0.45rem;
+  background: #b5b5b5;
+}
+
+.bld-resize-drill__stage > article > i:nth-of-type(2) {
+  --drill-line: 64%;
+}
+
+.bld-resize-drill__stage > article > i:nth-of-type(3) {
+  --drill-line: 76%;
+}
+
+.bld-resize-drill__stage > b {
+  color: var(--color-accent);
+  font-size: var(--type-h3);
+  font-weight: 400;
+}
+
+.bld-resize-drill__shell {
+  position: relative;
+  height: 7.4rem;
+  overflow: hidden;
+  border: var(--bld-rule);
+  background: #e8e8e8;
+}
+
+.bld-resize-drill__shell i:first-child {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 20%;
+  border-right: var(--bld-rule);
+  background: #cecece;
+}
+
+.bld-resize-drill__shell i:nth-child(2) {
+  position: absolute;
+  inset: 0 0 auto 20%;
+  height: 19%;
+  border-bottom: var(--bld-rule);
+}
+
+.bld-resize-drill__shell i:last-child {
+  position: absolute;
+  inset: 28% 8% 10% 28%;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(24, 24, 24, 0.12) 0 1px,
+    transparent 1px 16.666667%
+  );
+}
+
+.bld-breakpoint-line {
+  display: grid;
+  max-width: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--bld-tight);
+  align-items: center;
+  margin: 0 0 var(--bld-tight);
+}
+
+.bld-breakpoint-line > code {
+  white-space: nowrap;
+}
+
+.bld-breakpoint-line > span {
+  color: var(--color-text-secondary);
+  font-size: var(--bld-small);
+  line-height: 1.35;
+}
+
+/* Slide 9: the same instrument, now used as a comparison surface. */
+.bld-slide__content--compare {
+  justify-content: center;
+}
+
+.bld-compare-header {
+  display: grid;
+  grid-template-columns: minmax(22rem, 0.9fr) minmax(26rem, 1.1fr);
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.bld-compare-header h2,
+.bld-compare-header p {
+  margin: 0;
+}
+
+.bld-compare-brief {
+  display: grid;
+  gap: var(--bld-tight);
+}
+
+.bld-compare-brief p {
+  color: var(--color-text-primary);
+  font-size: var(--type-body);
+  line-height: 1.42;
+}
+
+.bld-compare-brief span {
+  padding-block-start: var(--bld-tight);
+  border-top: var(--bld-rule);
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+}
+
+/* Slide 10: a compact proof ledger, not a generic recap. */
+.bld-slide__content--close {
+  justify-content: center;
+}
+
+.bld-close-header {
+  max-width: 50rem;
+}
+
+.bld-close-header h2 {
+  max-width: 14ch;
+}
+
+.bld-proof-list {
+  display: grid;
+  max-width: 64rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: var(--bld-rule);
+}
+
+.bld-proof-list p {
+  display: grid;
+  max-width: none;
+  grid-template-columns: minmax(8rem, 0.72fr) minmax(0, 1.28fr);
+  gap: var(--bld-tight);
+  margin: 0;
+  padding: clamp(0.75rem, 1.7vw, 1.2rem);
+  color: var(--color-text-secondary);
+  font-size: var(--bld-small);
+  line-height: 1.42;
+}
+
+.bld-proof-list p:nth-child(odd) {
+  border-right: var(--bld-rule);
+}
+
+.bld-proof-list p:nth-child(n + 3) {
+  border-top: var(--bld-rule);
+}
+
+.bld-proof-list strong {
+  color: var(--color-text-primary);
+  font-size: var(--type-label);
+  letter-spacing: 0.06rem;
+  text-transform: uppercase;
+}
+
+.bld-closing-line {
+  max-width: 64rem;
+  margin: var(--space-sm) 0 0;
+  padding-inline-start: var(--space-sm);
+  border-left: 0.2rem solid var(--color-text-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.6vw, 2.25rem);
+  line-height: 1.25;
+}
+
+@media (max-width: 980px) {
+  .bld-title-skeleton {
+    right: -10rem;
+    opacity: 0.38;
+  }
+
+  .bld-target-header,
+  .bld-checkpoint-header,
+  .bld-checkpoint-layout,
+  .bld-compare-header {
+    grid-template-columns: 1fr;
+  }
+
+  .bld-target-header,
+  .bld-compare-header {
+    gap: var(--bld-tight);
+  }
+
+  .bld-checkpoint-layout {
+    gap: var(--bld-tight);
+  }
+
+  .bld-shell-diagram__canvas,
+  .bld-tile-diagram__grid,
+  .bld-table-diagram__grid,
+  .bld-density-diagram__stage,
+  .bld-resize-drill__stage {
+    height: clamp(10rem, 27vh, 13rem);
+  }
+
+  .bld-deck .deck-instrument {
+    height: clamp(21rem, 55vh, 25rem);
+  }
+}
+
+@media (max-height: 650px) {
+  .bld-deck .slide-content {
+    padding-bottom: 4.4rem;
+  }
+
+  .bld-deck .deck-instrument {
+    height: 20.5rem;
+  }
+
+  .bld-shell-diagram__canvas,
+  .bld-tile-diagram__grid,
+  .bld-table-diagram__grid,
+  .bld-density-diagram__stage,
+  .bld-resize-drill__stage {
+    height: 10rem;
+  }
+
+  .bld-checkpoint-header p:last-child {
+    font-size: var(--bld-small);
+  }
+}

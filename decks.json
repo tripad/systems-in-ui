@@ -26,5 +26,40 @@
     "description": "The two-day build brief — a Laneview Ops console. What must exist, the spacing rules, and how it's judged.",
     "tags": ["activity", "day-3", "day-4"],
     "updated": "2026-07-22"
+  },
+  {
+    "slug": "layout-mechanics",
+    "title": "Driving the Grid",
+    "description": "The layout grid panel, constraints, and auto layout sizing — a lookup reference for the four controls everything else depends on.",
+    "tags": ["foundations", "day-4"],
+    "updated": "2026-07-23"
+  },
+  {
+    "slug": "canvas-layout",
+    "title": "The Canvas & How Layout Behaves",
+    "description": "Viewport versus frame, the three reflow models, breakpoints as decisions, and what content actually does inside a layout.",
+    "tags": ["foundations", "day-4"],
+    "updated": "2026-07-23"
+  },
+  {
+    "slug": "buildalong-shell",
+    "title": "Build the Shell",
+    "description": "A dashboard shell built live on a real grid — six checkpoints, spec revealed after each attempt.",
+    "tags": ["activity", "day-4"],
+    "updated": "2026-07-23"
+  },
+  {
+    "slug": "teardown-method",
+    "title": "Reading Real Interfaces",
+    "description": "Measure before you make — the teardown protocol, the reference library, and what a finished teardown looks like.",
+    "tags": ["method", "day-4"],
+    "updated": "2026-07-23"
+  },
+  {
+    "slug": "brief-repair-teardown",
+    "title": "Weekend Brief",
+    "description": "Repair, teardown, notice — three required and two stretch tasks for the long weekend.",
+    "tags": ["activity", "day-4"],
+    "updated": "2026-07-23"
   }
 ]

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="The Day 4 take-home brief: repair the file you made, measure one real interface, and build noticing through short sessions."
+    >
+    <title>Weekend Brief — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./brief-repair-teardown.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page wknd-deck">
+    <main class="deck" data-deck data-deck-title="Weekend Brief" data-home-href="../../">
+      <!-- Slide 1: title -->
+      <section class="slide wknd-slide wknd-slide--title" aria-labelledby="wknd-title">
+        <div class="wknd-title-rules decorative" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="slide-content wknd-slide__content wknd-slide__content--title">
+          <p class="eyebrow reveal">Day 4 · Take-home</p>
+          <h1 class="reveal" id="wknd-title">Weekend Brief</h1>
+          <p class="wknd-subtitle reveal">Repair, teardown, notice</p>
+          <p class="wknd-title-hook reveal">
+            Three required, two stretch. Four to six hours, honestly. Not a weekend eaten.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: four short sessions -->
+      <section class="slide wknd-slide wknd-slide--schedule" aria-labelledby="wknd-schedule-title">
+        <div class="slide-content wknd-slide__content wknd-slide__content--schedule">
+          <header class="wknd-page-head reveal">
+            <p class="eyebrow">How to spread it</p>
+            <h2 id="wknd-schedule-title">Short sessions beat one long block</h2>
+            <p>
+              This is a motor skill. You get better by looking, trying, stopping, and returning with fresh eyes. Reps beat marathons.
+            </p>
+          </header>
+
+          <ol class="wknd-schedule-strip reveal" aria-label="Four-day weekend schedule">
+            <li>
+              <span class="wknd-schedule-strip__day">Day 1</span>
+              <strong>Repair</strong>
+              <small>about <code>1–1.5h</code></small>
+            </li>
+            <li>
+              <span class="wknd-schedule-strip__day">Day 2</span>
+              <strong>Teardown</strong>
+              <small>about <code>1–1.5h</code></small>
+            </li>
+            <li>
+              <span class="wknd-schedule-strip__day">Day 3</span>
+              <strong>Notice + one drill</strong>
+              <small>about <code>1–1.5h</code></small>
+            </li>
+            <li>
+              <span class="wknd-schedule-strip__day">Day 4</span>
+              <strong>Stretch</strong>
+              <small>about <code>1–1.5h</code></small>
+            </li>
+          </ol>
+
+          <p class="wknd-kicker reveal">Four sittings. Not one Sunday night.</p>
+        </div>
+      </section>
+
+      <!-- Slide 3: diagnose the existing Day 3 file -->
+      <section class="slide wknd-slide wknd-slide--repair" aria-labelledby="wknd-repair-title">
+        <div class="slide-content wknd-slide__content wknd-slide__content--repair">
+          <header class="wknd-page-head wknd-page-head--repair reveal">
+            <p class="eyebrow">Required 1 · Repair</p>
+            <h2 id="wknd-repair-title">Put the grid over what you already made</h2>
+            <p>
+              Turn on a column grid over your Day 3 file. Do not rebuild it. Diagnose it.
+            </p>
+          </header>
+
+          <div class="wknd-repair-layout">
+            <article class="wknd-diagnosis-prompt reveal" aria-label="Blank three-gap diagnosis worksheet">
+              <header>
+                <span>Use your own file</span>
+                <strong>Three-gap diagnosis</strong>
+              </header>
+              <ol>
+                <li><span>Gap 01</span><p>What disagrees with the grid?</p><small>Why did it happen?</small></li>
+                <li><span>Gap 02</span><p>What disagrees with the grid?</p><small>Why did it happen?</small></li>
+                <li><span>Gap 03</span><p>What disagrees with the grid?</p><small>Why did it happen?</small></li>
+              </ol>
+            </article>
+
+            <article class="wknd-deliverable reveal" aria-label="Repair deliverable">
+              <p class="wknd-deliverable__label">Deliver</p>
+              <ol>
+                <li>The file, with the grid visible.</li>
+                <li>Your three biggest gaps between what you made and what the grid says.</li>
+                <li>One sentence on why each gap happened.</li>
+              </ol>
+              <p class="wknd-formula">
+                <code>(container − 2×margin − (cols−1)×gutter) ÷ cols</code>
+              </p>
+            </article>
+          </div>
+
+          <aside class="wknd-callout reveal">
+            You are not being marked on how bad the gaps are. You are being marked on whether you can see them.
+          </aside>
+        </div>
+      </section>
+
+      <!-- Slide 4: one measured teardown -->
+      <section class="slide wknd-slide wknd-slide--teardown" aria-labelledby="wknd-teardown-title">
+        <div class="slide-content wknd-slide__content wknd-slide__content--teardown">
+          <header class="wknd-page-head wknd-page-head--teardown reveal">
+            <p class="eyebrow">Required 2 · Teardown</p>
+            <h2 id="wknd-teardown-title">Pick one interface. Measure what is actually there.</h2>
+            <p>
+              Choose GitHub, Grafana Play, a shadcn dashboard demo, Notion, or one content site.
+              Use the protocol from
+              <a class="wknd-protocol-link" href="../teardown-method/">Reading Real Interfaces <span aria-hidden="true">↗</span></a>.
+            </p>
+          </header>
+
+          <article class="wknd-teardown-sheet reveal" aria-label="Filled teardown example for a fictional product">
+            <header class="wknd-teardown-sheet__head">
+              <div>
+                <span>Filled example · not an answer key</span>
+                <strong>Northbound Archive</strong>
+              </div>
+              <small>fictional product</small>
+            </header>
+
+            <dl class="wknd-teardown-fields">
+              <div>
+                <dt>grid</dt>
+                <dd><code>12</code>-column main region; metadata rail spans <code>3</code></dd>
+              </div>
+              <div>
+                <dt>spacing scale</dt>
+                <dd><code>4 / 8 / 16 / 24 / 32 / 48 / 64</code></dd>
+              </div>
+              <div>
+                <dt>page anatomy</dt>
+                <dd>masthead → collection rail → item table → detail pane</dd>
+              </div>
+              <div class="wknd-teardown-fields__exceptions">
+                <dt>3 optical exceptions</dt>
+                <dd>
+                  <span><b>01</b> Search icon sits slightly below the text center.</span>
+                  <span><b>02</b> Table numerals lean right of the header label.</span>
+                  <span><b>03</b> Empty-state mark crosses the content alignment.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>noticing counts</dt>
+                <dd><code>18</code> alignments · <code>7</code> repeated gaps · <code>3</code> exceptions</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 5: notice before naming -->
+      <section class="slide wknd-slide wknd-slide--notice" aria-labelledby="wknd-notice-title">
+        <div class="slide-content wknd-slide__content wknd-slide__content--notice">
+          <header class="wknd-page-head wknd-page-head--notice reveal">
+            <p class="eyebrow">Required 3 · Notice</p>
+            <h2 id="wknd-notice-title">Pick two products. Count before you judge.</h2>
+            <p>
+              Use the same library. Do not judge, redesign, or have opinions. Only count what is already there.
+            </p>
+          </header>
+
+          <div class="wknd-count-sheet reveal" role="group" aria-label="Noticing audit worksheet for two products">
+            <div class="wknd-count-sheet__head" aria-hidden="true">
+              <span>Count</span><span>Product 1</span><span>Product 2</span><span>Screenshot evidence</span>
+            </div>
+            <div class="wknd-count-sheet__row">
+              <strong>Distinct greys</strong>
+              <span><code>number</code></span>
+              <span><code>number</code></span>
+              <span>one grey example</span>
+            </div>
+            <div class="wknd-count-sheet__row">
+              <strong>Icons</strong>
+              <span><code>number</code> + same weight? same size?</span>
+              <span><code>number</code> + same weight? same size?</span>
+              <span>one icon example</span>
+            </div>
+            <div class="wknd-count-sheet__row">
+              <strong>Shadows</strong>
+              <span><code>number</code></span>
+              <span><code>number</code></span>
+              <span>one shadow example</span>
+            </div>
+          </div>
+
+          <p class="wknd-notice-deliverable reveal">
+            <strong>Deliver:</strong> three numbers per product, plus a screenshot of one example of each.
+          </p>
+
+          <aside class="wknd-callout wknd-callout--notice reveal">
+            You don't have the vocabulary for what you're counting yet. That's deliberate. Next session we name it, and you'll already have seen it.
+          </aside>
+        </div>
+      </section>
+
+      <!-- Slide 6: optional extension -->
+      <section class="slide wknd-slide wknd-slide--stretch" aria-labelledby="wknd-stretch-title">
+        <div class="slide-content wknd-slide__content wknd-slide__content--stretch">
+          <header class="wknd-page-head wknd-page-head--stretch reveal">
+            <p class="eyebrow">Stretch · Optional</p>
+            <h2 id="wknd-stretch-title">Pick either. Or neither.</h2>
+            <p>
+              These are extensions, not expectations. Do them only if the three required pieces are finished and you still have energy.
+            </p>
+          </header>
+
+          <div class="wknd-stretch-pair reveal" aria-label="Two optional stretch activities">
+            <article>
+              <span class="wknd-stretch-pair__index">01</span>
+              <div>
+                <h3>Faithful slice rebuild</h3>
+                <p>
+                  Rebuild one region of your teardown exactly, using only values from the scale you extracted.
+                </p>
+                <p class="wknd-stretch-pair__constraint"><code>No new values.</code></p>
+              </div>
+            </article>
+            <article>
+              <span class="wknd-stretch-pair__index">02</span>
+              <div>
+                <h3>The extreme-content test</h3>
+                <p>
+                  Put the worst realistic data into your own table: a <code>60-character</code> shipment ID, an empty state, a <code>400-row</code> list, and a number with eight digits.
+                </p>
+                <p class="wknd-stretch-pair__constraint">Screenshot what breaks. Don't fix it yet.</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="wknd-kicker wknd-kicker--stretch reveal">
+            The extreme-content test is the fastest way to find out whether you designed a layout or a picture of one.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 7: plain review criteria -->
+      <section class="slide wknd-slide wknd-slide--review" aria-labelledby="wknd-review-title">
+        <div class="slide-content wknd-slide__content wknd-slide__content--review">
+          <header class="wknd-page-head wknd-page-head--review reveal">
+            <p class="eyebrow">How this gets reviewed</p>
+            <h2 id="wknd-review-title">Not on polish. On what you can trace and see.</h2>
+            <p>
+              Three criteria, stated plainly.
+            </p>
+          </header>
+
+          <ol class="wknd-review-list reveal">
+            <li><span>01</span><p>Does every value trace back to a scale?</p></li>
+            <li><span>02</span><p>Does the dense stuff actually line up?</p></li>
+            <li><span>03</span><p>Can you point at the gaps in your own work?</p></li>
+          </ol>
+
+          <blockquote class="wknd-review-close reveal">
+            <p>Nobody's Day 3 file survives the grid. Mine wouldn't either. The skill being marked is seeing it, not having got it right first time.</p>
+          </blockquote>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

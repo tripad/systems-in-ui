@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A resizable instrument for studying dashboard shell layout."
+    >
+    <title>Shell instrument — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../instrument.css">
+    <link rel="stylesheet" href="./shell.css">
+    <script src="../instrument.js" defer></script>
+  </head>
+  <body class="inst-page">
+    <main
+      class="inst-root"
+      data-inst-root
+      data-inst-overlay-columns="false"
+      data-inst-overlay-grid="false"
+      data-inst-nudge-on="false"
+      data-inst-broken="false"
+    >
+      <header class="inst-controls" data-inst-controls>
+        <div class="inst-controls__identity">
+          <p class="inst-controls__eyebrow">Layout instrument 01</p>
+          <h1 class="inst-controls__title">Laneview shell</h1>
+        </div>
+
+        <fieldset class="inst-control-group">
+          <legend class="inst-control-group__label">Snap width</legend>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="1440"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">1440</span>
+          </button>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="1024"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">1024</span>
+          </button>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="768"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">768</span>
+          </button>
+          <button
+            class="inst-button"
+            type="button"
+            data-inst-width="375"
+            aria-pressed="false"
+          >
+            <span class="inst-button__value">375</span>
+          </button>
+        </fieldset>
+
+        <fieldset class="inst-control-group">
+          <legend class="inst-control-group__label">Overlay</legend>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="columns"
+            aria-pressed="false"
+          >
+            Columns
+          </button>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="grid"
+            aria-pressed="false"
+          >
+            <span class="inst-toggle__value">8px</span> grid
+          </button>
+        </fieldset>
+
+        <fieldset class="inst-control-group">
+          <legend class="inst-control-group__label">Faults</legend>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="nudge"
+            aria-pressed="false"
+          >
+            Nudge
+          </button>
+          <label class="inst-nudge-control">
+            <span class="inst-control-group__label">Offset</span>
+            <input
+              class="inst-nudge-control__range"
+              type="range"
+              min="1"
+              max="7"
+              step="1"
+              value="1"
+              data-inst-nudge-input
+            >
+            <output class="inst-nudge-control__output" data-inst-nudge-output>
+              1px
+            </output>
+          </label>
+          <button
+            class="inst-toggle"
+            type="button"
+            data-inst-toggle="broken"
+            aria-pressed="false"
+          >
+            Broken twin
+          </button>
+        </fieldset>
+
+        <button
+          class="inst-spec-toggle"
+          type="button"
+          data-inst-spec-toggle
+          aria-controls="inst-shell-spec"
+          aria-expanded="false"
+        >
+          Spec sheet
+        </button>
+      </header>
+
+      <section
+        class="inst-spec"
+        id="inst-shell-spec"
+        data-inst-spec
+        aria-label="Shell ground-truth specification"
+        hidden
+      >
+        <div class="inst-spec__intro">
+          <p class="inst-spec__eyebrow">Ground truth</p>
+          <h2 class="inst-spec__title">
+            Measure the content region, not the page.
+          </h2>
+        </div>
+        <div class="inst-spec__table-wrap">
+          <table class="inst-spec__table">
+            <tbody>
+              <tr>
+                <th scope="row">Page</th>
+                <td><code>1440px</code> max-width, fluid below</td>
+              </tr>
+              <tr>
+                <th scope="row">Sidebar</th>
+                <td><code>240px</code> fixed</td>
+              </tr>
+              <tr>
+                <th scope="row">Topbar</th>
+                <td><code>56px</code> tall</td>
+              </tr>
+              <tr>
+                <th scope="row">Content grid</th>
+                <td>
+                  <code>24px</code> outer margin · <code>12</code> columns ·
+                  <code>24px</code> gutter
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Spacing scale</th>
+                <td><code>4 / 8 / 16 / 24 / 32 / 48 / 64</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Metric tiles</th>
+                <td><code>3</code> columns each</td>
+              </tr>
+              <tr>
+                <th scope="row">Table</th>
+                <td>
+                  <code>40px</code> row height · <code>12px</code> horizontal
+                  cell padding
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">At 1440</th>
+                <td><code>74px</code> columns</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="inst-stage">
+        <section class="inst-frame" data-inst-frame aria-label="Resizable demo">
+          <output
+            class="inst-width-badge"
+            data-inst-width-readout
+            aria-live="polite"
+          >
+            1440 px
+          </output>
+
+          <article class="inst-shell-page" data-inst-demo>
+            <aside class="inst-shell-sidebar" aria-label="Console navigation">
+              <div class="inst-shell-brand" aria-label="Laneview">
+                <span class="inst-shell-brand__mark" aria-hidden="true"></span>
+                <span class="inst-shell-brand__word">Laneview</span>
+              </div>
+              <nav class="inst-shell-nav" aria-label="Primary">
+                <span class="inst-shell-nav__item inst-shell-nav__item--active">
+                  <span class="inst-shell-nav__icon" aria-hidden="true"></span>
+                  <span class="inst-shell-nav__label">Overview</span>
+                </span>
+                <span class="inst-shell-nav__item">
+                  <span class="inst-shell-nav__icon" aria-hidden="true"></span>
+                  <span class="inst-shell-nav__label">Lanes</span>
+                </span>
+                <span class="inst-shell-nav__item">
+                  <span class="inst-shell-nav__icon" aria-hidden="true"></span>
+                  <span class="inst-shell-nav__label">Loads</span>
+                </span>
+                <span class="inst-shell-nav__item">
+                  <span class="inst-shell-nav__icon" aria-hidden="true"></span>
+                  <span class="inst-shell-nav__label">Fleet</span>
+                </span>
+              </nav>
+            </aside>
+
+            <section class="inst-shell-content">
+              <header class="inst-shell-topbar">
+                <span class="inst-shell-topbar__title">Ops console</span>
+                <div class="inst-shell-topbar__actions" aria-hidden="true">
+                  <span class="inst-shell-topbar__bar"></span>
+                  <span class="inst-shell-topbar__dot"></span>
+                </div>
+              </header>
+
+              <div class="inst-shell-scroll">
+                <section class="inst-shell-metrics" aria-label="Metrics">
+                  <article class="inst-shell-tile" data-inst-nudge>
+                    <span class="inst-shell-tile__label">Metric 01</span>
+                    <span class="inst-shell-tile__value"></span>
+                    <span class="inst-shell-tile__detail"></span>
+                  </article>
+                  <article class="inst-shell-tile">
+                    <span class="inst-shell-tile__label">Metric 02</span>
+                    <span class="inst-shell-tile__value"></span>
+                    <span class="inst-shell-tile__detail"></span>
+                  </article>
+                  <article class="inst-shell-tile inst-shell-tile--broken-offset">
+                    <span class="inst-shell-tile__label">Metric 03</span>
+                    <span class="inst-shell-tile__value"></span>
+                    <span class="inst-shell-tile__detail"></span>
+                  </article>
+                  <article class="inst-shell-tile">
+                    <span class="inst-shell-tile__label">Metric 04</span>
+                    <span class="inst-shell-tile__value"></span>
+                    <span class="inst-shell-tile__detail"></span>
+                  </article>
+                </section>
+
+                <section class="inst-shell-table-wrap" aria-label="Lane table">
+                  <div class="inst-shell-table-heading">
+                    <span class="inst-shell-table-heading__label">Active lanes</span>
+                    <span class="inst-shell-table-heading__rule"></span>
+                  </div>
+                  <table class="inst-shell-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Lane</th>
+                        <th scope="col">State</th>
+                        <th scope="col">Driver</th>
+                        <th scope="col">ETA</th>
+                        <th scope="col">Load</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-label="Lane"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                        <td data-label="State"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Driver"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="ETA"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Load"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Lane"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="State"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Driver"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                        <td data-label="ETA"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Load"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Lane"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                        <td data-label="State"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="Driver"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="ETA"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Load"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Lane"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="State"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Driver"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                        <td data-label="ETA"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Load"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Lane"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                        <td data-label="State"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="Driver"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="ETA"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Load"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                      </tr>
+                      <tr>
+                        <td data-label="Lane"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                        <td data-label="State"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Driver"><span class="inst-shell-copy inst-shell-copy--long"></span></td>
+                        <td data-label="ETA"><span class="inst-shell-copy inst-shell-copy--short"></span></td>
+                        <td data-label="Load"><span class="inst-shell-copy inst-shell-copy--medium"></span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+
+              <div
+                class="inst-shell-column-overlay"
+                data-inst-columns-overlay
+                aria-hidden="true"
+              >
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </section>
+
+            <div class="inst-overlay-8" aria-hidden="true"></div>
+          </article>
+
+          <button
+            class="inst-resize-handle"
+            type="button"
+            data-inst-resize
+            aria-label="Resize demo. Use pointer drag or arrow keys."
+          ></button>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+

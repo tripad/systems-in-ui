@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A field guide to layout grids, constraints, auto layout sizing, and the padding-gap distinction."
+    >
+    <title>Driving the Grid — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./layout-mechanics.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./layout-mechanics.js" defer></script>
+  </head>
+  <body class="deck-page mech-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Driving the Grid"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: title -->
+      <section
+        class="slide mech-slide mech-slide--title"
+        aria-labelledby="mech-title"
+      >
+        <span class="mech-title-specimen decorative" aria-hidden="true">
+          <span class="mech-title-specimen__margin"></span>
+          <span class="mech-title-specimen__columns">
+            <span></span><span></span><span></span><span></span>
+          </span>
+          <span class="mech-title-specimen__label">Layout grid</span>
+        </span>
+        <div class="slide-content mech-slide__content">
+          <p class="eyebrow reveal">Day 4 · Reference</p>
+          <h1 class="reveal" id="mech-title">Driving the Grid</h1>
+          <p class="mech-slide__subtitle reveal">
+            The panel, the constraints, and the four ways this breaks
+          </p>
+          <p class="mech-slide__hook reveal">
+            You don't have a grid problem. You have a “which field is that”
+            problem. Fix that first.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: four controls map -->
+      <section
+        class="slide mech-slide mech-slide--overview"
+        aria-labelledby="mech-overview-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--overview">
+          <header class="mech-page-head reveal">
+            <p class="eyebrow">The control map</p>
+            <h2 id="mech-overview-title">Everything comes back to four controls</h2>
+            <p>
+              Layout grid, constraints, auto layout sizing, and the
+              padding/gap distinction. Everything else is a consequence.
+            </p>
+          </header>
+
+          <nav class="mech-control-map reveal" aria-label="Jump to a layout control">
+            <a class="mech-control-map__link" href="#/3">
+              <span class="mech-control-map__number">01</span>
+              <span class="mech-control-map__where">Frame · Layout grid</span>
+              <strong>Layout grid</strong>
+              <span>Structure the page.</span>
+              <span class="mech-control-map__jump">Go to panel →</span>
+            </a>
+            <a class="mech-control-map__link" href="#/6">
+              <span class="mech-control-map__number">02</span>
+              <span class="mech-control-map__where">Right sidebar · Position</span>
+              <strong>Constraints</strong>
+              <span>Hold an object to an edge or center.</span>
+              <span class="mech-control-map__jump">Go to constraints →</span>
+            </a>
+            <a class="mech-control-map__link" href="#/7">
+              <span class="mech-control-map__number">03</span>
+              <span class="mech-control-map__where">Auto layout · W / H</span>
+              <strong>Auto layout sizing</strong>
+              <span>Hug, fill, or fix the dimension.</span>
+              <span class="mech-control-map__jump">Go to sizing →</span>
+            </a>
+            <a class="mech-control-map__link" href="#/8">
+              <span class="mech-control-map__number">04</span>
+              <span class="mech-control-map__where">Auto layout · Spacing</span>
+              <strong>Padding ≠ gap</strong>
+              <span>Separate the edge from the children.</span>
+              <span class="mech-control-map__jump">Go to spacing →</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Slide 3: layout grid panel -->
+      <section
+        class="slide mech-slide mech-slide--panel"
+        aria-labelledby="mech-panel-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--panel">
+          <header class="mech-page-head reveal">
+            <p class="eyebrow">Frame · Layout grid · +</p>
+            <h2 id="mech-panel-title">Choose the overlay that answers the question</h2>
+          </header>
+
+          <div class="mech-grid-types reveal" aria-label="Three layout grid types">
+            <article class="mech-grid-type">
+              <div
+                class="mech-grid-type__frame mech-grid-type__frame--columns"
+                aria-label="A frame with a columns layout grid"
+              >
+                <span class="mech-grid-type__content" aria-hidden="true"></span>
+              </div>
+              <div class="mech-grid-type__copy">
+                <p><span>01</span><strong>Columns</strong></p>
+                <p>Vertical rhythm across the page.</p>
+                <small>Reach for: page structure</small>
+              </div>
+            </article>
+
+            <article class="mech-grid-type">
+              <div
+                class="mech-grid-type__frame mech-grid-type__frame--rows"
+                aria-label="A frame with a rows layout grid"
+              >
+                <span class="mech-grid-type__content" aria-hidden="true"></span>
+              </div>
+              <div class="mech-grid-type__copy">
+                <p><span>02</span><strong>Rows</strong></p>
+                <p>Horizontal bands. Rare.</p>
+                <small>Reach for: a repeated vertical cadence</small>
+              </div>
+            </article>
+
+            <article class="mech-grid-type">
+              <div
+                class="mech-grid-type__frame mech-grid-type__frame--uniform"
+                aria-label="A frame with a uniform square grid"
+              >
+                <span class="mech-grid-type__content" aria-hidden="true"></span>
+              </div>
+              <div class="mech-grid-type__copy">
+                <p><span>03</span><strong>Uniform</strong></p>
+                <p>A square mesh — your <code>8px</code> overlay.</p>
+                <small>Reach for: alignment checks</small>
+              </div>
+            </article>
+          </div>
+
+          <p class="mech-kicker reveal">
+            Columns for structure. Uniform for checking.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 4: field lab -->
+      <section
+        class="slide mech-slide mech-slide--fields"
+        aria-labelledby="mech-fields-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--fields">
+          <header class="mech-page-head mech-page-head--compact reveal">
+            <p class="eyebrow">Layout grid · Field guide</p>
+            <h2 id="mech-fields-title">What every field does</h2>
+            <p>Select a row on the left. Watch that part of the grid move.</p>
+          </header>
+
+          <div class="mech-field-lab reveal" data-mech-field-lab>
+            <div
+              class="mech-field-lab__panel"
+              role="group"
+              aria-label="Layout grid fields"
+            >
+              <button
+                class="mech-field-lab__field"
+                type="button"
+                data-mech-field="count"
+                aria-pressed="true"
+              >
+                <span><strong>Count</strong><output data-mech-value="count">12</output></span>
+                <small>How many columns the frame contains.</small>
+              </button>
+              <button
+                class="mech-field-lab__field"
+                type="button"
+                data-mech-field="gutter"
+                aria-pressed="false"
+              >
+                <span><strong>Gutter</strong><output data-mech-value="gutter">24px</output></span>
+                <small>The space between adjacent columns.</small>
+              </button>
+              <button
+                class="mech-field-lab__field"
+                type="button"
+                data-mech-field="margin"
+                aria-pressed="false"
+              >
+                <span><strong>Margin</strong><output data-mech-value="margin">24px</output></span>
+                <small>The inset between the frame edge and grid.</small>
+              </button>
+              <button
+                class="mech-field-lab__field"
+                type="button"
+                data-mech-field="offset"
+                aria-pressed="false"
+              >
+                <span><strong>Offset</strong><output data-mech-value="offset">0px</output></span>
+                <small>Moves the grid's starting position.</small>
+              </button>
+              <button
+                class="mech-field-lab__field"
+                type="button"
+                data-mech-field="type"
+                aria-pressed="false"
+              >
+                <span><strong>Type</strong><output data-mech-value="type">Stretch</output></span>
+                <small>Controls how columns size and anchor.</small>
+              </button>
+            </div>
+
+            <div class="mech-field-lab__preview">
+              <div class="mech-field-lab__toolbar" aria-hidden="true">
+                <span>Laneview shell · page 1440 · content region</span>
+                <code>1200</code>
+              </div>
+              <div
+                class="mech-field-lab__frame"
+                aria-label="Live preview of the selected layout grid field"
+              >
+                <span class="mech-field-lab__margin-label mech-field-lab__margin-label--left">margin</span>
+                <span class="mech-field-lab__margin-label mech-field-lab__margin-label--right">margin</span>
+                <span class="mech-field-lab__offset-line" aria-hidden="true"></span>
+                <div class="mech-field-lab__columns" aria-hidden="true">
+                  <span data-mech-column></span><span data-mech-column></span>
+                  <span data-mech-column></span><span data-mech-column></span>
+                  <span data-mech-column></span><span data-mech-column></span>
+                  <span data-mech-column></span><span data-mech-column></span>
+                  <span data-mech-column></span><span data-mech-column></span>
+                  <span data-mech-column></span><span data-mech-column></span>
+                </div>
+                <div class="mech-field-lab__shell" aria-hidden="true">
+                  <span class="mech-field-lab__sidebar"></span>
+                  <span class="mech-field-lab__topbar"></span>
+                  <span class="mech-field-lab__tile mech-field-lab__tile--one"></span>
+                  <span class="mech-field-lab__tile mech-field-lab__tile--two"></span>
+                  <span class="mech-field-lab__tile mech-field-lab__tile--three"></span>
+                </div>
+              </div>
+              <p class="mech-field-lab__status" data-mech-field-status aria-live="polite">
+                Count changes how many columns divide the same content region.
+              </p>
+              <p class="mech-field-lab__spec">
+                <code>12</code> columns · <code>24px</code> gutter ·
+                <code>24px</code> margin · <code>74px</code> columns at
+                a <code>1200px</code> content region.<br>
+                The grid is measured on the content region, not the page. The
+                sidebar sits outside it.
+              </p>
+            </div>
+          </div>
+
+          <p class="mech-trap reveal">
+            <strong>Trap:</strong> Stretch means the columns flex and the margin
+            stays fixed. Center means the opposite. Most confusion lives here.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 5: stacking grids -->
+      <section
+        class="slide mech-slide mech-slide--stacking"
+        aria-labelledby="mech-stacking-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--stacking">
+          <header class="mech-page-head reveal">
+            <p class="eyebrow">Frame · Layout grid · + again</p>
+            <h2 id="mech-stacking-title">Stack grids; give each one a job</h2>
+            <p>
+              Apply more than one grid to the same frame: columns for structure,
+              plus a uniform <code>8px</code> grid only while verifying.
+            </p>
+          </header>
+
+          <div class="mech-stack-grid reveal">
+            <figure class="mech-stack-example">
+              <div class="mech-stack-example__label">
+                <span>01</span><strong>Columns only</strong>
+                <small>Build the structure</small>
+              </div>
+              <iframe
+                class="deck-instrument"
+                src="../../instruments/shell/index.html?controls=hidden&amp;w=1440&amp;overlay=columns"
+                title="Laneview shell with column overlay"
+                loading="lazy"
+              ></iframe>
+            </figure>
+            <figure class="mech-stack-example">
+              <div class="mech-stack-example__label">
+                <span>02</span><strong>Uniform only</strong>
+                <small>Check the <code>8px</code> rhythm</small>
+              </div>
+              <iframe
+                class="deck-instrument"
+                src="../../instruments/shell/index.html?controls=hidden&amp;w=1440&amp;overlay=8px"
+                title="Laneview shell with uniform eight pixel overlay"
+                loading="lazy"
+              ></iframe>
+            </figure>
+            <figure class="mech-stack-example">
+              <div class="mech-stack-example__label">
+                <span>03</span><strong>Both stacked</strong>
+                <small>Verify, then toggle off</small>
+              </div>
+              <iframe
+                class="deck-instrument"
+                src="../../instruments/shell/index.html?controls=hidden&amp;w=1440&amp;overlay=all"
+                title="Laneview shell with columns and uniform grid overlays"
+                loading="lazy"
+              ></iframe>
+            </figure>
+          </div>
+
+          <p class="mech-kicker reveal">
+            Build with columns. Verify with <code>8px</code>. Turn the checking
+            overlay back off.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: constraints -->
+      <section
+        class="slide mech-slide mech-slide--constraints"
+        aria-labelledby="mech-constraints-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--constraints">
+          <header class="mech-page-head mech-page-head--compact reveal">
+            <p class="eyebrow">Right sidebar · Position · Constraints</p>
+            <h2 id="mech-constraints-title">Constraints decide what survives a resize</h2>
+            <p>
+              Pick a value, then compare the same child in a wide and narrow
+              parent.
+            </p>
+          </header>
+
+          <div class="mech-constraint-tabs reveal" data-tabs>
+            <div class="tab-list" role="tablist" aria-label="Constraint values">
+              <button type="button" data-tab="constraint-left">Left</button>
+              <button type="button" data-tab="constraint-right">Right</button>
+              <button type="button" data-tab="constraint-stretch">Left + Right</button>
+              <button type="button" data-tab="constraint-center">Center</button>
+              <button type="button" data-tab="constraint-scale">Scale</button>
+            </div>
+
+            <div data-tab-panel="constraint-left">
+              <div class="mech-constraint-panel">
+                <div class="mech-constraint-panel__copy">
+                  <strong>Left</strong>
+                  <p>Keeps the left distance and the child width.</p>
+                </div>
+                <div class="mech-constraint-pair">
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--wide">
+                      <span class="mech-constraint-child mech-constraint-child--left"></span>
+                    </div>
+                    <figcaption>Wide parent</figcaption>
+                  </figure>
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--narrow">
+                      <span class="mech-constraint-child mech-constraint-child--left"></span>
+                    </div>
+                    <figcaption>Narrow parent</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <div data-tab-panel="constraint-right" hidden>
+              <div class="mech-constraint-panel">
+                <div class="mech-constraint-panel__copy">
+                  <strong>Right</strong>
+                  <p>Keeps the right distance and the child width.</p>
+                </div>
+                <div class="mech-constraint-pair">
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--wide">
+                      <span class="mech-constraint-child mech-constraint-child--right"></span>
+                    </div>
+                    <figcaption>Wide parent</figcaption>
+                  </figure>
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--narrow">
+                      <span class="mech-constraint-child mech-constraint-child--right"></span>
+                    </div>
+                    <figcaption>Narrow parent</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <div data-tab-panel="constraint-stretch" hidden>
+              <div class="mech-constraint-panel">
+                <div class="mech-constraint-panel__copy">
+                  <strong>Left + Right</strong>
+                  <p>Keeps both edge distances, so the child stretches.</p>
+                </div>
+                <div class="mech-constraint-pair">
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--wide">
+                      <span class="mech-constraint-child mech-constraint-child--stretch"></span>
+                    </div>
+                    <figcaption>Wide parent</figcaption>
+                  </figure>
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--narrow">
+                      <span class="mech-constraint-child mech-constraint-child--stretch"></span>
+                    </div>
+                    <figcaption>Narrow parent</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <div data-tab-panel="constraint-center" hidden>
+              <div class="mech-constraint-panel">
+                <div class="mech-constraint-panel__copy">
+                  <strong>Center</strong>
+                  <p>Pins the midpoint and keeps the child width.</p>
+                </div>
+                <div class="mech-constraint-pair">
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--wide">
+                      <span class="mech-constraint-child mech-constraint-child--center"></span>
+                    </div>
+                    <figcaption>Wide parent</figcaption>
+                  </figure>
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--narrow">
+                      <span class="mech-constraint-child mech-constraint-child--center"></span>
+                    </div>
+                    <figcaption>Narrow parent</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+
+            <div data-tab-panel="constraint-scale" hidden>
+              <div class="mech-constraint-panel">
+                <div class="mech-constraint-panel__copy">
+                  <strong>Scale</strong>
+                  <p>Scales the child's size and position with the parent.</p>
+                </div>
+                <div class="mech-constraint-pair">
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--wide">
+                      <span class="mech-constraint-child mech-constraint-child--scale"></span>
+                    </div>
+                    <figcaption>Wide parent</figcaption>
+                  </figure>
+                  <figure>
+                    <div class="mech-constraint-frame mech-constraint-frame--narrow">
+                      <span class="mech-constraint-child mech-constraint-child--scale"></span>
+                    </div>
+                    <figcaption>Narrow parent</figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mech-shell-rules reveal" aria-label="Laneview shell constraint example">
+            <p>
+              <span>Sidebar</span>
+              <strong>Left + Top + Bottom</strong>
+            </p>
+            <p>
+              <span>Topbar</span>
+              <strong>Left + Right + Top</strong>
+            </p>
+            <p>
+              <span>Content</span>
+              <strong>Fill both</strong>
+            </p>
+            <small>Those three lines are the whole shell.</small>
+          </div>
+
+          <p class="mech-trap reveal">
+            <strong>Trap:</strong> Left+Right is not “centered.” It stretches.
+            Center pins the midpoint and keeps the width.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 7: fixed, hug, fill -->
+      <section
+        class="slide mech-slide mech-slide--sizing"
+        aria-labelledby="mech-sizing-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--sizing">
+          <header class="mech-page-head reveal">
+            <p class="eyebrow">Auto layout · Width / Height</p>
+            <h2 id="mech-sizing-title">Fixed, hug, and fill answer who owns the size</h2>
+            <div class="mech-sizing-definitions" aria-label="Three auto layout sizing modes">
+              <p><strong>Fixed</strong><span>You set the number.</span></p>
+              <p><strong>Hug</strong><span>The box shrinks to its content.</span></p>
+              <p><strong>Fill</strong><span>The box takes what's left.</span></p>
+            </div>
+          </header>
+
+          <div class="mech-sizing-matrix reveal" aria-label="The same row with fixed, hug, and fill sizing">
+            <article class="mech-sizing-row">
+              <div class="mech-sizing-row__label">
+                <strong>Fixed</strong><code>160px</code>
+              </div>
+              <div class="mech-sizing-row__boxes mech-sizing-row__boxes--fixed">
+                <span>Route</span><span>Active loads</span><span>ETA</span>
+              </div>
+              <p>Middle box ignores both content and leftover space.</p>
+            </article>
+            <article class="mech-sizing-row">
+              <div class="mech-sizing-row__label">
+                <strong>Hug</strong><code>fit-content</code>
+              </div>
+              <div class="mech-sizing-row__boxes mech-sizing-row__boxes--hug">
+                <span>Route</span><span>Active loads</span><span>ETA</span>
+              </div>
+              <p>Each box wraps tightly around its own label.</p>
+            </article>
+            <article class="mech-sizing-row">
+              <div class="mech-sizing-row__label">
+                <strong>Fill</strong><code>flex-grow</code>
+              </div>
+              <div class="mech-sizing-row__boxes mech-sizing-row__boxes--fill">
+                <span>Route</span><span>Active loads</span><span>ETA</span>
+              </div>
+              <p>The middle box absorbs the remaining row width.</p>
+            </article>
+          </div>
+
+          <div class="mech-sizing-rule reveal">
+            <p>
+              <strong>Hug is content-out.</strong>
+              <strong>Fill is container-in.</strong>
+              <strong>Fixed is you overriding both.</strong>
+            </p>
+            <p>
+              These are the same three ideas as CSS <code>width</code>,
+              <code>fit-content</code>, and <code>flex-grow</code>. You are not
+              learning a Figma feature; you are learning how layout works.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: padding versus gap -->
+      <section
+        class="slide mech-slide mech-slide--padding-gap"
+        aria-labelledby="mech-padding-gap-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--padding-gap">
+          <header class="mech-page-head reveal">
+            <p class="eyebrow">Auto layout · Padding / Gap</p>
+            <h2 id="mech-padding-gap-title">Padding protects the edge; gap separates siblings</h2>
+            <p>
+              Padding is space inside a container, between its edge and its
+              contents. Gap is space between siblings. Different fields;
+              never interchangeable.
+            </p>
+          </header>
+
+          <div class="mech-spacing-compare reveal">
+            <figure class="mech-spacing-card-demo mech-spacing-card-demo--padding">
+              <figcaption>
+                <span>01</span><strong>Padding</strong>
+                <small>Edge → contents</small>
+              </figcaption>
+              <div class="mech-spacing-card">
+                <span class="mech-spacing-card__padding" aria-hidden="true"></span>
+                <div class="mech-spacing-card__body">
+                  <span class="mech-spacing-card__eyebrow">Lane status</span>
+                  <span class="mech-spacing-card__title"></span>
+                  <span class="mech-spacing-card__copy"></span>
+                </div>
+              </div>
+              <p><code>16px</code> inside every edge</p>
+            </figure>
+
+            <figure class="mech-spacing-card-demo mech-spacing-card-demo--gap">
+              <figcaption>
+                <span>02</span><strong>Gap</strong>
+                <small>Sibling → sibling</small>
+              </figcaption>
+              <div class="mech-spacing-card">
+                <div class="mech-spacing-card__body">
+                  <span class="mech-spacing-card__eyebrow">Lane status</span>
+                  <span class="mech-spacing-card__gap" aria-hidden="true"></span>
+                  <span class="mech-spacing-card__title"></span>
+                  <span class="mech-spacing-card__gap" aria-hidden="true"></span>
+                  <span class="mech-spacing-card__copy"></span>
+                </div>
+              </div>
+              <p><code>8px</code> between each child</p>
+            </figure>
+          </div>
+
+          <blockquote class="mech-ownership-rule reveal">
+            <strong>The container owns the gap. The child owns nothing.</strong>
+            <span>
+              If you find yourself putting spacing ON a child, you are building
+              something that will break the moment you reuse it.
+            </span>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Slide 9: nesting -->
+      <section
+        class="slide mech-slide mech-slide--nesting"
+        aria-labelledby="mech-nesting-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--nesting">
+          <header class="mech-page-head reveal">
+            <p class="eyebrow">Page grid → component layout</p>
+            <h2 id="mech-nesting-title">The card carries a smaller layout system inside it</h2>
+            <p>
+              The page grid positions the card. The card's auto layout owns its
+              internal padding and gap. Two grids, different scales, both valid.
+            </p>
+          </header>
+
+          <ol class="mech-zoom-sequence reveal" aria-label="Zoom from page grid to card spacing">
+            <li class="mech-zoom-step">
+              <div class="mech-zoom-step__visual mech-zoom-step__visual--page" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <p><span>01</span><strong>Page grid</strong></p>
+              <small><code>12</code> cols · <code>24px</code> gutter</small>
+            </li>
+            <li class="mech-zoom-step">
+              <div class="mech-zoom-step__visual mech-zoom-step__visual--cell" aria-hidden="true">
+                <span class="mech-zoom-step__selected-cell"></span>
+              </div>
+              <p><span>02</span><strong>One cell group</strong></p>
+              <small>The card spans <code>3</code> columns</small>
+            </li>
+            <li class="mech-zoom-step">
+              <div class="mech-zoom-step__visual mech-zoom-step__visual--card" aria-hidden="true">
+                <span class="mech-zoom-card">
+                  <i></i><b></b><em></em>
+                </span>
+              </div>
+              <p><span>03</span><strong>Card inside</strong></p>
+              <small>The page grid positions it</small>
+            </li>
+            <li class="mech-zoom-step">
+              <div class="mech-zoom-step__visual mech-zoom-step__visual--inside" aria-hidden="true">
+                <span class="mech-zoom-card">
+                  <i></i><b></b><em></em>
+                </span>
+              </div>
+              <p><span>04</span><strong>Card spacing</strong></p>
+              <small><code>16px</code> padding · <code>8px</code> gap</small>
+            </li>
+          </ol>
+
+          <p class="mech-kicker reveal">
+            The grid inside the card is not the page grid. This is where dense
+            screens are won or lost.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 10: failure gallery -->
+      <section
+        class="slide mech-slide mech-slide--failures"
+        aria-labelledby="mech-failures-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--failures">
+          <header class="mech-page-head mech-page-head--compact reveal">
+            <p class="eyebrow">Failure gallery · Symptom first</p>
+            <h2 id="mech-failures-title">Four ways layout silently breaks</h2>
+            <p>Open the symptom to reveal the cause.</p>
+          </header>
+
+          <div class="mech-failure-list reveal">
+            <div class="mech-failure" data-collapse>
+              <button type="button" data-collapse-toggle>
+                <span>Symptom 01</span>
+                <strong>Everything shifts when I resize</strong>
+              </button>
+              <div data-collapse-content hidden>
+                <span>Cause</span>
+                <p>No constraints set; defaults are Left + Top.</p>
+              </div>
+            </div>
+            <div class="mech-failure" data-collapse>
+              <button type="button" data-collapse-toggle>
+                <span>Symptom 02</span>
+                <strong>My card looks fine alone and wrong in place</strong>
+              </button>
+              <div data-collapse-content hidden>
+                <span>Cause</span>
+                <p>Spacing is on the child, not the container.</p>
+              </div>
+            </div>
+            <div class="mech-failure" data-collapse>
+              <button type="button" data-collapse-toggle>
+                <span>Symptom 03</span>
+                <strong>My columns are 74.6667</strong>
+              </button>
+              <div data-collapse-content hidden>
+                <span>Cause</span>
+                <p>
+                  You measured the page instead of the content region, or the
+                  container width does not divide.
+                </p>
+              </div>
+            </div>
+            <div class="mech-failure" data-collapse>
+              <button type="button" data-collapse-toggle>
+                <span>Symptom 04</span>
+                <strong>The grid is on but nothing lines up</strong>
+              </button>
+              <div data-collapse-content hidden>
+                <span>Cause</span>
+                <p>
+                  A visible grid is not a snapping grid. Figma shows it; it does
+                  not enforce it. You still have to land on it.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="mech-failure-close reveal">
+            The last one catches almost everyone.
+            <strong>The grid is a ruler, not a magnet.</strong>
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 11: one-screen lookup -->
+      <section
+        class="slide mech-slide mech-slide--cheatsheet"
+        aria-labelledby="mech-cheatsheet-title"
+      >
+        <div class="slide-content mech-slide__content mech-slide__content--cheatsheet">
+          <header class="mech-cheatsheet-head reveal">
+            <p class="eyebrow">One-screen lookup</p>
+            <h2 id="mech-cheatsheet-title">Driving the Grid — keep this open</h2>
+          </header>
+
+          <div class="mech-cheatsheet reveal">
+            <section class="mech-cheatsheet__section">
+              <h3>Four controls</h3>
+              <dl class="mech-cheatsheet__rows">
+                <div><dt>Layout grid</dt><dd>Page structure</dd></div>
+                <div><dt>Constraints</dt><dd>Resize behavior</dd></div>
+                <div><dt>Auto sizing</dt><dd>Who owns width / height</dd></div>
+                <div><dt>Padding / gap</dt><dd>Edge space / sibling space</dd></div>
+              </dl>
+
+              <div class="mech-cheatsheet__ownership">
+                <strong>Ownership</strong>
+                <span>Container owns the gap. Child owns nothing.</span>
+              </div>
+            </section>
+
+            <section class="mech-cheatsheet__section">
+              <h3>Five constraints</h3>
+              <dl class="mech-cheatsheet__rows mech-cheatsheet__rows--compact">
+                <div><dt>Left</dt><dd>Left distance + width stay</dd></div>
+                <div><dt>Right</dt><dd>Right distance + width stay</dd></div>
+                <div><dt>Left + Right</dt><dd>Both edges stay; child stretches</dd></div>
+                <div><dt>Center</dt><dd>Midpoint + width stay</dd></div>
+                <div><dt>Scale</dt><dd>Size + position scale</dd></div>
+              </dl>
+
+              <h3>Three sizing modes</h3>
+              <dl class="mech-cheatsheet__rows mech-cheatsheet__rows--compact">
+                <div><dt>Fixed</dt><dd>You set the number</dd></div>
+                <div><dt>Hug</dt><dd>Content-out</dd></div>
+                <div><dt>Fill</dt><dd>Container-in</dd></div>
+              </dl>
+            </section>
+
+            <section class="mech-cheatsheet__section mech-cheatsheet__section--failures">
+              <h3>Symptom → cause</h3>
+              <dl class="mech-cheatsheet__rows">
+                <div>
+                  <dt>Everything shifts</dt>
+                  <dd>No constraints; defaults are Left + Top</dd>
+                </div>
+                <div>
+                  <dt>Card wrong in place</dt>
+                  <dd>Spacing is on the child</dd>
+                </div>
+                <div>
+                  <dt>Columns are 74.6667</dt>
+                  <dd>Wrong region or width that does not divide</dd>
+                </div>
+                <div>
+                  <dt>Grid on; no alignment</dt>
+                  <dd>The grid shows; it does not snap</dd>
+                </div>
+              </dl>
+
+              <p class="mech-cheatsheet__last-line">
+                Grid = ruler, not magnet.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

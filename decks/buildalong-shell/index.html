@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="A self-paced Figma build-along for constructing a dashboard shell on a visible grid."
+    >
+    <title>Build the Shell — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./buildalong-shell.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page bld-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Build the Shell"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: title -->
+      <section
+        class="slide bld-slide bld-slide--title"
+        aria-labelledby="bld-title"
+      >
+        <div class="bld-title-skeleton decorative" aria-hidden="true">
+          <span class="bld-title-skeleton__sidebar"></span>
+          <span class="bld-title-skeleton__topbar"></span>
+          <span class="bld-title-skeleton__grid"></span>
+          <span class="bld-title-skeleton__tiles"></span>
+        </div>
+        <div class="slide-content bld-slide__content bld-slide__content--title">
+          <p class="eyebrow reveal">Day 4 · Build along</p>
+          <h1 class="reveal" id="bld-title">Build the Shell</h1>
+          <p class="bld-slide__subtitle reveal">
+            A dashboard shell, live, on a real grid
+          </p>
+          <p class="bld-slide__hook reveal">
+            Same console you tried to build on Day 3. This time with the
+            skeleton visible.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: live target -->
+      <section
+        class="slide bld-slide bld-slide--target"
+        aria-labelledby="bld-target-title"
+      >
+        <div class="slide-content bld-slide__content bld-slide__content--target">
+          <header class="bld-target-header reveal">
+            <div>
+              <p class="eyebrow">The target</p>
+              <h2 id="bld-target-title">Name the regions before you build</h2>
+            </div>
+            <p class="bld-target-header__body">
+              Say them out loud: sidebar, topbar, content region—and inside it,
+              the tile row and the table. Resize this now, before building
+              anything.
+            </p>
+          </header>
+
+          <iframe
+            class="deck-instrument reveal"
+            src="../../instruments/shell/index.html?w=1440&amp;overlay=columns"
+            title="Resizable dashboard shell target with its column overlay visible"
+            loading="lazy"
+          ></iframe>
+
+          <p class="bld-kicker reveal">
+            Drag it. Watch what moves and what doesn't. That's the brief.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: frame and content grid -->
+      <section
+        class="slide bld-slide bld-slide--checkpoint bld-slide--cp1"
+        aria-labelledby="bld-cp1-title"
+      >
+        <div
+          class="slide-content bld-slide__content bld-slide__content--checkpoint"
+        >
+          <header class="bld-checkpoint-header reveal">
+            <p class="eyebrow">Checkpoint 1 · Frame + grid</p>
+            <h2 id="bld-cp1-title">Put the grid where the work happens</h2>
+            <p>
+              Make the desktop frame. Apply a column grid to the
+              <strong>content region only</strong>—not the page—and keep it
+              visible.
+            </p>
+          </header>
+
+          <div class="bld-checkpoint-layout">
+            <figure
+              class="bld-shell-diagram bld-shell-diagram--grid reveal"
+              aria-labelledby="bld-cp1-diagram-caption"
+            >
+              <div class="bld-shell-diagram__canvas" aria-hidden="true">
+                <span class="bld-shell-diagram__sidebar"></span>
+                <span class="bld-shell-diagram__content">
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+              <figcaption id="bld-cp1-diagram-caption">
+                <strong>Done looks like</strong>
+                A quiet sidebar edge, then a visible grid beginning inside the
+                content region. No column crosses the sidebar.
+              </figcaption>
+            </figure>
+
+            <div class="bld-checkpoint-notes reveal">
+              <aside class="bld-wrong">
+                <span>Wrong signal</span>
+                <p>
+                  If your column width isn't a whole number, you've measured
+                  the page instead of the region.
+                </p>
+              </aside>
+
+              <div class="bld-spec-reveal" data-collapse>
+                <button type="button" data-collapse-toggle>
+                  Reveal the measurements
+                </button>
+                <div data-collapse-content hidden>
+                  <dl class="bld-spec-list">
+                    <div><dt>Frame</dt><dd><code>1440px</code></dd></div>
+                    <div><dt>Sidebar</dt><dd><code>240px</code></dd></div>
+                    <div>
+                      <dt>Content margin</dt><dd><code>24px</code></dd>
+                    </div>
+                    <div>
+                      <dt>Grid</dt>
+                      <dd><code>12</code> columns · <code>24px</code> gutter</dd>
+                    </div>
+                    <div><dt>Column</dt><dd><code>74px</code></dd></div>
+                  </dl>
+                  <p class="bld-formula">
+                    <code
+                      >(container − 2×margin − (cols−1)×gutter) ÷ cols</code
+                    >
+                  </p>
+                  <p class="bld-worked-check">
+                    <code
+                      >(1200 − 2×24 − (12−1)×24) ÷ 12 = 74</code
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: shell regions -->
+      <section
+        class="slide bld-slide bld-slide--checkpoint bld-slide--cp2"
+        aria-labelledby="bld-cp2-title"
+      >
+        <div
+          class="slide-content bld-slide__content bld-slide__content--checkpoint"
+        >
+          <header class="bld-checkpoint-header reveal">
+            <p class="eyebrow">Checkpoint 2 · Shell regions</p>
+            <h2 id="bld-cp2-title">Separate the frame from the moving content</h2>
+            <p>
+              Build a sidebar, a topbar, and a content region that scrolls
+              independently of both.
+            </p>
+          </header>
+
+          <div class="bld-checkpoint-layout">
+            <figure
+              class="bld-shell-diagram bld-shell-diagram--regions reveal"
+              aria-labelledby="bld-cp2-diagram-caption"
+            >
+              <div class="bld-shell-diagram__canvas" aria-hidden="true">
+                <span class="bld-shell-diagram__sidebar"></span>
+                <span class="bld-shell-diagram__topbar"></span>
+                <span class="bld-shell-diagram__scroll">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+              </div>
+              <figcaption id="bld-cp2-diagram-caption">
+                <strong>Done looks like</strong>
+                The sidebar and topbar stay planted while the content moves
+                beneath them.
+              </figcaption>
+            </figure>
+
+            <div class="bld-checkpoint-notes reveal">
+              <dl
+                class="bld-constraint-list"
+                aria-label="Figma constraints to set"
+              >
+                <div>
+                  <dt>Sidebar</dt>
+                  <dd><code>left + top + bottom</code></dd>
+                </div>
+                <div>
+                  <dt>Topbar</dt>
+                  <dd><code>left + right + top</code></dd>
+                </div>
+                <div>
+                  <dt>Content</dt>
+                  <dd><code>fill width + fill height</code></dd>
+                </div>
+              </dl>
+
+              <aside class="bld-wrong">
+                <span>Wrong signal</span>
+                <p>
+                  Resize the frame. If the sidebar changes width, your
+                  constraints are wrong, not your layout.
+                </p>
+              </aside>
+
+              <div class="bld-spec-reveal" data-collapse>
+                <button type="button" data-collapse-toggle>
+                  Reveal the measurements
+                </button>
+                <div data-collapse-content hidden>
+                  <dl class="bld-spec-list">
+                    <div>
+                      <dt>Sidebar</dt>
+                      <dd><code>240px</code> · fixed</dd>
+                    </div>
+                    <div><dt>Topbar</dt><dd><code>56px</code></dd></div>
+                    <div>
+                      <dt>Content</dt>
+                      <dd>fills all remaining width and height</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: tile row -->
+      <section
+        class="slide bld-slide bld-slide--checkpoint bld-slide--cp3"
+        aria-labelledby="bld-cp3-title"
+      >
+        <div
+          class="slide-content bld-slide__content bld-slide__content--checkpoint"
+        >
+          <header class="bld-checkpoint-header reveal">
+            <p class="eyebrow">Checkpoint 3 · Tile row</p>
+            <h2 id="bld-cp3-title">Let the gutter set the rhythm</h2>
+            <p>
+              Rebuild the target's metric tile row across the content region.
+              Use the spacing scale for both the row and each tile's interior.
+            </p>
+          </header>
+
+          <div class="bld-checkpoint-layout">
+            <figure
+              class="bld-tile-diagram reveal"
+              aria-labelledby="bld-cp3-diagram-caption"
+            >
+              <div class="bld-tile-diagram__grid" aria-hidden="true">
+                <article><i></i><b></b><span></span></article>
+                <article><i></i><b></b><span></span></article>
+                <article><i></i><b></b><span></span></article>
+                <article><i></i><b></b><span></span></article>
+              </div>
+              <figcaption id="bld-cp3-diagram-caption">
+                <strong>Done looks like</strong>
+                Equal tiles whose outside edges and inside gaps share one
+                visible rhythm.
+              </figcaption>
+            </figure>
+
+            <div class="bld-checkpoint-notes reveal">
+              <aside class="bld-wrong">
+                <span>Wrong signal</span>
+                <p>
+                  Turn on the column grid. If tile edges drift off its
+                  boundaries, the gap or span is wrong.
+                </p>
+              </aside>
+
+              <div class="bld-spec-reveal" data-collapse>
+                <button type="button" data-collapse-toggle>
+                  Reveal the measurements
+                </button>
+                <div data-collapse-content hidden>
+                  <dl class="bld-spec-list">
+                    <div><dt>Tiles</dt><dd><code>4</code> across</dd></div>
+                    <div>
+                      <dt>Span</dt><dd><code>3</code> columns each</dd>
+                    </div>
+                    <div><dt>Gap</dt><dd><code>24px</code></dd></div>
+                    <div><dt>Tile padding</dt><dd><code>16px</code></dd></div>
+                  </dl>
+                  <blockquote class="bld-interlock">
+                    The gap between tiles IS the gutter. Same
+                    <code>24px</code>. That's not a coincidence—that's the grid
+                    doing its job.
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: dense table -->
+      <section
+        class="slide bld-slide bld-slide--checkpoint bld-slide--cp4"
+        aria-labelledby="bld-cp4-title"
+      >
+        <div
+          class="slide-content bld-slide__content bld-slide__content--checkpoint"
+        >
+          <header class="bld-checkpoint-header reveal">
+            <p class="eyebrow">Checkpoint 4 · Dense table</p>
+            <h2 id="bld-cp4-title">Make density answer to the page grid</h2>
+            <p>
+              Build a data table that fills the content region: header row,
+              body rows, and column boundaries aligned to the same grid as the
+              tiles.
+            </p>
+          </header>
+
+          <div class="bld-checkpoint-layout">
+            <figure
+              class="bld-table-diagram reveal"
+              aria-labelledby="bld-cp4-diagram-caption"
+            >
+              <div class="bld-table-diagram__grid" aria-hidden="true">
+                <span class="bld-table-diagram__columns"></span>
+                <div class="bld-table-diagram__row bld-table-diagram__row--head">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+                <div class="bld-table-diagram__row">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+                <div class="bld-table-diagram__row">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+                <div class="bld-table-diagram__row">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+                <div class="bld-table-diagram__row">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+              <figcaption id="bld-cp4-diagram-caption">
+                <strong>Done looks like</strong>
+                Dense rows inside one calm outer structure. The table's
+                vertical divisions continue boundaries already established by
+                the page.
+              </figcaption>
+            </figure>
+
+            <div class="bld-checkpoint-notes reveal">
+              <aside class="bld-wrong">
+                <span>Wrong signal</span>
+                <p>
+                  If your table columns ignore the page grid entirely, you've
+                  built a picture of a table.
+                </p>
+              </aside>
+
+              <div class="bld-spec-reveal" data-collapse>
+                <button type="button" data-collapse-toggle>
+                  Reveal the measurements
+                </button>
+                <div data-collapse-content hidden>
+                  <dl class="bld-spec-list">
+                    <div><dt>Body row</dt><dd><code>40px</code> high</dd></div>
+                    <div>
+                      <dt>Cell padding</dt>
+                      <dd><code>12px</code> horizontal</dd>
+                    </div>
+                    <div><dt>Header row</dt><dd><code>40px</code> high</dd></div>
+                    <div>
+                      <dt>Columns</dt>
+                      <dd>boundaries land on page-grid columns</dd>
+                    </div>
+                  </dl>
+                  <blockquote class="bld-interlock">
+                    <code>12</code> is not on the <code>8pt</code> scale. It's
+                    a <code>4pt</code> half-step, and density is exactly when
+                    you're allowed one. Note that you used it.
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: reconcile three densities -->
+      <section
+        class="slide bld-slide bld-slide--checkpoint bld-slide--cp5"
+        aria-labelledby="bld-cp5-title"
+      >
+        <div
+          class="slide-content bld-slide__content bld-slide__content--checkpoint"
+        >
+          <header class="bld-checkpoint-header reveal">
+            <p class="eyebrow">Checkpoint 5 · Three densities</p>
+            <h2 id="bld-cp5-title">One product can carry different densities</h2>
+            <p>
+              Put a table row, a metric tile, and a detail-panel field on one
+              screen. Reconcile their internal spacing until they feel related.
+            </p>
+          </header>
+
+          <div class="bld-checkpoint-layout">
+            <figure
+              class="bld-density-diagram reveal"
+              aria-labelledby="bld-cp5-diagram-caption"
+            >
+              <div class="bld-density-diagram__stage" aria-hidden="true">
+                <article class="bld-density-sample bld-density-sample--row">
+                  <span></span><i></i><b></b>
+                </article>
+                <article class="bld-density-sample bld-density-sample--tile">
+                  <i></i><b></b><span></span>
+                </article>
+                <article class="bld-density-sample bld-density-sample--field">
+                  <i></i><span></span>
+                </article>
+              </div>
+              <figcaption id="bld-cp5-diagram-caption">
+                <strong>Done looks like</strong>
+                Three distinct densities with the same edges, increments, and
+                spacing grammar.
+              </figcaption>
+            </figure>
+
+            <div class="bld-checkpoint-notes reveal">
+              <aside class="bld-wrong">
+                <span>Wrong signal</span>
+                <p>
+                  If any value isn't on the scale, you solved it by eye instead
+                  of by system.
+                </p>
+              </aside>
+
+              <div class="bld-spec-reveal" data-collapse>
+                <button type="button" data-collapse-toggle>
+                  Reveal the density steps
+                </button>
+                <div data-collapse-content hidden>
+                  <dl class="bld-spec-list">
+                    <div>
+                      <dt>Table row</dt><dd><code>12px</code> padding</dd>
+                    </div>
+                    <div><dt>Metric tile</dt><dd><code>16px</code> padding</dd></div>
+                    <div>
+                      <dt>Detail field</dt>
+                      <dd>
+                        <code>8px</code> vertical ·
+                        <code>12px</code> horizontal
+                      </dd>
+                    </div>
+                  </dl>
+                  <blockquote class="bld-system-rule">
+                    Different densities don't mean different scales. They mean
+                    different <strong>STEPS</strong> of the same scale. The
+                    scale never changes; where you land on it does.
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: prediction-led resize drill -->
+      <section
+        class="slide bld-slide bld-slide--checkpoint bld-slide--cp6"
+        aria-labelledby="bld-cp6-title"
+      >
+        <div
+          class="slide-content bld-slide__content bld-slide__content--checkpoint"
+        >
+          <header class="bld-checkpoint-header reveal">
+            <p class="eyebrow">Checkpoint 6 · Resize drill</p>
+            <h2 id="bld-cp6-title">Predict the break before you reveal it</h2>
+            <p>
+              Before touching anything, predict which element breaks first.
+              Write it down. Only then resize the frame.
+            </p>
+          </header>
+
+          <div class="bld-checkpoint-layout">
+            <figure
+              class="bld-resize-drill reveal"
+              aria-labelledby="bld-cp6-diagram-caption"
+            >
+              <div class="bld-resize-drill__stage" aria-hidden="true">
+                <article>
+                  <span>Predict</span>
+                  <i></i><i></i><i></i>
+                </article>
+                <b>→</b>
+                <article>
+                  <span>Resize</span>
+                  <div class="bld-resize-drill__shell">
+                    <i></i><i></i><i></i>
+                  </div>
+                </article>
+                <b>→</b>
+                <article>
+                  <span>Compare</span>
+                  <i></i><i></i><i></i>
+                </article>
+              </div>
+              <figcaption id="bld-cp6-diagram-caption">
+                <strong>Done looks like</strong>
+                A written prediction beside the observed result—not a memory of
+                what you think you expected.
+              </figcaption>
+            </figure>
+
+            <div class="bld-checkpoint-notes reveal">
+              <aside class="bld-wrong">
+                <span>Wrong signal</span>
+                <p>
+                  If you resize before writing a prediction, you ran a demo,
+                  not the drill.
+                </p>
+              </aside>
+
+              <div class="bld-spec-reveal" data-collapse>
+                <button type="button" data-collapse-toggle>
+                  Reveal the decisions
+                </button>
+                <div data-collapse-content hidden>
+                  <p class="bld-breakpoint-line">
+                    <code>1200 / 1024 / 768</code>
+                    <span>These are decision points, not device labels.</span>
+                  </p>
+                  <dl class="bld-spec-list">
+                    <div>
+                      <dt>At <code>1024px</code></dt>
+                      <dd>
+                        sidebar becomes a <code>64px</code> icon rail; tiles
+                        move to <code>4</code> columns
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Below <code>768px</code></dt>
+                      <dd>the table stacks</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="bld-kicker reveal">
+            Predicting is what builds the model. Watching just entertains you.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 9: compare with the instrument -->
+      <section
+        class="slide bld-slide bld-slide--compare"
+        aria-labelledby="bld-compare-title"
+      >
+        <div
+          class="slide-content bld-slide__content bld-slide__content--compare"
+        >
+          <header class="bld-compare-header reveal">
+            <div>
+              <p class="eyebrow">Compare the result</p>
+              <h2 id="bld-compare-title">Put your build beside the real thing</h2>
+            </div>
+            <div class="bld-compare-brief">
+              <p>
+                Find three differences. Differences are expected and fine;
+                naming them is the exercise.
+              </p>
+              <span>Difference A · Difference B · Difference C</span>
+            </div>
+          </header>
+
+          <iframe
+            class="deck-instrument reveal"
+            src="../../instruments/shell/index.html"
+            title="Resizable dashboard shell for comparison"
+            loading="lazy"
+          ></iframe>
+
+          <p class="bld-kicker reveal">
+            Compare structure, not polish: boundaries, spacing, and what changes
+            when the frame moves.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 10: close on demonstrated proof -->
+      <section
+        class="slide bld-slide bld-slide--close"
+        aria-labelledby="bld-close-title"
+      >
+        <div class="slide-content bld-slide__content bld-slide__content--close">
+          <header class="bld-close-header reveal">
+            <p class="eyebrow">What you just proved</p>
+            <h2 id="bld-close-title">The shell now has evidence behind it</h2>
+          </header>
+
+          <div class="bld-proof-list reveal">
+            <p>
+              <strong>Right region</strong>
+              You set the grid on the content region, not the whole page.
+            </p>
+            <p>
+              <strong>Surviving constraints</strong>
+              Your shell regions keep their jobs when the frame resizes.
+            </p>
+            <p>
+              <strong>Traceable spacing</strong>
+              Every spacing value points back to one shared scale.
+            </p>
+            <p>
+              <strong>A prediction</strong>
+              You named a likely break before the resize exposed it.
+            </p>
+          </div>
+
+          <blockquote class="bld-closing-line reveal">
+            Nothing here was about talent. It was four panels and one piece of
+            arithmetic.
+          </blockquote>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

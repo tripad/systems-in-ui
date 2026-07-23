@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Viewport, reflow, and what content actually does."
+    >
+    <title>The Canvas &amp; How Layout Behaves — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/slides.css">
+    <link rel="stylesheet" href="./canvas-layout.css">
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page cvs-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="The Canvas &amp; How Layout Behaves"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: title -->
+      <section
+        class="slide cvs-slide cvs-slide--title"
+        aria-labelledby="cvs-title"
+      >
+        <span class="cvs-title-frame decorative" aria-hidden="true">
+          <span></span>
+        </span>
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Day 4 · Foundations</p>
+          <h1 class="reveal" id="cvs-title">
+            The Canvas &amp; How Layout Behaves
+          </h1>
+          <p class="cvs-slide__subtitle reveal">
+            Viewport, reflow, and what content actually does
+          </p>
+          <p class="cvs-slide__hook reveal">
+            Before you can hold a grid, you have to know what it's sitting on.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: frame versus viewport -->
+      <section
+        class="slide cvs-slide cvs-slide--canvas"
+        aria-labelledby="cvs-canvas-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Frame ≠ viewport</p>
+          <div class="cvs-canvas-layout">
+            <header class="cvs-canvas-layout__intro reveal">
+              <h2 id="cvs-canvas-title">The canvas is not the screen</h2>
+              <p>
+                A frame is a fixed rectangle you drew. A viewport is a variable
+                rectangle the user owns — they resize it, their OS scales it,
+                their browser takes a bite for chrome.
+              </p>
+            </header>
+
+            <div
+              class="cvs-canvas-pair reveal"
+              aria-label="A 1440 design frame compared with a 1440 browser window"
+            >
+              <figure class="cvs-canvas-example">
+                <figcaption>
+                  <strong>Design frame</strong>
+                  <code>1440</code>
+                </figcaption>
+                <div class="cvs-frame-diagram" aria-hidden="true">
+                  <span class="cvs-frame-diagram__width">1440</span>
+                  <span class="cvs-frame-diagram__canvas">
+                    <span></span><span></span><span></span>
+                  </span>
+                  <span class="cvs-frame-diagram__label">fixed rectangle</span>
+                </div>
+              </figure>
+
+              <figure class="cvs-canvas-example">
+                <figcaption>
+                  <strong>Browser window</strong>
+                  <code>1440</code>
+                </figcaption>
+                <div class="cvs-browser-diagram" aria-hidden="true">
+                  <div class="cvs-browser-diagram__chrome">
+                    <span class="cvs-browser-diagram__controls"></span>
+                    <span class="cvs-browser-diagram__address"></span>
+                    <span class="cvs-browser-diagram__zoom">110%</span>
+                  </div>
+                  <div class="cvs-browser-diagram__page">
+                    <span class="cvs-browser-diagram__viewport">
+                      <span></span><span></span><span></span>
+                    </span>
+                    <span class="cvs-browser-diagram__scrollbar"></span>
+                  </div>
+                  <span class="cvs-browser-diagram__label">
+                    less than 1440 usable
+                  </span>
+                </div>
+              </figure>
+            </div>
+
+            <p class="cvs-kicker reveal">
+              Designing in a frame and shipping to a viewport is the whole
+              difficulty.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: 1440 as a convention -->
+      <section
+        class="slide cvs-slide cvs-slide--1440"
+        aria-labelledby="cvs-1440-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">A useful convention</p>
+          <div class="cvs-meaning-layout">
+            <div class="cvs-meaning-layout__copy reveal">
+              <h2 id="cvs-1440-title">So what does <code>1440</code> mean?</h2>
+              <p class="cvs-story-lead">
+                Honest answer: it's a convention, not a device. It's a
+                comfortable desktop width that divides well. It is not “the
+                screen size.”
+              </p>
+              <p class="cvs-story-turn">
+                The design width and the built width never match.
+              </p>
+              <p class="cvs-story-close">
+                That is normal, not a bug. The design gives the layout a place
+                to be examined; the build gives it rules for everywhere else.
+              </p>
+            </div>
+
+            <div
+              class="cvs-width-study reveal"
+              role="img"
+              aria-label="A fixed 1440 design marker inside a viewport that can narrow or widen"
+            >
+              <div class="cvs-width-study__axis">
+                <span>viewport narrows</span>
+                <span>viewport widens</span>
+              </div>
+              <div class="cvs-width-study__range">
+                <span class="cvs-width-study__frame">
+                  <strong>1440</strong>
+                  <small>where you inspect</small>
+                </span>
+              </div>
+              <dl class="cvs-width-study__definitions">
+                <div>
+                  <dt>Frame</dt>
+                  <dd>one chosen width</dd>
+                </div>
+                <div>
+                  <dt>Viewport</dt>
+                  <dd>a changing constraint</dd>
+                </div>
+                <div>
+                  <dt>Layout</dt>
+                  <dd>the rules between them</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <p class="cvs-kicker reveal">
+            1440 is where you decided to look. Not where it will live.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 4: reserved arithmetic instrument -->
+      <section
+        class="slide cvs-slide cvs-slide--arith-demo"
+        aria-labelledby="cvs-arith-demo-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <h2 class="cvs-visually-hidden" id="cvs-arith-demo-title">
+            Arithmetic instrument
+          </h2>
+          <div
+            class="cvs-embed reveal"
+            id="cvs-embed-arith"
+            aria-label="Reserved container for the arithmetic instrument"
+          >
+            <iframe class="deck-instrument" src="../../instruments/grid-math/index.html?cols=12&gutter=24&margin=24&w=1200" loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Laneview column arithmetic -->
+      <section
+        class="slide cvs-slide cvs-slide--formula"
+        aria-labelledby="cvs-formula-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Column arithmetic</p>
+          <div class="cvs-formula-layout">
+            <header class="cvs-formula-layout__header reveal">
+              <h2 id="cvs-formula-title">The formula</h2>
+              <div class="cvs-formula__canonical">
+                <code>(container − 2×margin − (cols−1)×gutter) ÷ cols</code>
+              </div>
+            </header>
+
+            <dl class="cvs-formula-inputs reveal" aria-label="Laneview inputs">
+              <div><dt>Page</dt><dd><code>1440</code></dd></div>
+              <div><dt>Sidebar</dt><dd><code>240</code></dd></div>
+              <div><dt>Topbar</dt><dd><code>56</code></dd></div>
+              <div><dt>Margin</dt><dd><code>24</code></dd></div>
+              <div><dt>Columns</dt><dd><code>12</code></dd></div>
+              <div><dt>Gutter</dt><dd><code>24</code></dd></div>
+            </dl>
+
+            <div
+              class="cvs-formula-work reveal"
+              aria-label="Laneview column formula worked step by step"
+            >
+              <p>
+                <span>Content container</span>
+                <code>1440 − 240 = 1200</code>
+              </p>
+              <p>
+                <span>Substitute</span>
+                <code>(1200 − 2×24 − (12−1)×24) ÷ 12</code>
+              </p>
+              <p>
+                <span>Resolve counts</span>
+                <code>(1200 − 48 − 11×24) ÷ 12</code>
+              </p>
+              <p>
+                <span>Resolve gutters</span>
+                <code>(1200 − 48 − 264) ÷ 12</code>
+              </p>
+              <p>
+                <span>Usable width</span>
+                <code>888 ÷ 12</code>
+              </p>
+              <p class="cvs-formula-work__answer">
+                <span>Column width</span>
+                <code>74</code>
+              </p>
+            </div>
+
+            <p class="cvs-formula-note reveal">
+              The <code>56</code> topbar reserves height, not horizontal width.
+            </p>
+          </div>
+
+          <p class="cvs-kicker reveal">
+            Do this by hand once. After that you'll never see a column grid as
+            decoration again.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: three arithmetic failures -->
+      <section
+        class="slide cvs-slide cvs-slide--breaks"
+        aria-labelledby="cvs-breaks-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <header class="cvs-breaks-header reveal">
+            <p class="eyebrow">Three common mistakes</p>
+            <h2 id="cvs-breaks-title">What breaks the arithmetic</h2>
+          </header>
+
+          <div class="cvs-break-grid reveal">
+            <article class="cvs-break">
+              <div class="cvs-break__heading">
+                <span>01</span>
+                <h3>Counting gutters like columns</h3>
+              </div>
+              <div
+                class="cvs-break__diagram cvs-break__diagram--gutters"
+                aria-label="Wrong: twelve columns and twelve gutters. Right: twelve columns and eleven gutters."
+              >
+                <div class="cvs-break__case cvs-break__case--wrong">
+                  <strong>Wrong</strong>
+                  <span class="cvs-mini-columns cvs-mini-columns--wrong" aria-hidden="true">
+                    <i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b>
+                  </span>
+                  <code>cols gutters</code>
+                </div>
+                <div class="cvs-break__case cvs-break__case--right">
+                  <strong>Right</strong>
+                  <span class="cvs-mini-columns" aria-hidden="true">
+                    <i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i>
+                  </span>
+                  <code>cols−1</code>
+                </div>
+              </div>
+            </article>
+
+            <article class="cvs-break">
+              <div class="cvs-break__heading">
+                <span>02</span>
+                <h3>Measuring the page, not the region</h3>
+              </div>
+              <div
+                class="cvs-break__diagram cvs-break__diagram--region"
+                aria-label="Wrong: the grid measures the full 1440 page. Right: the 240 sidebar sits outside the 1200 content region."
+              >
+                <div class="cvs-break__case cvs-break__case--wrong">
+                  <strong>Wrong</strong>
+                  <span class="cvs-mini-shell cvs-mini-shell--wrong" aria-hidden="true">
+                    <i></i><b></b>
+                  </span>
+                  <code>container = 1440</code>
+                </div>
+                <div class="cvs-break__case cvs-break__case--right">
+                  <strong>Right</strong>
+                  <span class="cvs-mini-shell" aria-hidden="true">
+                    <i>240</i><b>1200</b>
+                  </span>
+                  <code>1440−240</code>
+                </div>
+              </div>
+            </article>
+
+            <article class="cvs-break">
+              <div class="cvs-break__heading">
+                <span>03</span>
+                <h3>Choosing a fractional container</h3>
+              </div>
+              <div
+                class="cvs-break__diagram cvs-break__diagram--fraction"
+                aria-label="Wrong: a 1201 container produces 74.0833 pixel columns. Right: a 1200 container produces 74 pixel columns."
+              >
+                <div class="cvs-break__case cvs-break__case--wrong">
+                  <strong>Wrong</strong>
+                  <span class="cvs-mini-fraction" aria-hidden="true">
+                    <i>1201</i><b>÷ 12</b>
+                  </span>
+                  <code>74.0833…</code>
+                </div>
+                <div class="cvs-break__case cvs-break__case--right">
+                  <strong>Right</strong>
+                  <span class="cvs-mini-fraction" aria-hidden="true">
+                    <i>1200</i><b>÷ 12</b>
+                  </span>
+                  <code>74</code>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: fixed, fluid, and adaptive response models -->
+      <section
+        class="slide cvs-slide cvs-slide--models"
+        aria-labelledby="cvs-models-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Three response models</p>
+          <header class="cvs-models-header reveal">
+            <h2 id="cvs-models-title">Three ways a layout can respond</h2>
+            <p>
+              Name them properly. If every change is only called “responsive,”
+              you cannot tell which behaviour you are actually choosing.
+            </p>
+          </header>
+
+          <div class="cvs-model-grid reveal">
+            <article class="cvs-model cvs-model--fixed">
+              <div class="cvs-model__copy">
+                <h3>Fixed</h3>
+                <p>Set width, doesn't move. Breaks off the edge.</p>
+              </div>
+              <div
+                class="cvs-model__comparison"
+                aria-label="A fixed layout shown wide and narrow"
+              >
+                <figure>
+                  <figcaption>Wide</figcaption>
+                  <span class="cvs-response-scene" aria-hidden="true">
+                    <i class="cvs-response-shell">
+                      <b></b><em></em><em></em><em></em>
+                    </i>
+                  </span>
+                </figure>
+                <figure>
+                  <figcaption>Narrow</figcaption>
+                  <span
+                    class="cvs-response-scene cvs-response-scene--fixed-narrow"
+                    aria-hidden="true"
+                  >
+                    <i class="cvs-response-shell">
+                      <b></b><em></em><em></em><em></em>
+                    </i>
+                  </span>
+                </figure>
+              </div>
+            </article>
+
+            <article class="cvs-model cvs-model--fluid">
+              <div class="cvs-model__copy">
+                <h3>Fluid</h3>
+                <p>
+                  Scales continuously with the container. No breakpoints
+                  needed.
+                </p>
+              </div>
+              <div
+                class="cvs-model__comparison"
+                aria-label="A fluid layout shown wide and narrow"
+              >
+                <figure>
+                  <figcaption>Wide</figcaption>
+                  <span class="cvs-response-scene" aria-hidden="true">
+                    <i class="cvs-response-shell">
+                      <b></b><em></em><em></em><em></em>
+                    </i>
+                  </span>
+                </figure>
+                <figure>
+                  <figcaption>Narrow</figcaption>
+                  <span class="cvs-response-scene" aria-hidden="true">
+                    <i class="cvs-response-shell cvs-response-shell--fluid">
+                      <b></b><em></em><em></em><em></em>
+                    </i>
+                  </span>
+                </figure>
+              </div>
+            </article>
+
+            <article class="cvs-model cvs-model--adaptive">
+              <div class="cvs-model__copy">
+                <h3>Adaptive</h3>
+                <p>Jumps between defined states at breakpoints.</p>
+              </div>
+              <div
+                class="cvs-model__comparison"
+                aria-label="An adaptive layout shown wide and narrow"
+              >
+                <figure>
+                  <figcaption>Wide</figcaption>
+                  <span class="cvs-response-scene" aria-hidden="true">
+                    <i class="cvs-response-shell">
+                      <b></b><em></em><em></em><em></em>
+                    </i>
+                  </span>
+                </figure>
+                <figure>
+                  <figcaption>Narrow</figcaption>
+                  <span class="cvs-response-scene" aria-hidden="true">
+                    <i class="cvs-response-shell cvs-response-shell--adaptive">
+                      <em></em><em></em><em></em>
+                    </i>
+                  </span>
+                </figure>
+              </div>
+            </article>
+          </div>
+
+          <p class="cvs-kicker reveal">
+            Real layouts combine all three: fluid within a range, adaptive at
+            thresholds, fixed for things that shouldn't move — like a
+            <code>240</code> sidebar.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 8: reserved reflow instrument -->
+      <section
+        class="slide cvs-slide cvs-slide--reflow-demo"
+        aria-labelledby="cvs-reflow-demo-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <h2 class="cvs-visually-hidden" id="cvs-reflow-demo-title">
+            Reflow instrument
+          </h2>
+          <div
+            class="cvs-embed reveal"
+            id="cvs-embed-reflow"
+            aria-label="Reserved container for the reflow instrument"
+          >
+            <iframe class="deck-instrument" src="../../instruments/shell/index.html?w=1440" loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: max-width and full-bleed regions -->
+      <section
+        class="slide cvs-slide cvs-slide--maxwidth"
+        aria-labelledby="cvs-maxwidth-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">A limit creates structure</p>
+          <div class="cvs-maxwidth-layout">
+            <div class="cvs-maxwidth-layout__copy reveal">
+              <h2 id="cvs-maxwidth-title">
+                Max-width and the full-bleed exception
+              </h2>
+              <p class="cvs-story-lead">
+                Fluid without a limit isn't a layout, it's a smear — a table
+                <code>2400px</code> wide is unreadable.
+              </p>
+              <p class="cvs-story-turn">
+                Use a fluid container with a max-width, centred, then allow
+                specific regions to break out.
+              </p>
+              <p class="cvs-story-close">
+                In Laneview, the page max-width is <code>1440</code>, but the
+                topbar and sidebar go full-bleed.
+              </p>
+            </div>
+
+            <figure
+              class="cvs-maxwidth-study reveal"
+              aria-label="A Laneview shell with a bounded content container and full-bleed topbar and sidebar"
+            >
+              <figcaption>
+                <span>Viewport keeps widening</span>
+                <code>page max-width 1440</code>
+              </figcaption>
+              <div class="cvs-maxwidth-stage" aria-hidden="true">
+                <span class="cvs-maxwidth-stage__topbar">
+                  <small>full-bleed topbar</small>
+                </span>
+                <span class="cvs-maxwidth-stage__sidebar">
+                  <small>240 · full-bleed</small>
+                </span>
+                <span class="cvs-maxwidth-stage__content">
+                  <i></i><i></i><i></i>
+                  <strong>centred fluid container</strong>
+                </span>
+                <span class="cvs-maxwidth-stage__limit">
+                  <b></b><small>1440 limit</small><b></b>
+                </span>
+              </div>
+            </figure>
+          </div>
+
+          <p class="cvs-kicker reveal">
+            Fluid up to a point. That point is a decision you make, not a
+            default.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 10: breakpoints discovered through failure -->
+      <section
+        class="slide cvs-slide cvs-slide--breakpoints"
+        aria-labelledby="cvs-breakpoints-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Thresholds, not a catalogue</p>
+          <div class="cvs-breakpoint-story">
+            <header class="cvs-breakpoint-story__header reveal">
+              <h2 id="cvs-breakpoints-title">Breakpoints are decisions</h2>
+              <p>
+                Naming breakpoints after devices means designing for a catalogue
+                that changes every year — and never testing the widths in
+                between.
+              </p>
+            </header>
+
+            <p class="cvs-breakpoint-story__method reveal">
+              A breakpoint is where <strong>your layout</strong> stops working.
+              Resize until something breaks; put the breakpoint there.
+            </p>
+
+            <ol class="cvs-breakpoint-line reveal">
+              <li>
+                <code>1200</code>
+                <span>Tile row gets cramped</span>
+                <small>Repair the row</small>
+              </li>
+              <li>
+                <code>1024</code>
+                <span>Sidebar costs more than it gives</span>
+                <small>Collapse the fixed region</small>
+              </li>
+              <li>
+                <code>768</code>
+                <span>Table cannot hold its columns</span>
+                <small>Change the content pattern</small>
+              </li>
+            </ol>
+
+            <p class="cvs-breakpoint-story__note reveal">
+              These are Laneview decisions, not standards.
+            </p>
+          </div>
+
+          <p class="cvs-kicker reveal">
+            Nobody hands you breakpoints. You find them by breaking your own
+            layout.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 11: the smallest moves that repair a layout -->
+      <section
+        class="slide cvs-slide cvs-slide--whatchanges"
+        aria-labelledby="cvs-whatchanges-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <header class="cvs-changes-header reveal">
+            <div>
+              <p class="eyebrow">Breakpoint repairs</p>
+              <h2 id="cvs-whatchanges-title">What actually changes at one</h2>
+            </div>
+            <p>
+              Not “everything gets smaller.” A small set of specific moves
+              repairs the failure.
+            </p>
+          </header>
+
+          <div class="cvs-change-list reveal">
+            <article class="cvs-change">
+              <h3>Column count drops</h3>
+              <div class="cvs-change__pair" aria-label="Four columns become two">
+                <span class="cvs-change__state">
+                  <small>Before</small>
+                  <i class="cvs-change-icon cvs-change-icon--columns-four" aria-hidden="true">
+                    <b></b><b></b><b></b><b></b>
+                  </i>
+                </span>
+                <span class="cvs-change__state">
+                  <small>After</small>
+                  <i class="cvs-change-icon cvs-change-icon--columns-two" aria-hidden="true">
+                    <b></b><b></b>
+                  </i>
+                </span>
+              </div>
+            </article>
+
+            <article class="cvs-change">
+              <h3>Margin shrinks</h3>
+              <div class="cvs-change__pair" aria-label="A wide outer margin becomes narrower">
+                <span class="cvs-change__state">
+                  <small>Before</small>
+                  <i class="cvs-change-icon cvs-change-icon--margin-wide" aria-hidden="true"><b></b></i>
+                </span>
+                <span class="cvs-change__state">
+                  <small>After</small>
+                  <i class="cvs-change-icon cvs-change-icon--margin-tight" aria-hidden="true"><b></b></i>
+                </span>
+              </div>
+            </article>
+
+            <article class="cvs-change">
+              <h3>Fixed region collapses or goes off-canvas</h3>
+              <div class="cvs-change__pair" aria-label="A visible sidebar becomes an off-canvas region">
+                <span class="cvs-change__state">
+                  <small>Before</small>
+                  <i class="cvs-change-icon cvs-change-icon--sidebar-on" aria-hidden="true"><b></b><em></em></i>
+                </span>
+                <span class="cvs-change__state">
+                  <small>After</small>
+                  <i class="cvs-change-icon cvs-change-icon--sidebar-off" aria-hidden="true"><b></b><em></em></i>
+                </span>
+              </div>
+            </article>
+
+            <article class="cvs-change">
+              <h3>Multi-column block stacks</h3>
+              <div class="cvs-change__pair" aria-label="Two side-by-side blocks become stacked blocks">
+                <span class="cvs-change__state">
+                  <small>Before</small>
+                  <i class="cvs-change-icon cvs-change-icon--block-row" aria-hidden="true"><b></b><b></b></i>
+                </span>
+                <span class="cvs-change__state">
+                  <small>After</small>
+                  <i class="cvs-change-icon cvs-change-icon--block-stack" aria-hidden="true"><b></b><b></b></i>
+                </span>
+              </div>
+            </article>
+
+            <article class="cvs-change">
+              <h3>Table becomes cards</h3>
+              <div class="cvs-change__pair" aria-label="A table becomes a stack of cards">
+                <span class="cvs-change__state">
+                  <small>Before</small>
+                  <i class="cvs-change-icon cvs-change-icon--table" aria-hidden="true">
+                    <b></b><b></b><b></b>
+                  </i>
+                </span>
+                <span class="cvs-change__state">
+                  <small>After</small>
+                  <i class="cvs-change-icon cvs-change-icon--cards" aria-hidden="true">
+                    <b></b><b></b><b></b>
+                  </i>
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <p class="cvs-change-rule reveal">
+            Change the fewest things that fix the break. A breakpoint is a
+            repair, not a redesign.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 12: three-question stock quiz -->
+      <section
+        class="slide cvs-slide cvs-slide--check"
+        aria-labelledby="cvs-check-title"
+      >
+        <div
+          class="slide-content cvs-slide__content cvs-slide__content--check"
+        >
+          <p class="eyebrow reveal">Before the build resumes</p>
+          <h2 class="reveal" id="cvs-check-title">Quick check</h2>
+
+          <div class="cvs-check-grid">
+            <div class="reveal" data-quiz>
+              <fieldset>
+                <legend>
+                  Your container is <code>1024</code>, margin <code>24</code>,
+                  gutter <code>24</code>, <code>8</code> columns. What's the
+                  column width?
+                </legend>
+                <ul class="quiz-options">
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-column-width">
+                      <code>98</code>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input
+                        type="radio"
+                        name="canvas-column-width"
+                        data-correct
+                      >
+                      <code>101</code>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-column-width">
+                      <code>104</code>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-column-width">
+                      <code>122</code>
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button
+                class="study-button"
+                type="button"
+                aria-label="Check column-width answer"
+                data-quiz-check
+              >
+                Check answer
+              </button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-answer hidden>
+                <code>1024 − 2×24 − (8−1)×24</code> =
+                <code>1024 − 48 − 168</code> = <code>808</code>.
+                <code>808 ÷ 8 = 101</code>. The trap is counting
+                <code>8</code> gutters instead of <code>7</code>.
+              </div>
+            </div>
+
+            <div class="reveal" data-quiz>
+              <fieldset>
+                <legend>Where should a breakpoint go?</legend>
+                <ul class="quiz-options">
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-breakpoint">
+                      <span>
+                        <code>375</code>, <code>768</code>, <code>1024</code> —
+                        the standard ones
+                      </span>
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input
+                        type="radio"
+                        name="canvas-breakpoint"
+                        data-correct
+                      >
+                      Wherever your layout visibly breaks
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-breakpoint">
+                      At common device widths
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-breakpoint">
+                      Every <code>200px</code>
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button
+                class="study-button"
+                type="button"
+                aria-label="Check breakpoint answer"
+                data-quiz-check
+              >
+                Check answer
+              </button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-answer hidden>
+                Devices change. Your layout's breaking point is a fact about
+                your layout.
+              </div>
+            </div>
+
+            <div class="reveal" data-quiz>
+              <fieldset>
+                <legend>
+                  A <code>240px</code> sidebar that never changes width is:
+                </legend>
+                <ul class="quiz-options">
+                  <li>
+                    <label class="quiz-option">
+                      <input
+                        type="radio"
+                        name="canvas-response-model"
+                        data-correct
+                      >
+                      Fixed
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-response-model">
+                      Fluid
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-response-model">
+                      Adaptive
+                    </label>
+                  </li>
+                  <li>
+                    <label class="quiz-option">
+                      <input type="radio" name="canvas-response-model">
+                      Broken
+                    </label>
+                  </li>
+                </ul>
+              </fieldset>
+              <button
+                class="study-button"
+                type="button"
+                aria-label="Check response-model answer"
+                data-quiz-check
+              >
+                Check answer
+              </button>
+              <div class="quiz-feedback" data-quiz-feedback hidden></div>
+              <div class="quiz-feedback" data-quiz-answer hidden>
+                Fixed is a legitimate choice, not a failure. Most real layouts
+                mix all three.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 13: weekend-reading section opener -->
+      <section
+        class="slide cvs-slide cvs-slide--behaviour-intro"
+        aria-labelledby="cvs-behaviour-intro-title"
+      >
+        <div
+          class="slide-content cvs-slide__content cvs-slide__content--reading-intro"
+        >
+          <header class="cvs-reading-banner reveal">
+            <p class="eyebrow">Weekend reading</p>
+            <span>From empty structure to real content</span>
+          </header>
+
+          <div class="cvs-behaviour-intro">
+            <article class="cvs-behaviour-intro__copy reveal">
+              <h2 id="cvs-behaviour-intro-title">How layout behaves</h2>
+              <p class="cvs-reading-lead">
+                Everything so far has been about the empty container: its width,
+                its columns, its margins, and the rules that let it reflow.
+              </p>
+              <p class="cvs-reading-body">
+                This section is about what happens when real content goes in.
+                Text has length. Tables acquire hundreds of rows. Identifiers
+                refuse to wrap. Empty states remove the very shapes that made
+                the composition feel balanced. This is where most layouts
+                actually fail — not in the frame, but in the data.
+              </p>
+            </article>
+
+            <figure
+              class="cvs-contact-study reveal"
+              aria-label="An empty layout container compared with the same container under pressure from real data"
+            >
+              <div class="cvs-contact-study__state">
+                <figcaption>Empty container</figcaption>
+                <span class="cvs-contact-study__frame" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <small>Geometry looks settled.</small>
+              </div>
+              <span class="cvs-contact-study__arrow" aria-hidden="true">→</span>
+              <div class="cvs-contact-study__state">
+                <figcaption>Real content</figcaption>
+                <span
+                  class="cvs-contact-study__frame cvs-contact-study__frame--loaded"
+                  aria-hidden="true"
+                >
+                  <i>Interstate Freight &amp; Logistics Solutions</i>
+                  <i>1,284,930</i>
+                  <i>SHP-2026-DEL-000048…</i>
+                </span>
+                <small>The same geometry is now under pressure.</small>
+              </div>
+            </figure>
+          </div>
+
+          <p class="cvs-kicker reveal">
+            Read this over the weekend. It's the part that decides whether your
+            layout survives contact with real data.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 14: content-sized and container-sized decisions -->
+      <section
+        class="slide cvs-slide cvs-slide--content-out"
+        aria-labelledby="cvs-content-out-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">The choice beneath every box</p>
+          <div class="cvs-content-out-layout">
+            <article class="cvs-content-out-copy reveal">
+              <h2 id="cvs-content-out-title">Content-out vs container-in</h2>
+              <p class="cvs-reading-lead">
+                Either you size the box to fit its content, or you force content
+                into a box you already decided on. Both are valid. Choosing
+                without knowing you're choosing is not.
+              </p>
+              <dl class="cvs-reading-definitions">
+                <div>
+                  <dt>Content-out</dt>
+                  <dd>
+                    The content determines the box: buttons, badges, chips, and
+                    labels whose size should follow their text.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Container-in</dt>
+                  <dd>
+                    The surrounding structure determines the box: table
+                    columns, sidebars, and grid cells.
+                  </dd>
+                </div>
+              </dl>
+              <p class="cvs-reading-callout">
+                This is <code>Hug</code> versus <code>Fill</code>. You already
+                met it as a Figma setting. It's actually a design decision you
+                make every time.
+              </p>
+            </article>
+
+            <div class="cvs-mode-examples reveal">
+              <figure class="cvs-mode-example">
+                <figcaption>
+                  <strong>Button</strong>
+                  <span>Content-out is right here</span>
+                </figcaption>
+                <div class="cvs-mode-example__pair">
+                  <div>
+                    <small>Content-out · right</small>
+                    <span
+                      class="cvs-demo-button cvs-demo-button--hug"
+                      aria-hidden="true"
+                      >Create shipment</span
+                    >
+                  </div>
+                  <div>
+                    <small>Container-in · wrong</small>
+                    <span
+                      class="cvs-demo-button cvs-demo-button--fill"
+                      aria-hidden="true"
+                      >Create shipment</span
+                    >
+                  </div>
+                </div>
+              </figure>
+
+              <figure class="cvs-mode-example">
+                <figcaption>
+                  <strong>Table cell</strong>
+                  <span>Content-out is wrong here</span>
+                </figcaption>
+                <div class="cvs-mode-example__pair">
+                  <div>
+                    <small>Content-out · wrong</small>
+                    <span
+                      class="cvs-demo-table cvs-demo-table--content"
+                      aria-hidden="true"
+                    >
+                      <i>DHL</i>
+                      <i>Interstate Freight &amp; Logistics Solutions</i>
+                    </span>
+                  </div>
+                  <div>
+                    <small>Container-in · right</small>
+                    <span
+                      class="cvs-demo-table cvs-demo-table--container"
+                      aria-hidden="true"
+                    >
+                      <i>DHL</i>
+                      <i>Interstate Freight &amp; Logistics Solutions</i>
+                    </span>
+                  </div>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 15: variable production content -->
+      <section
+        class="slide cvs-slide cvs-slide--variable"
+        aria-labelledby="cvs-variable-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Design the extremes</p>
+          <header class="cvs-variable-header reveal">
+            <h2 id="cvs-variable-title">Real content is variable</h2>
+            <div>
+              <p class="cvs-reading-lead">
+                You designed with the pretty string. Production has the ugly
+                one.
+              </p>
+              <p class="cvs-reading-body">
+                Build the habit of designing the longest and shortest realistic
+                case, not the comfortable middle one. The middle will usually
+                take care of itself; the extremes expose the actual rule.
+              </p>
+            </div>
+          </header>
+
+          <div class="cvs-variable-cases reveal">
+            <article>
+              <h3>Shipment ID</h3>
+              <div>
+                <span><small>4 characters</small><code>A7K2</code></span>
+                <span>
+                  <small>60 characters</small>
+                  <code>SHP-2026-DEL-000048-EXPRESS-INTERSTATE-RETURN-PRIORITY-ALPHA</code>
+                </span>
+              </div>
+            </article>
+            <article>
+              <h3>Carrier name</h3>
+              <div>
+                <span><small>Shortest case</small><strong>DHL</strong></span>
+                <span>
+                  <small>Longest case</small>
+                  <strong>Interstate Freight &amp; Logistics Solutions</strong>
+                </span>
+              </div>
+            </article>
+            <article>
+              <h3>Quantity</h3>
+              <div>
+                <span><small>One digit</small><code>7</code></span>
+                <span><small>Seven digits</small><code>1,284,930</code></span>
+              </div>
+            </article>
+          </div>
+
+          <p class="cvs-kicker reveal">
+            If you only ever design the medium case, you've designed one
+            screenshot.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 16: explicit overflow choices -->
+      <section
+        class="slide cvs-slide cvs-slide--overflow"
+        aria-labelledby="cvs-overflow-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Overflow is a decision</p>
+          <header class="cvs-overflow-header reveal">
+            <h2 id="cvs-overflow-title">Overflow: the four options</h2>
+            <p>
+              When content exceeds its box there are exactly four outcomes.
+              Doing nothing still picks one for you.
+            </p>
+          </header>
+
+          <div class="cvs-overflow-grid reveal">
+            <article>
+              <h3>Wrap</h3>
+              <div class="cvs-overflow-sample cvs-overflow-sample--wrap">
+                Interstate Freight &amp; Logistics Solutions
+              </div>
+              <p>Right when height can grow and the full phrase matters.</p>
+            </article>
+            <article>
+              <h3>Truncate</h3>
+              <div class="cvs-overflow-sample cvs-overflow-sample--truncate">
+                Interstate Freight &amp; Logistics Solutions
+              </div>
+              <p>Right in dense rows when the full value remains available.</p>
+            </article>
+            <article>
+              <h3>Scroll</h3>
+              <div class="cvs-overflow-sample cvs-overflow-sample--scroll">
+                <span>Interstate Freight &amp; Logistics Solutions</span>
+              </div>
+              <p>Right when every character must stay reachable in one line.</p>
+            </article>
+            <article>
+              <h3>Clip</h3>
+              <div class="cvs-overflow-sample cvs-overflow-sample--clip">
+                Interstate Freight &amp; Logistics Solutions
+              </div>
+              <p>Almost always a bug: content disappears without a cue.</p>
+            </article>
+          </div>
+
+          <div class="cvs-overflow-rules reveal">
+            <p>
+              <strong>Truncate with recovery.</strong>
+              Provide the full value in a tooltip, detail panel, or expansion.
+            </p>
+            <p>
+              <strong>Protect identifiers.</strong>
+              Never truncate something a person has to read or copy.
+            </p>
+            <p>
+              <strong>Treat clip as failure.</strong>
+              If the missing content matters, clipping is not a strategy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 17: scroll ownership and held regions -->
+      <section
+        class="slide cvs-slide cvs-slide--scroll"
+        aria-labelledby="cvs-scroll-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">Decide what moves</p>
+          <div class="cvs-scroll-layout">
+            <article class="cvs-scroll-copy reveal">
+              <h2 id="cvs-scroll-title">Scroll regions, sticky, and fixed</h2>
+              <p class="cvs-reading-lead">
+                A layout also decides which regions move together, which move
+                independently, and what stays put while everything else passes
+                underneath.
+              </p>
+              <dl class="cvs-motion-definitions">
+                <div>
+                  <dt>Static</dt>
+                  <dd>Moves with the page as part of normal document flow.</dd>
+                </div>
+                <div>
+                  <dt>Sticky</dt>
+                  <dd>Moves until it reaches a threshold, then holds.</dd>
+                </div>
+                <div>
+                  <dt>Fixed</dt>
+                  <dd>Never moves relative to the viewport.</dd>
+                </div>
+              </dl>
+              <p class="cvs-reading-body">
+                In a dashboard shell, the sidebar and topbar hold while content
+                scrolls. A table header is usually sticky inside the table's own
+                scroll region — not the page.
+              </p>
+              <p class="cvs-reading-reference">
+                To read these behaviours on someone else's product, return to
+                <strong>Deck 7 · slide 8</strong>, “Read the page before the
+                pixels.” Here, the job is to decide them on your own.
+              </p>
+            </article>
+
+            <figure
+              class="cvs-scroll-shell reveal"
+              aria-label="Laneview dashboard shell with a fixed topbar, fixed sidebar, scrolling content region, and sticky table header"
+            >
+              <div class="cvs-scroll-shell__frame">
+                <span class="cvs-scroll-shell__topbar">
+                  <strong>Topbar</strong><small>fixed</small>
+                </span>
+                <span class="cvs-scroll-shell__sidebar">
+                  <strong>Sidebar</strong><small>fixed</small>
+                </span>
+                <span class="cvs-scroll-shell__content">
+                  <i class="cvs-scroll-shell__header">
+                    <strong>Table header</strong><small>sticky here</small>
+                  </i>
+                  <i></i><i></i><i></i><i></i><i></i>
+                  <b class="cvs-scroll-shell__track"></b>
+                </span>
+                <span class="cvs-scroll-shell__label">content scrolls</span>
+              </div>
+              <figcaption>
+                Solid regions hold · dashed region owns the scroll
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 18: state ladder and extreme-content test -->
+      <section
+        class="slide cvs-slide cvs-slide--states"
+        aria-labelledby="cvs-states-title"
+      >
+        <div class="slide-content cvs-slide__content">
+          <p class="eyebrow reveal">The data-state ladder</p>
+          <header class="cvs-states-header reveal">
+            <h2 id="cvs-states-title">Empty, one, many</h2>
+            <p>
+              A layout is not one state. Zero rows, one row, a handful, and four
+              hundred are different layout problems. Empty is the one that gets
+              skipped and then shipped.
+            </p>
+          </header>
+
+          <ol class="cvs-state-ladder reveal">
+            <li>
+              <span>00</span>
+              <strong>Empty</strong>
+              <div class="cvs-state-visual cvs-state-visual--empty" aria-hidden="true">
+                <i>Nothing here yet</i>
+              </div>
+              <p>Needs orientation and a useful next action.</p>
+            </li>
+            <li>
+              <span>01</span>
+              <strong>One row</strong>
+              <div class="cvs-state-visual cvs-state-visual--one" aria-hidden="true">
+                <i></i>
+              </div>
+              <p>Can make a large region feel accidentally unfinished.</p>
+            </li>
+            <li>
+              <span>08</span>
+              <strong>A handful</strong>
+              <div class="cvs-state-visual cvs-state-visual--many" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <p>The comfortable state most mockups stop at.</p>
+            </li>
+            <li>
+              <span>400</span>
+              <strong>Four hundred</strong>
+              <div class="cvs-state-visual cvs-state-visual--dense" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <p>Forces pagination, virtualisation, or deliberate scrolling.</p>
+            </li>
+          </ol>
+
+          <div class="cvs-extreme-test reveal">
+            <p>
+              <strong>Make this a habit.</strong>
+              Put the worst realistic data into the layout, then screenshot what
+              breaks. Long identifiers, missing values, four hundred rows,
+              translated labels, and numbers with separators all belong in the
+              test.
+            </p>
+            <blockquote>
+              A layout that only works with the data you invented is a picture.
+              The test is data you didn't choose.
+            </blockquote>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
