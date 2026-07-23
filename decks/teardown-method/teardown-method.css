@@ -305,8 +305,16 @@
 }
 
 .tear-reference {
+  display: block;
   min-width: 0;
   padding: var(--tear-space-panel);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) ease;
+}
+
+a.tear-reference:hover,
+a.tear-reference:focus-visible {
+  background: var(--color-bg-secondary);
 }
 
 .tear-reference + .tear-reference {
