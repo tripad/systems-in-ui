@@ -54,5 +54,33 @@
     "description": "Measure before you make — the teardown protocol, the reference library, and what a finished teardown looks like.",
     "tags": ["method", "day-4"],
     "updated": "2026-07-23"
+  },
+  {
+    "slug": "bluetrade-onboarding",
+    "title": "The BlueTrade Sprint",
+    "description": "Joining a growing startup, inheriting a partial design file, and the rules for extending someone else's work.",
+    "tags": ["onboarding", "day-5"],
+    "updated": "2026-07-27"
+  },
+  {
+    "slug": "brief-audit",
+    "title": "Brief — Audit and Componentise",
+    "description": "Sprint ticket. Inventory the inherited file, then repair it.",
+    "tags": ["activity", "day-5"],
+    "updated": "2026-07-27"
+  },
+  {
+    "slug": "brief-badges",
+    "title": "Brief — One Badge to Rule Them All",
+    "description": "Consolidating tag sprawl into a single parent, then handling a state nobody planned for.",
+    "tags": ["activity", "day-5"],
+    "updated": "2026-07-27"
+  },
+  {
+    "slug": "brief-markets",
+    "title": "Brief — The Markets Screen",
+    "description": "Build the Markets screen from the inherited library only. Transactions as take-home.",
+    "tags": ["activity", "day-5"],
+    "updated": "2026-07-27"
   }
 ]

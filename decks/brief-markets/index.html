@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sprint ticket DS-03: build BlueTrade's Markets screen from the inherited library."
+    />
+    <title>Build the Markets Screen — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./brief-markets.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./brief-markets.js" defer></script>
+  </head>
+  <body class="deck-page mkt-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Build the Markets Screen"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: the ticket -->
+      <section
+        class="slide mkt-slide mkt-slide--ticket"
+        aria-labelledby="mkt-ticket-title"
+      >
+        <div class="slide-content mkt-slide__content mkt-slide__content--ticket">
+          <article class="mkt-ticket reveal" aria-label="Sprint ticket DS-03">
+            <header class="mkt-ticket__header">
+              <p class="eyebrow">SPRINT TICKET · DS-03</p>
+              <span aria-hidden="true">01 / 13</span>
+            </header>
+            <div class="mkt-ticket__body">
+              <h1 id="mkt-ticket-title">Build the Markets screen</h1>
+              <p class="mkt-lead">
+                This is the one that matters this sprint. Markets is the
+                second-most-visited screen in the product and right now it
+                doesn't exist — the nav item goes nowhere. Build it. Use what's
+                in the library. Where the library can't do what you need, do the
+                minimum to get past it and write down what you did.
+              </p>
+            </div>
+            <p class="mkt-kicker">Assigned to: you. Due: end of day.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 2: purpose -->
+      <section
+        class="slide mkt-slide mkt-slide--purpose"
+        aria-labelledby="mkt-purpose-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content mkt-slide__content">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-03</p>
+          <div class="mkt-purpose-layout">
+            <h2 class="reveal" id="mkt-purpose-title">
+              What the screen is for
+            </h2>
+            <div class="mkt-purpose-copy reveal">
+              <p>
+                Someone opens Markets to answer one of two questions. "What's
+                moving right now?" or "What's the price of the specific thing I
+                care about?" Those are different jobs.
+              </p>
+              <div class="mkt-purpose-questions" aria-hidden="true">
+                <span>Browse</span>
+                <span>Find</span>
+              </div>
+              <p>
+                The first is browsing and wants comparison across many rows. The
+                second is targeted and wants search and filter to work properly.
+                A good Markets screen serves both without either one getting in
+                the way.
+              </p>
+            </div>
+          </div>
+          <p class="mkt-kicker reveal">
+            Browse, or find. Both, without compromise.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: rough wireframe -->
+      <section
+        class="slide mkt-slide mkt-slide--wireframe"
+        aria-labelledby="mkt-wireframe-title"
+      >
+        <div
+          class="slide-content mkt-slide__content mkt-slide__content--wireframe"
+        >
+          <div class="mkt-wireframe-copy reveal">
+            <p class="eyebrow">SPRINT TICKET · DS-03</p>
+            <h2 id="mkt-wireframe-title">Roughly what I had in mind</h2>
+            <p>
+              I sketched this between meetings. It's the content and the rough
+              hierarchy — it is not a layout and it is not spacing. Where
+              things sit, how big they are, and what fills each region is your
+              call. If you have a better structure, take it, but tell me why.
+            </p>
+            <p class="mkt-kicker">
+              Content and hierarchy. Not measurements.
+            </p>
+          </div>
+
+          <figure class="markets-wireframe reveal">
+            <svg
+              class="markets-wireframe__desktop"
+              viewBox="0 0 980 620"
+              role="img"
+              tabindex="0"
+              aria-labelledby="markets-wireframe-title markets-wireframe-desc"
+            >
+              <title id="markets-wireframe-title">
+                Rough content hierarchy for the Markets screen
+              </title>
+              <desc id="markets-wireframe-desc">
+                An inherited sidebar runs down the left. The content area has an
+                inherited top bar, a page title and summary, a movers strip,
+                search filters and sort controls, a large market table for more
+                than fifty rows, and pagination or load more.
+              </desc>
+
+              <g class="markets-wireframe__frame">
+                <path d="M52 35 L928 30 L937 584 L47 591 Z" />
+                <path d="M55 38 L930 34 L932 580 L51 587 Z" />
+              </g>
+
+              <g class="markets-wireframe__box markets-wireframe__box--inherited">
+                <path d="M66 51 L238 48 L234 568 L61 571 Z" />
+                <path d="M69 54 L235 51 L231 565 L65 568 Z" />
+                <text x="150" y="84" text-anchor="middle">
+                  <tspan x="150">SIDEBAR</tspan>
+                  <tspan x="150" dy="23">(exists — reuse)</tspan>
+                </text>
+                <path d="M88 123 L209 120" />
+                <path d="M88 165 L192 163" />
+                <path d="M89 207 L216 204" />
+                <path d="M87 249 L180 247" />
+                <path d="M89 291 L204 289" />
+              </g>
+
+              <g class="markets-wireframe__box markets-wireframe__box--inherited">
+                <path d="M252 49 L916 45 L919 103 L249 108 Z" />
+                <path d="M254 52 L913 49 L915 99 L252 105 Z" />
+                <text x="584" y="82" text-anchor="middle">
+                  TOP BAR (exists — reuse)
+                </text>
+              </g>
+
+              <g class="markets-wireframe__box">
+                <path d="M254 119 L914 115 L916 169 L251 174 Z" />
+                <path d="M257 122 L911 119 L912 166 L254 171 Z" />
+                <text x="278" y="151">PAGE TITLE + short summary line</text>
+              </g>
+
+              <g class="markets-wireframe__box">
+                <path d="M253 186 L914 181 L918 259 L249 264 Z" />
+                <path d="M256 189 L911 185 L914 256 L252 261 Z" />
+                <text x="278" y="215">
+                  MOVERS STRIP — 3 to 4 cards, top gainers / losers
+                </text>
+                <path d="M277 230 L423 228 L425 250 L274 252 Z" />
+                <path d="M439 228 L585 227 L586 249 L437 251 Z" />
+                <path d="M602 227 L748 225 L750 248 L599 250 Z" />
+                <path d="M764 225 L890 224 L892 247 L762 249 Z" />
+              </g>
+
+              <g class="markets-wireframe__box">
+                <path d="M253 277 L914 272 L916 325 L250 330 Z" />
+                <path d="M256 280 L911 276 L913 322 L253 327 Z" />
+                <text x="278" y="306">
+                  SEARCH + FILTER ROW — search field, category filters, sort control
+                </text>
+              </g>
+
+              <g class="markets-wireframe__box markets-wireframe__box--table">
+                <path d="M252 342 L914 337 L918 516 L248 522 Z" />
+                <path d="M255 345 L911 341 L914 513 L252 519 Z" />
+                <text x="278" y="373">
+                  MARKET TABLE — the main event. many rows.
+                </text>
+                <text class="markets-wireframe__annotation" x="278" y="400">
+                  columns: asset · name · price · 24h change · volume · sparkline · action
+                </text>
+                <path d="M278 416 L890 412" />
+                <path d="M278 440 L890 437" />
+                <path d="M278 464 L890 462" />
+                <path d="M278 488 L890 486" />
+              </g>
+
+              <g class="markets-wireframe__box">
+                <path d="M253 535 L914 529 L916 565 L250 570 Z" />
+                <path d="M256 538 L911 533 L913 562 L253 567 Z" />
+                <text x="278" y="556">
+                  PAGINATION or "load more" — your call
+                </text>
+              </g>
+
+              <g class="markets-wireframe__note markets-wireframe__note--movers">
+                <path d="M889 174 C924 158 936 155 953 137" />
+                <path d="M890 178 C925 162 938 160 955 142" />
+                <text x="950" y="111" text-anchor="end">
+                  <tspan x="950">something like the</tspan>
+                  <tspan x="950" dy="22">dashboard tiles?</tspan>
+                </text>
+              </g>
+
+              <g class="markets-wireframe__note markets-wireframe__note--table">
+                <path d="M866 470 C906 485 927 493 953 520" />
+                <path d="M864 474 C904 489 925 498 950 524" />
+                <text x="950" y="548" text-anchor="end">
+                  <tspan x="950">this needs to hold 50+ rows.</tspan>
+                  <tspan x="950" dy="22">don't design for 6.</tspan>
+                </text>
+              </g>
+            </svg>
+
+            <ol
+              class="markets-wireframe__mobile"
+              aria-label="Simplified Markets screen hierarchy"
+            >
+              <li class="is-inherited">
+                <strong>SIDEBAR</strong><span>(exists — reuse)</span>
+              </li>
+              <li class="is-inherited">
+                <strong>TOP BAR</strong><span>(exists — reuse)</span>
+              </li>
+              <li>PAGE TITLE + short summary line</li>
+              <li>
+                MOVERS STRIP
+                <small>3 to 4 cards, top gainers / losers</small>
+              </li>
+              <li>
+                SEARCH + FILTER ROW
+                <small>search field, category filters, sort control</small>
+              </li>
+              <li>
+                MARKET TABLE
+                <small
+                  >asset · name · price · 24h change · volume · sparkline ·
+                  action</small
+                >
+              </li>
+              <li>PAGINATION or "load more" — your call</li>
+            </ol>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Slide 4: required inventory -->
+      <section
+        class="slide mkt-slide mkt-slide--inventory"
+        aria-labelledby="mkt-inventory-title"
+      >
+        <div
+          class="slide-content mkt-slide__content mkt-slide__content--inventory"
+        >
+          <header class="mkt-compact-head reveal">
+            <div>
+              <p class="eyebrow">SPRINT TICKET · DS-03</p>
+              <h2 id="mkt-inventory-title">What has to be on it</h2>
+            </div>
+            <p>Checklist. Everything here is required. How it's arranged is yours.</p>
+          </header>
+
+          <div class="markets-checklist reveal" data-markets-checklist>
+            <div class="markets-checklist__toolbar">
+              <span>Required content</span>
+              <output aria-live="polite" data-markets-progress>0 / 12</output>
+            </div>
+            <div
+              class="markets-checklist__items"
+              role="group"
+              aria-label="Required Markets screen content"
+            >
+              <button type="button" aria-pressed="false">
+                <span>Page title and a one-line summary of what's on screen</span>
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span
+                  >A movers module — at least 3 assets, showing direction of
+                  change</span
+                >
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>Search input</span><small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span
+                  >Category filters — at least the ones the Dashboard already
+                  uses: All, Metaverse, Gaming, Defi, NFT</span
+                >
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>A sort control on the table</span>
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>The market table — minimum 7 columns, minimum 12 rows</span>
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span
+                  >Price change shown as a badge, using the badge component you
+                  just built</span
+                >
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>A sparkline or mini-chart per row</span>
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>A per-row action — trade, watch, or your equivalent</span>
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>Pagination or load-more</span><small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>An empty state for when search returns nothing</span>
+                <small>Mark complete</small>
+              </button>
+              <button type="button" aria-pressed="false">
+                <span>A loading state for the table</span>
+                <small>Mark complete</small>
+              </button>
+            </div>
+          </div>
+
+          <p class="mkt-kicker reveal">
+            Twelve things. The last two are the ones people skip.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 5: the constraint -->
+      <section
+        class="slide mkt-slide mkt-slide--constraint"
+        aria-labelledby="mkt-constraint-title"
+      >
+        <div
+          class="slide-content mkt-slide__content mkt-slide__content--constraint"
+        >
+          <p class="eyebrow reveal">SPRINT TICKET · DS-03</p>
+          <div class="mkt-constraint-layout">
+            <div class="mkt-constraint-copy reveal">
+              <h2 id="mkt-constraint-title">The constraint — library only</h2>
+              <p>
+                Every element on this screen comes from the library, or it gets
+                logged. The sidebar and top bar are already components —
+                instance them, don't rebuild them. The table row is close to the
+                card list components you cleaned up this morning. The badges are
+                the component you just made. If you find yourself drawing a
+                rectangle from scratch, stop and check whether the thing you
+                want already exists under a name you didn't expect.
+              </p>
+              <p class="mkt-kicker">Reuse first. Invent second. Log always.</p>
+            </div>
+            <ol class="mkt-rules reveal" aria-label="Rules of engagement">
+              <li>
+                <span>01</span>
+                <p>Extend what exists before you originate.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <p>If you must originate, log it.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <p>
+                  You inherit their colour and their spacing. You do not pick
+                  your own.
+                </p>
+              </li>
+              <li>
+                <span>04</span>
+                <p>Overrides are allowed. Silent overrides are not.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: known gaps -->
+      <section
+        class="slide mkt-slide mkt-slide--gaps"
+        aria-labelledby="mkt-gaps-title"
+      >
+        <div class="slide-content mkt-slide__content mkt-slide__content--gaps">
+          <header class="mkt-compact-head reveal">
+            <div>
+              <p class="eyebrow">SPRINT TICKET · DS-03</p>
+              <h2 id="mkt-gaps-title">Where it's going to fall short</h2>
+            </div>
+            <p>
+              I'll save you some time. There are things this screen needs that
+              the library has no answer for, and you'll hit them in roughly this
+              order.
+            </p>
+          </header>
+          <ol class="mkt-gap-list">
+            <li class="reveal">
+              <span>01</span>
+              <p>
+                There's no table component. There are row-shaped card
+                components, which is not the same thing — no header row, no
+                column alignment, no sort affordance.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <p>
+                There's no input component. The Dashboard has a search field,
+                but check whether it's a component or a one-off.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <p>
+                There's no empty state anywhere in the file. Nothing to
+                pattern-match against.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <p>There's no loading state anywhere either.</p>
+            </li>
+            <li class="reveal">
+              <span>05</span>
+              <p>
+                There's no pagination component. <code>Tag/Paggina…</code> is
+                named like one and isn't one — look at what's actually inside
+                it.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>06</span>
+              <p>
+                The <code>View All</code> control appears twice on the Dashboard
+                and may or may not be the same thing twice.
+              </p>
+            </li>
+          </ol>
+          <p class="mkt-kicker reveal">Six known gaps. Expect more.</p>
+        </div>
+      </section>
+
+      <!-- Slide 7: non-goals -->
+      <section
+        class="slide mkt-slide mkt-slide--non-goals"
+        aria-labelledby="mkt-non-goals-title"
+      >
+        <div
+          class="slide-content mkt-slide__content mkt-slide__content--non-goals"
+        >
+          <header class="mkt-compact-head reveal">
+            <div>
+              <p class="eyebrow">SPRINT TICKET · DS-03</p>
+              <h2 id="mkt-non-goals-title">What not to do</h2>
+            </div>
+            <p>
+              Scope protection. These are all things that will feel productive
+              and aren't.
+            </p>
+          </header>
+          <ul class="mkt-non-goal-list">
+            <li class="reveal">
+              <strong>Don't restyle the Dashboard.</strong>
+              <span
+                >Even if you now think it's wrong. Consistency with a flawed
+                precedent beats two precedents.</span
+              >
+            </li>
+            <li class="reveal">
+              <strong>Don't introduce new colours.</strong>
+              <span>Pull from what exists. If nothing exists, log it and move on.</span>
+            </li>
+            <li class="reveal">
+              <strong>Don't invent new spacing values by preference.</strong>
+              <span>Match the Dashboard's rhythm.</span>
+            </li>
+            <li class="reveal">
+              <strong>Don't build Dark mode.</strong>
+              <span>Separate ticket, next session.</span>
+            </li>
+            <li class="reveal">
+              <strong>Don't rename anything.</strong>
+              <span>Naming ticket is coming and you'll only redo it.</span>
+            </li>
+            <li class="reveal">
+              <strong>Don't make it beautiful at the cost of making it work.</strong>
+              <span>It's a table screen. Tables are not glamorous.</span>
+            </li>
+          </ul>
+          <p class="mkt-kicker reveal">Six ways to waste the afternoon.</p>
+        </div>
+      </section>
+
+      <!-- Slide 8: deviation log -->
+      <section
+        class="slide mkt-slide mkt-slide--log"
+        aria-labelledby="mkt-log-title"
+      >
+        <div class="slide-content mkt-slide__content mkt-slide__content--log">
+          <header class="mkt-log-head reveal">
+            <div>
+              <p class="eyebrow">SPRINT TICKET · DS-03</p>
+              <h2 id="mkt-log-title">The log — keep it open</h2>
+            </div>
+            <p>
+              You've been filling this in since this morning. This screen will
+              produce more rows than everything before it combined, because
+              it's the first time you're building something substantial on a
+              library that wasn't designed for it. Fill it in as it happens,
+              not at the end. Reconstructed logs are always shorter and always
+              kinder to the author than the truth.
+            </p>
+          </header>
+
+          <div class="deviation-log reveal" data-deviation-log>
+            <div class="deviation-log__toolbar">
+              <p>Session only — keep the real one wherever you actually work.</p>
+              <button type="button" class="study-button" data-deviation-add>
+                Add row
+              </button>
+            </div>
+            <div
+              class="deviation-log__table"
+              role="table"
+              aria-label="Deviation log"
+              data-deviation-table
+            >
+              <div class="deviation-log__header" role="row">
+                <span role="columnheader">Element</span>
+                <span role="columnheader">What existed</span>
+                <span role="columnheader">Action</span>
+                <span role="columnheader">Why</span>
+                <span role="columnheader">Values invented</span>
+              </div>
+
+              <div
+                class="deviation-log__row deviation-log__row--example"
+                role="row"
+                data-deviation-row
+              >
+                <label role="cell">
+                  <span>Element</span>
+                  <input
+                    type="text"
+                    aria-label="Example one, element"
+                    value="Market table"
+                  />
+                </label>
+                <label role="cell">
+                  <span>What existed</span>
+                  <input
+                    type="text"
+                    aria-label="Example one, what existed"
+                    value="Card/ List - Horizontal"
+                  />
+                </label>
+                <label role="cell">
+                  <span>Action</span>
+                  <input
+                    type="text"
+                    aria-label="Example one, action"
+                    value="extended"
+                  />
+                </label>
+                <label role="cell">
+                  <span>Why</span>
+                  <input
+                    type="text"
+                    aria-label="Example one, why"
+                    value="needed a shared header and aligned columns"
+                  />
+                </label>
+                <label role="cell">
+                  <span>Values invented</span>
+                  <input
+                    type="text"
+                    aria-label="Example one, values invented"
+                    value="none"
+                  />
+                </label>
+                <span class="deviation-log__example-mark">example</span>
+              </div>
+
+              <div
+                class="deviation-log__row deviation-log__row--example"
+                role="row"
+                data-deviation-row
+              >
+                <label role="cell">
+                  <span>Element</span>
+                  <input
+                    type="text"
+                    aria-label="Example two, element"
+                    value="Empty state"
+                  />
+                </label>
+                <label role="cell">
+                  <span>What existed</span>
+                  <input
+                    type="text"
+                    aria-label="Example two, what existed"
+                    value="nothing"
+                  />
+                </label>
+                <label role="cell">
+                  <span>Action</span>
+                  <input
+                    type="text"
+                    aria-label="Example two, action"
+                    value="new component"
+                  />
+                </label>
+                <label role="cell">
+                  <span>Why</span>
+                  <input
+                    type="text"
+                    aria-label="Example two, why"
+                    value="search needed a no-results response"
+                  />
+                </label>
+                <label role="cell">
+                  <span>Values invented</span>
+                  <input
+                    type="text"
+                    aria-label="Example two, values invented"
+                    value="none"
+                  />
+                </label>
+                <span class="deviation-log__example-mark">example</span>
+              </div>
+            </div>
+            <p class="deviation-log__status" aria-live="polite" data-deviation-status>
+              Two example rows. Add up to two working rows here.
+            </p>
+          </div>
+
+          <p class="mkt-kicker reveal">
+            Long and honest beats short and flattering.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 9: review criteria -->
+      <section
+        class="slide mkt-slide mkt-slide--review"
+        aria-labelledby="mkt-review-title"
+      >
+        <div class="slide-content mkt-slide__content mkt-slide__content--review">
+          <header class="mkt-compact-head reveal">
+            <div>
+              <p class="eyebrow">Review criteria</p>
+              <h2 id="mkt-review-title">How this gets reviewed</h2>
+            </div>
+            <p>
+              Deck's own voice here, not the senior designer's. Four criteria,
+              and only one of them is about the screen.
+            </p>
+          </header>
+          <ol class="mkt-review-grid">
+            <li class="reveal">
+              <span>01</span>
+              <div>
+                <h3>Reuse over novelty.</h3>
+                <p>
+                  Did you instance what existed, or rebuild it because rebuilding
+                  was faster than looking?
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <div>
+                <h3>Honesty of the log.</h3>
+                <p>
+                  A screen with twelve logged deviations scores better than an
+                  identical screen with three. The three-row log means you either
+                  didn't notice or didn't write it down.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <div>
+                <h3>Quality of your calls.</h3>
+                <p>
+                  Where the library fell short, was your workaround the cheapest
+                  thing that worked, or the thing you felt like drawing?
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <div>
+                <h3>Does it hold real data.</h3>
+                <p>
+                  Twelve rows minimum, long asset names, negative numbers, a
+                  missing value. It should survive all of that.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p class="mkt-kicker reveal">
+            Three of four are about how you worked, not what you made.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 10: hostile data test -->
+      <section
+        class="slide mkt-slide mkt-slide--data-test"
+        aria-labelledby="mkt-data-test-title"
+      >
+        <div class="slide-content mkt-slide__content">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-03</p>
+          <div class="mkt-data-layout">
+            <div class="mkt-data-title reveal">
+              <h2 id="mkt-data-test-title">Before you call it done</h2>
+              <p class="mkt-kicker">
+                Design for the ugliest row, not the prettiest one.
+              </p>
+            </div>
+            <div class="mkt-data-cases reveal">
+              <p>Put the worst realistic data in it.</p>
+              <p>A very long asset name.</p>
+              <p>A price with more digits than you planned for.</p>
+              <p>A change of <code>-100%</code>.</p>
+              <p>A row where volume is missing entirely.</p>
+              <p>A search that matches nothing.</p>
+              <p>
+                If any of those breaks the layout, it isn't finished — and it'll
+                break in front of a user, not in front of me.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 11: unfinished work -->
+      <section
+        class="slide mkt-slide mkt-slide--unfinished"
+        aria-labelledby="mkt-unfinished-title"
+      >
+        <div class="slide-content mkt-slide__content">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-03</p>
+          <div class="mkt-unfinished-layout">
+            <div class="mkt-unfinished-title reveal">
+              <h2 id="mkt-unfinished-title">If you don't finish today</h2>
+              <p class="mkt-kicker">
+                Progress, logged. Not completion, guessed.
+              </p>
+            </div>
+            <blockquote class="reveal">
+              You probably won't, and that's the expected outcome rather than a
+              failure. Get as far as you get in class, and take the rest home.
+              What I'd rather have is a half-finished screen with a full log
+              than a complete screen where you stopped writing things down at
+              three o'clock.
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 12: take-home -->
+      <section
+        class="slide mkt-slide mkt-slide--takehome"
+        aria-labelledby="mkt-takehome-title"
+      >
+        <div class="slide-content mkt-slide__content mkt-slide__content--takehome">
+          <p class="eyebrow reveal">TAKE-HOME · TRANSACTIONS</p>
+          <div class="mkt-takehome-layout">
+            <div class="mkt-takehome-copy reveal">
+              <h2 id="mkt-takehome-title">Take-home — Transactions</h2>
+              <p>
+                When Markets is done, Transactions. This one should be faster and
+                I want you to notice whether it actually is. Almost everything
+                it needs already exists — the history rows on the Dashboard are
+                most of it, and your badge covers the statuses. If Transactions
+                takes as long as Markets did, something is wrong with how the
+                library is being used, and finding out what is the real
+                assignment here.
+              </p>
+            </div>
+            <ul class="mkt-takehome-list reveal" aria-label="Required content">
+              <li>page title</li>
+              <li>date range filter</li>
+              <li>type filter — deposit, withdrawal, trade</li>
+              <li>the transactions table, minimum 10 rows</li>
+              <li>status badge per row, using your component</li>
+              <li>a total or summary line</li>
+              <li>empty state</li>
+              <li>
+                one row in an unsettled state, using the <code>no data</code>
+                badge you added
+              </li>
+            </ul>
+          </div>
+          <p class="mkt-kicker reveal">
+            Same library, second screen. It should get easier. Check whether it
+            does.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 13: take-home wireframe -->
+      <section
+        class="slide mkt-slide mkt-slide--takehome-wireframe"
+        aria-labelledby="mkt-takehome-wireframe-title"
+      >
+        <div
+          class="slide-content mkt-slide__content mkt-slide__content--takehome-wireframe"
+        >
+          <div class="mkt-takehome-wireframe-copy reveal">
+            <p class="eyebrow">TAKE-HOME · TRANSACTIONS</p>
+            <h2 id="mkt-takehome-wireframe-title">The rough shape</h2>
+            <p>
+              Rougher than the Markets sketch, on purpose. You've built on this
+              library once now, so you don't need me to tell you where things go
+              — you need to work out how much of this you already have.
+            </p>
+            <p class="mkt-kicker">
+              You've seen this library work. Now see how far it stretches.
+            </p>
+          </div>
+
+          <figure class="transactions-wireframe reveal">
+            <svg
+              class="transactions-wireframe__desktop"
+              viewBox="0 0 980 620"
+              role="img"
+              tabindex="0"
+              aria-labelledby="transactions-wireframe-title transactions-wireframe-desc"
+            >
+              <title id="transactions-wireframe-title">
+                Rough content hierarchy for the Transactions screen
+              </title>
+              <desc id="transactions-wireframe-desc">
+                An inherited sidebar runs down the left. The content area has an
+                inherited top bar, a page title, date range and type filters, a
+                dominant undifferentiated transactions table, and an ambiguously
+                positioned total or summary region below it.
+              </desc>
+
+              <g class="transactions-wireframe__frame">
+                <path d="M52 35 L928 30 L937 579 L47 587 Z" />
+                <path d="M55 38 L930 34 L932 575 L51 583 Z" />
+              </g>
+
+              <g
+                class="transactions-wireframe__box transactions-wireframe__box--inherited"
+              >
+                <path d="M66 51 L238 48 L234 558 L61 564 Z" />
+                <path d="M69 54 L235 51 L231 555 L65 561 Z" />
+                <text x="150" y="84" text-anchor="middle">
+                  <tspan x="150">SIDEBAR</tspan>
+                  <tspan x="150" dy="23">(exists)</tspan>
+                </text>
+                <path d="M88 123 L209 120" />
+                <path d="M88 165 L192 163" />
+                <path d="M89 207 L216 204" />
+                <path d="M87 249 L180 247" />
+              </g>
+
+              <g
+                class="transactions-wireframe__box transactions-wireframe__box--inherited"
+              >
+                <path d="M252 49 L916 45 L919 103 L249 108 Z" />
+                <path d="M254 52 L913 49 L915 99 L252 105 Z" />
+                <text x="584" y="82" text-anchor="middle">
+                  TOP BAR (exists)
+                </text>
+              </g>
+
+              <g class="transactions-wireframe__box">
+                <path d="M254 119 L914 115 L916 169 L251 174 Z" />
+                <path d="M257 122 L911 119 L912 166 L254 171 Z" />
+                <text x="278" y="151">PAGE TITLE</text>
+              </g>
+
+              <g class="transactions-wireframe__box">
+                <path d="M253 186 L914 181 L918 244 L249 249 Z" />
+                <path d="M256 189 L911 185 L914 241 L252 246 Z" />
+                <text x="278" y="219">FILTER ROW — date range + type</text>
+              </g>
+
+              <g
+                class="transactions-wireframe__box transactions-wireframe__box--table"
+              >
+                <path d="M252 264 L914 258 L918 486 L248 493 Z" />
+                <path d="M255 267 L911 262 L914 483 L252 490 Z" />
+                <text x="278" y="296">TRANSACTIONS TABLE</text>
+                <path d="M278 318 L890 314" />
+                <path d="M278 349 L890 346" />
+                <path d="M278 380 L890 378" />
+                <path d="M278 411 L890 409" />
+                <path d="M278 442 L890 440" />
+                <path d="M278 472 L890 470" />
+              </g>
+
+              <g
+                class="transactions-wireframe__box transactions-wireframe__box--summary"
+              >
+                <path d="M253 511 L914 505 L916 554 L250 560 Z" />
+                <path d="M256 514 L911 509 L913 551 L253 557 Z" />
+                <path
+                  class="transactions-wireframe__summary-ghost"
+                  d="M264 501 L902 496"
+                />
+                <text x="278" y="539">TOTAL / SUMMARY</text>
+              </g>
+
+              <g
+                class="transactions-wireframe__note transactions-wireframe__note--filter"
+              >
+                <path d="M873 174 C916 157 934 145 954 126" />
+                <path d="M875 178 C918 161 936 150 956 131" />
+                <text x="950" y="97" text-anchor="end">
+                  <tspan x="950">did you build this on</tspan>
+                  <tspan x="950" dy="22">Markets already?</tspan>
+                </text>
+              </g>
+
+              <g
+                class="transactions-wireframe__note transactions-wireframe__note--rows"
+              >
+                <path d="M865 377 C909 366 929 354 953 334" />
+                <path d="M866 381 C911 370 931 359 955 339" />
+                <text x="950" y="304" text-anchor="end">
+                  <tspan x="950">how much of this row</tspan>
+                  <tspan x="950" dy="22">already exists?</tspan>
+                </text>
+              </g>
+
+              <g
+                class="transactions-wireframe__note transactions-wireframe__note--summary"
+              >
+                <path d="M856 558 C899 573 927 579 953 594" />
+                <path d="M854 561 C898 577 925 583 950 598" />
+                <text x="950" y="576" text-anchor="end">
+                  above the table or below it? your call
+                </text>
+              </g>
+
+              <text
+                class="transactions-wireframe__aside"
+                x="252"
+                y="606"
+              >
+                no states drawn — you know which ones are needed
+              </text>
+            </svg>
+
+            <div class="transactions-wireframe__mobile">
+              <ol aria-label="Simplified Transactions screen hierarchy">
+                <li class="is-inherited">
+                  <strong>SIDEBAR</strong><span>(exists)</span>
+                </li>
+                <li class="is-inherited">
+                  <strong>TOP BAR</strong><span>(exists)</span>
+                </li>
+                <li>PAGE TITLE</li>
+                <li>
+                  FILTER ROW
+                  <small>date range + type</small>
+                </li>
+                <li class="is-dominant">
+                  TRANSACTIONS TABLE
+                  <span aria-hidden="true"></span><span aria-hidden="true"></span
+                  ><span aria-hidden="true"></span>
+                </li>
+                <li class="is-ambiguous">TOTAL / SUMMARY</li>
+              </ol>
+              <ul aria-label="Questions from the sketch">
+                <li>did you build this on Markets already?</li>
+                <li>how much of this row already exists?</li>
+                <li>above the table or below it? your call</li>
+              </ul>
+              <p>no states drawn — you know which ones are needed</p>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Slide 14: close -->
+      <section
+        class="slide mkt-slide mkt-slide--close"
+        aria-labelledby="mkt-close-title"
+      >
+        <span
+          class="geo-ring geo-ring--top-right decorative"
+          aria-hidden="true"
+        ></span>
+        <div class="slide-content mkt-slide__content mkt-slide__content--close">
+          <p class="eyebrow reveal">END OF DAY</p>
+          <div class="mkt-close-layout">
+            <h2 class="reveal" id="mkt-close-title">
+              What today was actually for
+            </h2>
+            <div class="mkt-close-copy reveal">
+              <p>
+                You inherited a file, read it, repaired it, consolidated a
+                component, absorbed a requirement change, and built a screen on
+                top of all of it.
+              </p>
+              <p>
+                Along the way you wrote down every point where the library made
+                you invent something. That list is not a record of your
+                mistakes. It's a specification — it describes, precisely, what
+                this file is missing. Bring it next session.
+              </p>
+            </div>
+          </div>
+          <p class="mkt-kicker reveal">
+            The log is the brief for what comes next.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

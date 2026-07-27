@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Joining BlueTrade, inheriting a partial design file, and learning the rules for extending what already exists."
+    />
+    <title>The BlueTrade Sprint — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./bluetrade-onboarding.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./bluetrade-onboarding.js" defer></script>
+  </head>
+  <body class="deck-page onb-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="The BlueTrade Sprint"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: hero -->
+      <section
+        class="slide onb-slide onb-slide--hero"
+        aria-labelledby="onb-hero-title"
+      >
+        <span class="onb-orbit decorative" aria-hidden="true">
+          <span></span>
+        </span>
+        <div class="slide-content onb-slide__content onb-slide__content--hero">
+          <p class="eyebrow reveal">Day 5 · BlueTrade</p>
+          <div class="onb-hero-layout">
+            <div class="onb-hero-copy reveal">
+              <h1 id="onb-hero-title">You've joined BlueTrade</h1>
+              <p class="onb-lead">
+                First week. The product is live, the team is small, and the
+                roadmap is longer than the team. Someone has already started a
+                design file. From here, everything you make either extends what
+                exists or fights it.
+              </p>
+            </div>
+            <div
+              class="onb-hero-brief reveal"
+              aria-label="The three conditions of the BlueTrade brief"
+            >
+              <p><span>Product</span><strong>live</strong></p>
+              <p><span>Team</span><strong>small</strong></p>
+              <p><span>Roadmap</span><strong>longer than the team</strong></p>
+            </div>
+          </div>
+          <p class="onb-kicker reveal">
+            Last week you built a system. This week you inherit one.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: the situation -->
+      <section
+        class="slide onb-slide onb-slide--situation"
+        aria-labelledby="onb-situation-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">First week</p>
+          <div class="onb-situation-layout">
+            <div class="onb-situation-copy reveal">
+              <h2 id="onb-situation-title">The situation</h2>
+              <p class="onb-lead">
+                BlueTrade is growing faster than it is organised. Users are
+                real, releases are frequent, and there is no design system —
+                only a file. Nobody has time to redo work, which means the cost
+                of an inconsistent decision isn't paid today.
+              </p>
+            </div>
+            <div class="onb-cost-chain reveal" aria-label="Who pays the cost">
+              <p><span>Today</span><strong>An inconsistent decision</strong></p>
+              <span class="onb-cost-chain__connector" aria-hidden="true">→</span>
+              <p>
+                <span>In three months</span
+                ><strong>Whoever opens the file next</strong>
+              </p>
+              <span class="onb-cost-chain__connector" aria-hidden="true">→</span>
+              <p class="onb-cost-chain__you">
+                <span>Now</span><strong>That person is you.</strong>
+              </p>
+            </div>
+          </div>
+          <p class="onb-kicker reveal">
+            Speed is the constraint. Consistency is the thing speed destroys
+            first.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: the product -->
+      <section
+        class="slide onb-slide onb-slide--product"
+        aria-labelledby="onb-product-title"
+      >
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">The domain</p>
+          <div class="onb-product-layout">
+            <div class="onb-product-copy reveal">
+              <h2 id="onb-product-title">What BlueTrade does</h2>
+              <p class="onb-lead">
+                A crypto trading and portfolio dashboard. Users watch prices,
+                hold and convert assets, and check whether their money did
+                something while they were asleep.
+              </p>
+              <p class="onb-support">
+                The interface is dense and numeric — balances, percentages,
+                timestamps, states. Almost every element on screen is either a
+                number, a label for a number, or a judgement about whether that
+                number is good news.
+              </p>
+              <p class="onb-kicker">
+                Enough domain to make calls without asking. Ask anyway when it
+                matters.
+              </p>
+            </div>
+            <figure
+              class="onb-product-map reveal"
+              aria-labelledby="onb-product-map-caption"
+            >
+              <div class="onb-product-map__screen">
+                <span>watch prices</span>
+                <span>hold assets</span>
+                <span>convert assets</span>
+                <span>check results</span>
+              </div>
+              <div class="onb-product-map__language">
+                <span>balances</span>
+                <span>percentages</span>
+                <span>timestamps</span>
+                <span>states</span>
+              </div>
+              <figcaption id="onb-product-map-caption">
+                A screen full of numbers, labels, and judgements.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: what you inherited -->
+      <section
+        class="slide onb-slide onb-slide--inherited"
+        aria-labelledby="onb-inherited-title"
+      >
+        <span
+          class="geo-ring geo-ring--bottom-left decorative"
+          aria-hidden="true"
+        ></span>
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">The starting point</p>
+          <div class="onb-inherited-layout">
+            <div class="onb-inherited-copy reveal">
+              <h2 id="onb-inherited-title">What you inherited</h2>
+              <p class="onb-lead">
+                One Dashboard, in Light and Dark. One components page. That's
+                it.
+              </p>
+              <p class="onb-support">
+                The senior designer who built it worked fast, shipped it, and
+                has moved on. They are not available for questions, which means
+                every ambiguity in the file is now your judgement call.
+              </p>
+              <a
+                class="onb-inherited-file-link"
+                href="https://www.figma.com/community/file/1132557453258861266/crypto-dashboard-with-component-light-dark-version"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>The file</span>
+                <strong
+                  >crypto dashboard with component light dark version</strong
+                >
+                <span aria-hidden="true">↗</span>
+              </a>
+              <p class="onb-kicker">A file. Not a system.</p>
+            </div>
+            <div
+              class="onb-file-map reveal"
+              aria-label="The three inherited parts of the BlueTrade file"
+            >
+              <article class="onb-file-map__screen">
+                <span>Dashboard</span>
+                <strong>Light</strong>
+                <i aria-hidden="true"></i>
+              </article>
+              <article class="onb-file-map__screen onb-file-map__screen--dark">
+                <span>Dashboard</span>
+                <strong>Dark</strong>
+                <i aria-hidden="true"></i>
+              </article>
+              <article class="onb-file-map__components">
+                <span>Components</span>
+                <strong>One page</strong>
+                <i aria-hidden="true"></i>
+                <i aria-hidden="true"></i>
+                <i aria-hidden="true"></i>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: the inherited file is imperfect -->
+      <section
+        class="slide onb-slide onb-slide--imperfect"
+        aria-labelledby="onb-imperfect-title"
+      >
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">Read the file critically</p>
+          <div class="onb-imperfect-layout">
+            <div class="onb-imperfect-copy reveal">
+              <h2 id="onb-imperfect-title">
+                The file is imperfect — that's the job
+              </h2>
+              <p class="onb-lead">
+                Some things are components. Some things look like components
+                and are copy-pasted rectangles. Names disagree with each other.
+                Several are too long to read in the layers panel. At least one
+                frame was never named at all.
+              </p>
+              <p class="onb-support">
+                None of this is a trick and none of it is your fault. Noticing
+                it is the first skill, and you are explicitly allowed to be
+                critical of work you inherited.
+              </p>
+              <p class="onb-kicker">
+                Every real file you ever open will look like this.
+              </p>
+            </div>
+            <div class="onb-layer-audit reveal" aria-label="Examples from the inherited layers panel">
+              <div class="onb-layer-audit__row">
+                <code>Card/ List - Horizontal</code>
+                <span>space after slash</span>
+              </div>
+              <div class="onb-layer-audit__row">
+                <code>Card/Lis-History</code>
+                <span><code>Lis</code> for <code>List</code></span>
+              </div>
+              <div class="onb-layer-audit__row">
+                <code>Tag/Paggina…</code>
+                <span>misspelling + truncation</span>
+              </div>
+              <div class="onb-layer-audit__row">
+                <code>Button/Main (Opti…</code>
+                <span>too long to read</span>
+              </div>
+              <div class="onb-layer-audit__row">
+                <code>Menu/Sid…</code>
+                <span>truncated</span>
+              </div>
+              <div class="onb-layer-audit__row onb-layer-audit__row--unnamed">
+                <code>Frame 5</code>
+                <span>never named</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: sprint board -->
+      <section
+        class="slide onb-slide onb-slide--sprint"
+        aria-labelledby="onb-sprint-title"
+      >
+        <div class="slide-content onb-slide__content onb-slide__content--sprint">
+          <p class="eyebrow reveal">The work ahead</p>
+          <div class="onb-sprint-intro reveal">
+            <h2 id="onb-sprint-title">This week's sprint</h2>
+            <p>
+              Four screens. Markets, Transactions, Profile, Settings. The
+              Dashboard is already done and it sets the precedent for all four.
+              The task is not "make four screens" — anyone can make four
+              screens. The task is to make four screens that don't each quietly
+              reinvent the product.
+            </p>
+          </div>
+          <ol
+            class="sprint-board reveal"
+            data-sprint-board
+            aria-label="BlueTrade sprint board"
+          >
+            <li>
+              <article
+                class="sprint-board__card sprint-board__card--done"
+                tabindex="0"
+              >
+                <span class="sprint-board__index">01</span>
+                <h3>Dashboard</h3>
+                <span class="sprint-board__state">done</span>
+              </article>
+            </li>
+            <li>
+              <article
+                class="sprint-board__card sprint-board__card--active"
+                tabindex="0"
+              >
+                <span class="sprint-board__index">02</span>
+                <h3>Markets</h3>
+                <span class="sprint-board__state">this session</span>
+              </article>
+            </li>
+            <li>
+              <article class="sprint-board__card" tabindex="0">
+                <span class="sprint-board__index">03</span>
+                <h3>Transactions</h3>
+                <span class="sprint-board__state">take-home</span>
+              </article>
+            </li>
+            <li>
+              <article class="sprint-board__card" tabindex="0">
+                <span class="sprint-board__index">04</span>
+                <h3>Profile</h3>
+                <span class="sprint-board__state">later</span>
+              </article>
+            </li>
+            <li>
+              <article class="sprint-board__card" tabindex="0">
+                <span class="sprint-board__index">05</span>
+                <h3>Settings</h3>
+                <span class="sprint-board__state">later</span>
+              </article>
+            </li>
+          </ol>
+          <p class="onb-kicker reveal">Four screens, one product.</p>
+        </div>
+      </section>
+
+      <!-- Slide 7: rules of engagement -->
+      <section
+        class="slide onb-slide onb-slide--rules"
+        aria-labelledby="onb-rules-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">Working agreement</p>
+          <div class="onb-rules-heading reveal">
+            <h2 id="onb-rules-title">Rules of engagement</h2>
+            <p class="onb-kicker">
+              These are workplace norms, not marking criteria.
+            </p>
+          </div>
+          <ol class="onb-rule-grid">
+            <li class="reveal">
+              <span>01</span>
+              <div>
+                <h3>Extend what exists before you originate.</h3>
+                <p>
+                  If something close already exists, the close thing is your
+                  answer.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <div>
+                <h3>If you must originate, log it.</h3>
+                <p>
+                  New components are allowed. Invisible new components are not.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <div>
+                <h3>
+                  You inherit their colour and their spacing. You do not pick
+                  your own.
+                </h3>
+                <p>
+                  Not because their choices are good. Because divergence is
+                  expensive.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <div>
+                <h3>Overrides are allowed. Silent overrides are not.</h3>
+                <p>
+                  Detaching to hit a deadline is a real decision. Forgetting you
+                  did it is the problem.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Slide 8: how work arrives -->
+      <section
+        class="slide onb-slide onb-slide--how-work-arrives"
+        aria-labelledby="onb-arrivals-title"
+      >
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">Workplace conditions</p>
+          <div class="onb-arrivals-layout">
+            <div class="onb-arrivals-copy reveal">
+              <h2 id="onb-arrivals-title">How work will reach you</h2>
+              <p class="onb-lead">
+                Briefs arrive through the day, the way work actually arrives —
+                as a ticket, as a message, sometimes as an interruption.
+                Requirements will change after you've started.
+              </p>
+              <p class="onb-support">
+                That is not a failure of planning on anyone's part and it isn't
+                a trick played on you. It's the condition of the job, and a
+                system's whole value is measured by how cheaply it absorbs the
+                change.
+              </p>
+              <p class="onb-kicker">
+                A system you can't change under pressure isn't a system.
+              </p>
+            </div>
+            <div class="onb-arrival-stack reveal" aria-label="Ways work arrives">
+              <article>
+                <span>01</span>
+                <strong>as a ticket</strong>
+              </article>
+              <article>
+                <span>02</span>
+                <strong>as a message</strong>
+              </article>
+              <article>
+                <span>03</span>
+                <strong>sometimes as an interruption</strong>
+              </article>
+              <p>Requirements will change after you've started.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: deviation log -->
+      <section
+        class="slide onb-slide onb-slide--deliverable"
+        aria-labelledby="onb-deliverable-title"
+      >
+        <div class="slide-content onb-slide__content onb-slide__content--deliverable">
+          <p class="eyebrow reveal">The session's real deliverable</p>
+          <div class="onb-deliverable-intro reveal">
+            <h2 id="onb-deliverable-title">What you hand in</h2>
+            <div>
+              <p>
+                Not the screens. The screens are the vehicle. What gets reviewed
+                is your deviation log — every point where the inherited library
+                failed you and what you did about it.
+              </p>
+              <p>
+                Keep it open as you work and fill it in as it happens.
+                Reconstructing it at the end is both harder and less honest.
+              </p>
+            </div>
+          </div>
+          <div class="onb-log-table reveal" role="table" aria-label="Example deviation log">
+            <div class="onb-log-table__header" role="row">
+              <span role="columnheader">Element</span>
+              <span role="columnheader">What existed</span>
+              <span role="columnheader">Action</span>
+              <span role="columnheader">Why</span>
+              <span role="columnheader">Values invented</span>
+            </div>
+            <div class="onb-log-table__row" role="row">
+              <span role="cell">Markets status pill</span>
+              <code role="cell">Tag/ Percentac…</code>
+              <span role="cell">override</span>
+              <span role="cell"
+                >needed a neutral state, only positive and negative
+                existed</span
+              >
+              <span role="cell">grey fill, guessed</span>
+            </div>
+          </div>
+          <p class="onb-kicker reveal">
+            Pretty screens with a hidden pile of overrides score worse than
+            plain screens with an honest log.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 10: reading the file -->
+      <section
+        class="slide onb-slide onb-slide--pointers-reading"
+        aria-labelledby="onb-reading-title"
+      >
+        <span
+          class="geo-ring geo-ring--top-right decorative"
+          aria-hidden="true"
+        ></span>
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">Pointers</p>
+          <div class="onb-pointer-heading reveal">
+            <h2 id="onb-reading-title">Pointers — what you're looking at</h2>
+            <p class="onb-kicker">Levels of composition, not a filing system.</p>
+          </div>
+          <ol class="onb-pointer-list">
+            <li class="reveal">
+              <span>01</span>
+              <p>
+                Atoms, molecules, organisms are levels of composition, not
+                folders. Read them off this file: the percentage tag is an atom,
+                a history row is a molecule, the whole History card is an
+                organism.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <p>
+                The boundaries are contested. Reasonable designers disagree
+                about where a molecule stops. Being able to defend your call
+                matters more than matching someone else's diagram.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <p>
+                Something earns being a component when it repeats, or when
+                changing it in one place should change it everywhere.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <p>
+                Something does not earn being a component just because you
+                could make it one.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Slide 11: vocabulary -->
+      <section
+        class="slide onb-slide onb-slide--pointers-vocabulary"
+        aria-labelledby="onb-vocabulary-title"
+      >
+        <div class="slide-content onb-slide__content">
+          <p class="eyebrow reveal">Pointers</p>
+          <div class="onb-pointer-heading reveal">
+            <h2 id="onb-vocabulary-title">
+              Pointers — four words you'll need today
+            </h2>
+            <p class="onb-kicker">
+              Get these four straight and today is a good day.
+            </p>
+          </div>
+          <dl class="onb-vocabulary-list">
+            <div class="reveal">
+              <dt>Component <span>vs</span> instance</dt>
+              <dd>The source of truth and the copies that listen to it.</dd>
+            </div>
+            <div class="reveal">
+              <dt>Variant <span>vs</span> separate component</dt>
+              <dd>
+                One thing with states, or two different things. This choice is
+                the whole day.
+              </dd>
+            </div>
+            <div class="reveal">
+              <dt>Override <span>vs</span> detach</dt>
+              <dd>
+                Changing an instance's property, or severing it from its parent.
+                One is a decision, the other is a leak.
+              </dd>
+            </div>
+            <div class="reveal">
+              <dt>Nesting</dt>
+              <dd>
+                A component placed inside another component. Powerful, and the
+                fastest way to make a file nobody can change.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

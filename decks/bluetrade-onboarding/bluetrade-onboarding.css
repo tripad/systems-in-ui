@@ -1,0 +1,954 @@
+/* Deck-local cartesian extensions for the BlueTrade onboarding deck. */
+.onb-deck {
+  --onb-font-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono",
+    "Liberation Mono", monospace;
+  --onb-content-max: 90rem;
+  --onb-reading-line: 1.5;
+  --onb-type-hero: clamp(3.1rem, 6.4vw, 6.1rem);
+  --onb-type-number: clamp(2.2rem, 4.5vw, 4.4rem);
+  --onb-space-2xs: clamp(0.22rem, 0.6vh, 0.42rem);
+  --onb-space-tight: clamp(0.48rem, 1.2vh, 0.8rem);
+  --onb-space-card: clamp(0.8rem, 1.8vw, 1.35rem);
+  --onb-space-row: clamp(0.7rem, 1.8vh, 1.1rem);
+  --onb-space-rule: clamp(0.16rem, 0.3vw, 0.25rem);
+  --onb-line-width: 1px;
+  --onb-surface: var(--color-white-overlay);
+  --onb-active: var(--color-text-primary);
+  --onb-settled: var(--color-bg-secondary);
+  --onb-muted: var(--color-line);
+}
+
+.onb-deck .slide-content {
+  width: min(100%, var(--onb-content-max));
+}
+
+.onb-slide__content {
+  gap: var(--onb-space-tight);
+}
+
+.onb-deck code {
+  display: inline-block;
+  padding: var(--onb-space-2xs) var(--onb-space-tight);
+  border: var(--line-hairline);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-family: var(--onb-font-mono);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.onb-lead,
+.onb-support {
+  margin: 0;
+  line-height: var(--onb-reading-line);
+}
+
+.onb-lead {
+  color: var(--color-text-primary);
+  font-size: var(--type-subtitle);
+}
+
+.onb-support {
+  font-size: var(--type-body-small);
+}
+
+.onb-kicker {
+  width: fit-content;
+  margin: 0;
+  padding-block-start: var(--space-xs);
+  border-top: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Slide 1: scenario first, then its three binding conditions. */
+.onb-slide__content--hero {
+  justify-content: center;
+}
+
+.onb-slide--hero h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: var(--onb-type-hero);
+  letter-spacing: -0.045em;
+}
+
+.onb-hero-layout {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.22fr) minmax(18rem, 0.78fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.onb-hero-copy {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.onb-hero-copy .onb-lead {
+  max-width: 48rem;
+}
+
+.onb-hero-brief {
+  display: grid;
+  border-block: var(--line-hairline);
+}
+
+.onb-hero-brief p {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.6fr) minmax(0, 1.4fr);
+  gap: var(--space-sm);
+  max-width: none;
+  margin: 0;
+  padding-block: var(--onb-space-row);
+}
+
+.onb-hero-brief p + p {
+  border-top: var(--line-hairline);
+}
+
+.onb-hero-brief span {
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  letter-spacing: clamp(0.05rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.onb-hero-brief strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.onb-orbit {
+  position: absolute;
+  top: 50%;
+  right: clamp(-11rem, -7vw, -4rem);
+  width: clamp(19rem, 35vw, 34rem);
+  aspect-ratio: 1;
+  border: var(--line-hairline);
+  border-radius: var(--radius-circle);
+  opacity: 0.32;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.onb-orbit::before,
+.onb-orbit::after,
+.onb-orbit span {
+  position: absolute;
+  border: var(--line-hairline);
+  border-radius: var(--radius-circle);
+  content: "";
+}
+
+.onb-orbit::before {
+  inset: 16%;
+  border-style: dashed;
+}
+
+.onb-orbit::after {
+  inset: 34%;
+}
+
+.onb-orbit span {
+  inset: 47%;
+  background: var(--color-text-primary);
+}
+
+/* Slide 2: the delayed cost is the visual reading order. */
+.onb-situation-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.85fr) minmax(30rem, 1.15fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.onb-situation-copy {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.onb-cost-chain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--onb-space-tight);
+  align-items: center;
+  padding: var(--space-sm);
+  border: var(--line-hairline);
+  background: var(--onb-surface);
+}
+
+.onb-cost-chain p {
+  display: grid;
+  min-height: clamp(9rem, 22vh, 13rem);
+  align-content: space-between;
+  gap: var(--space-sm);
+  max-width: none;
+  margin: 0;
+  padding: var(--onb-space-card);
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+}
+
+.onb-cost-chain span {
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: clamp(0.05rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.onb-cost-chain strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-subtitle);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.onb-cost-chain__connector {
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+}
+
+.onb-cost-chain .onb-cost-chain__you {
+  background: var(--color-text-primary);
+}
+
+.onb-cost-chain__you span,
+.onb-cost-chain__you strong {
+  color: var(--color-bg-primary);
+}
+
+/* Slide 3: a product map built from the supplied domain language. */
+.onb-product-layout {
+  display: grid;
+  grid-template-columns: minmax(20rem, 0.82fr) minmax(31rem, 1.18fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.onb-product-copy {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.onb-product-map {
+  display: grid;
+  gap: var(--onb-space-tight);
+  margin: 0;
+  padding: var(--space-sm);
+  border: var(--line-hairline);
+  background: var(--onb-surface);
+}
+
+.onb-product-map__screen {
+  display: grid;
+  min-height: clamp(12rem, 28vh, 17rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--onb-space-tight);
+  padding: var(--space-sm);
+  border: var(--line-hairline);
+  background: var(--color-text-primary);
+}
+
+.onb-product-map__screen span {
+  display: grid;
+  place-items: center;
+  border: var(--line-hairline);
+  border-color: var(--color-accent);
+  color: var(--color-bg-primary);
+  font-size: var(--type-label);
+  letter-spacing: clamp(0.04rem, 0.1vw, 0.08rem);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.onb-product-map__language {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--onb-space-2xs);
+}
+
+.onb-product-map__language span {
+  padding: var(--onb-space-tight);
+  border: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-family: var(--onb-font-mono);
+  font-size: var(--type-micro);
+  text-align: center;
+}
+
+.onb-product-map figcaption {
+  color: var(--color-accent);
+  font-size: var(--type-micro);
+  text-align: center;
+}
+
+/* Slide 4: the inherited file rendered as a tiny page map. */
+.onb-inherited-layout {
+  display: grid;
+  grid-template-columns: minmax(19rem, 0.78fr) minmax(32rem, 1.22fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.onb-inherited-copy {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.onb-inherited-file-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--onb-space-tight);
+  align-items: center;
+  padding-block: var(--onb-space-tight);
+  border-block: var(--line-hairline);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.onb-inherited-file-link > span:first-child {
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: clamp(0.05rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.onb-inherited-file-link > strong {
+  font-size: var(--type-body-small);
+  line-height: 1.3;
+}
+
+.onb-inherited-file-link > span:last-child {
+  font-size: var(--type-body);
+}
+
+.onb-inherited-file-link:hover,
+.onb-inherited-file-link:focus-visible {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+}
+
+.onb-inherited-file-link:hover > span:first-child,
+.onb-inherited-file-link:focus-visible > span:first-child {
+  color: var(--color-bg-secondary);
+}
+
+.onb-file-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--onb-space-tight);
+  padding: var(--space-sm);
+  border: var(--line-hairline);
+  background: var(--onb-surface);
+}
+
+.onb-file-map article {
+  display: grid;
+  min-height: clamp(9rem, 20vh, 12rem);
+  align-content: space-between;
+  gap: var(--onb-space-tight);
+  padding: var(--onb-space-card);
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+}
+
+.onb-file-map article > span {
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  letter-spacing: clamp(0.05rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.onb-file-map article > strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+}
+
+.onb-file-map article > i {
+  display: block;
+  height: var(--onb-space-rule);
+  background: var(--color-line);
+}
+
+.onb-file-map__screen--dark {
+  background: var(--color-text-primary) !important;
+}
+
+.onb-file-map__screen--dark > span,
+.onb-file-map__screen--dark > strong {
+  color: var(--color-bg-primary) !important;
+}
+
+.onb-file-map__screen--dark > i {
+  background: var(--color-accent) !important;
+}
+
+.onb-file-map .onb-file-map__components {
+  min-height: clamp(7rem, 16vh, 10rem);
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(7rem, 0.6fr) minmax(7rem, 0.6fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+
+/* Slide 5: exact inherited layer names, with documented problems beside them. */
+.onb-imperfect-layout {
+  display: grid;
+  grid-template-columns: minmax(22rem, 0.9fr) minmax(30rem, 1.1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.onb-imperfect-copy {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.onb-layer-audit {
+  display: grid;
+  border-block: var(--line-hairline);
+}
+
+.onb-layer-audit__row {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1.15fr) minmax(0, 0.85fr);
+  gap: var(--space-sm);
+  align-items: center;
+  padding-block: var(--onb-space-row);
+}
+
+.onb-layer-audit__row + .onb-layer-audit__row {
+  border-top: var(--line-hairline);
+}
+
+.onb-layer-audit__row > code {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.onb-layer-audit__row > span {
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  letter-spacing: clamp(0.03rem, 0.08vw, 0.06rem);
+  text-transform: uppercase;
+}
+
+.onb-layer-audit__row > span code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.onb-layer-audit__row--unnamed {
+  background: var(--color-bg-secondary);
+}
+
+/* Slide 6: one reusable, keyboard-focusable static sprint board. */
+.onb-slide__content--sprint {
+  gap: var(--onb-space-tight);
+}
+
+.onb-sprint-intro {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.72fr) minmax(30rem, 1.28fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.onb-sprint-intro h2,
+.onb-sprint-intro p {
+  max-width: none;
+  margin: 0;
+}
+
+.onb-sprint-intro p {
+  font-size: var(--type-body-small);
+  line-height: var(--onb-reading-line);
+}
+
+.sprint-board {
+  display: grid !important;
+  width: 100%;
+  max-width: none !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 !important;
+  margin: var(--space-xs) 0 !important;
+  padding: 0 !important;
+  border-block: var(--line-hairline);
+  list-style: none;
+}
+
+.sprint-board > li {
+  min-width: 0;
+}
+
+.sprint-board > li + li {
+  border-left: var(--line-hairline);
+}
+
+.sprint-board__card {
+  display: grid;
+  min-height: clamp(12rem, 29vh, 17rem);
+  align-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--onb-space-card);
+  background: var(--onb-surface);
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.sprint-board__card:hover,
+.sprint-board__card:focus-visible {
+  background: var(--color-bg-secondary);
+  transform: translateY(calc(-1 * var(--onb-space-2xs)));
+}
+
+.sprint-board__index {
+  color: var(--color-accent);
+  font-family: var(--onb-font-mono);
+  font-size: var(--type-label);
+}
+
+.sprint-board__card h3 {
+  max-width: none;
+  margin: auto 0;
+  overflow-wrap: anywhere;
+}
+
+.sprint-board__state {
+  width: fit-content;
+  padding: var(--onb-space-2xs) var(--onb-space-tight);
+  border: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--type-micro);
+  font-weight: 600;
+  letter-spacing: clamp(0.04rem, 0.1vw, 0.08rem);
+  text-transform: uppercase;
+}
+
+.sprint-board__card--done {
+  background: var(--onb-settled);
+}
+
+.sprint-board__card--done h3 {
+  color: var(--color-accent);
+  text-decoration: line-through;
+  text-decoration-thickness: var(--onb-space-rule);
+}
+
+.sprint-board__card--active {
+  background: var(--onb-active);
+  color: var(--color-bg-primary);
+}
+
+.sprint-board__card--active .sprint-board__index,
+.sprint-board__card--active h3,
+.sprint-board__card--active .sprint-board__state {
+  color: var(--color-bg-primary);
+}
+
+.sprint-board__card--active .sprint-board__state {
+  border-color: var(--color-accent);
+}
+
+.sprint-board__card--active:hover,
+.sprint-board__card--active:focus-visible {
+  background: var(--color-text-primary);
+}
+
+/* Slide 7: four rules as a two-by-two working agreement. */
+.onb-rules-heading,
+.onb-pointer-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.onb-rules-heading h2,
+.onb-pointer-heading h2 {
+  max-width: none;
+  margin: 0;
+}
+
+.onb-rule-grid {
+  display: grid !important;
+  width: 100%;
+  max-width: none !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 !important;
+  margin: var(--space-xs) 0 0 !important;
+  padding: 0 !important;
+  border: var(--line-hairline);
+  list-style: none;
+}
+
+.onb-rule-grid > li {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--onb-space-card);
+}
+
+.onb-rule-grid > li:nth-child(even) {
+  border-left: var(--line-hairline);
+}
+
+.onb-rule-grid > li:nth-child(n + 3) {
+  border-top: var(--line-hairline);
+}
+
+.onb-rule-grid > li > span {
+  color: var(--color-accent);
+  font-family: var(--onb-font-mono);
+  font-size: var(--type-label);
+}
+
+.onb-rule-grid h3 {
+  max-width: none;
+  margin-block-end: var(--onb-space-tight);
+  font-size: var(--type-subtitle);
+}
+
+.onb-rule-grid p {
+  max-width: none;
+  margin: 0;
+  font-size: var(--type-body-small);
+  line-height: 1.4;
+}
+
+/* Slide 8: a stack of interruptions next to the framing copy. */
+.onb-arrivals-layout {
+  display: grid;
+  grid-template-columns: minmax(22rem, 0.9fr) minmax(28rem, 1.1fr);
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+.onb-arrivals-copy {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.onb-arrival-stack {
+  display: grid;
+  padding: var(--space-sm);
+  border: var(--line-hairline);
+  background: var(--onb-surface);
+}
+
+.onb-arrival-stack article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--onb-space-row);
+  border: var(--line-hairline);
+  background: var(--color-bg-primary);
+}
+
+.onb-arrival-stack article + article {
+  margin-block-start: calc(-1 * var(--onb-line-width));
+}
+
+.onb-arrival-stack article:nth-child(2) {
+  margin-inline: var(--space-sm) calc(-1 * var(--space-sm));
+}
+
+.onb-arrival-stack article:nth-child(3) {
+  margin-inline: calc(-1 * var(--space-sm)) var(--space-md);
+}
+
+.onb-arrival-stack article span {
+  color: var(--color-accent);
+  font-family: var(--onb-font-mono);
+  font-size: var(--type-label);
+}
+
+.onb-arrival-stack article strong {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  font-weight: 400;
+}
+
+.onb-arrival-stack > p {
+  max-width: none;
+  margin: var(--space-sm) 0 0;
+  padding-block-start: var(--space-sm);
+  border-top: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Slide 9: the five-field deviation log is the central visual. */
+.onb-slide__content--deliverable {
+  gap: var(--onb-space-tight);
+}
+
+.onb-deliverable-intro {
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.72fr) minmax(30rem, 1.28fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.onb-deliverable-intro h2,
+.onb-deliverable-intro p {
+  max-width: none;
+  margin: 0;
+}
+
+.onb-deliverable-intro > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.onb-deliverable-intro p {
+  font-size: var(--type-body-small);
+  line-height: 1.4;
+}
+
+.onb-log-table {
+  display: grid;
+  width: 100%;
+  margin-block: var(--space-xs);
+  border: var(--line-hairline);
+  background: var(--onb-surface);
+}
+
+.onb-log-table__header,
+.onb-log-table__row {
+  display: grid;
+  grid-template-columns:
+    minmax(8rem, 0.9fr)
+    minmax(9rem, 1fr)
+    minmax(6rem, 0.65fr)
+    minmax(15rem, 1.7fr)
+    minmax(9rem, 0.95fr);
+}
+
+.onb-log-table__header {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+}
+
+.onb-log-table__header span,
+.onb-log-table__row > span,
+.onb-log-table__row > code {
+  min-width: 0;
+  padding: var(--onb-space-card);
+}
+
+.onb-log-table__header span + span,
+.onb-log-table__row > * + * {
+  border-left: var(--line-hairline);
+}
+
+.onb-log-table__header span {
+  border-color: var(--color-accent);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: clamp(0.04rem, 0.1vw, 0.08rem);
+  text-transform: uppercase;
+}
+
+.onb-log-table__row > span,
+.onb-log-table__row > code {
+  display: flex;
+  align-items: center;
+  border-block: 0;
+  border-top: var(--line-hairline);
+  border-bottom: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  line-height: 1.35;
+}
+
+/* Slides 10 and 11: reference rows, tuned for scanning. */
+.onb-pointer-list {
+  display: grid !important;
+  width: 100%;
+  max-width: none !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 !important;
+  margin: var(--space-xs) 0 0 !important;
+  padding: 0 !important;
+  border: var(--line-hairline);
+  list-style: none;
+}
+
+.onb-pointer-list li {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--onb-space-card);
+}
+
+.onb-pointer-list li:nth-child(even) {
+  border-left: var(--line-hairline);
+}
+
+.onb-pointer-list li:nth-child(n + 3) {
+  border-top: var(--line-hairline);
+}
+
+.onb-pointer-list li > span {
+  color: var(--color-accent);
+  font-family: var(--onb-font-mono);
+  font-size: var(--type-label);
+}
+
+.onb-pointer-list p {
+  max-width: none;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  line-height: 1.45;
+}
+
+.onb-vocabulary-list {
+  display: grid;
+  width: 100%;
+  margin: var(--space-xs) 0 0;
+  border-block: var(--line-hairline);
+}
+
+.onb-vocabulary-list > div {
+  display: grid;
+  grid-template-columns: minmax(19rem, 0.82fr) minmax(0, 1.18fr);
+  gap: var(--space-md);
+  align-items: center;
+  padding-block: var(--onb-space-row);
+}
+
+.onb-vocabulary-list > div + div {
+  border-top: var(--line-hairline);
+}
+
+.onb-vocabulary-list dt,
+.onb-vocabulary-list dd {
+  margin: 0;
+}
+
+.onb-vocabulary-list dt {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--type-h3);
+  line-height: 1.1;
+}
+
+.onb-vocabulary-list dt span {
+  color: var(--color-accent);
+  font-size: var(--type-label);
+  letter-spacing: clamp(0.04rem, 0.1vw, 0.08rem);
+  text-transform: uppercase;
+}
+
+.onb-vocabulary-list dd {
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  line-height: 1.45;
+}
+
+/* Narrow layouts preserve the reading order, though this pass is desktop-tested only. */
+@media (max-width: 58rem) {
+  .onb-hero-layout,
+  .onb-situation-layout,
+  .onb-product-layout,
+  .onb-inherited-layout,
+  .onb-imperfect-layout,
+  .onb-arrivals-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+  }
+
+  .onb-hero-brief {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .onb-hero-brief p {
+    grid-template-columns: 1fr;
+    gap: var(--onb-space-2xs);
+    padding-inline: var(--onb-space-tight);
+  }
+
+  .onb-hero-brief p + p {
+    border-top: 0;
+    border-left: var(--line-hairline);
+  }
+
+  .onb-product-map__screen,
+  .onb-file-map article {
+    min-height: clamp(7rem, 18vh, 10rem);
+  }
+
+  .onb-cost-chain p {
+    min-height: clamp(7rem, 17vh, 10rem);
+  }
+}
+
+@media (max-height: 43.75rem) {
+  .onb-deck {
+    --onb-space-row: var(--onb-space-tight);
+    --onb-space-card: var(--onb-space-tight);
+  }
+
+  .onb-lead {
+    font-size: var(--type-body);
+  }
+
+  .onb-support,
+  .onb-sprint-intro p,
+  .onb-deliverable-intro p,
+  .onb-rule-grid p,
+  .onb-pointer-list p,
+  .onb-vocabulary-list dd {
+    font-size: var(--type-label);
+  }
+
+  .sprint-board__card {
+    min-height: clamp(9rem, 25vh, 12rem);
+  }
+
+  .onb-cost-chain p {
+    min-height: clamp(7rem, 20vh, 9rem);
+  }
+
+  .onb-file-map article {
+    min-height: clamp(6rem, 16vh, 8rem);
+  }
+
+  .onb-product-map__screen {
+    min-height: clamp(8rem, 23vh, 11rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprint-board__card {
+    transition-duration: 0.01ms !important;
+  }
+}

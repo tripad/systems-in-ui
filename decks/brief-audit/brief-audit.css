@@ -1,0 +1,577 @@
+/* Deck-local Cartesian extensions for BlueTrade sprint ticket DS-01. */
+.aud-deck {
+  --aud-font-mono: "SFMono-Regular", "Cascadia Code", "Roboto Mono",
+    "Liberation Mono", monospace;
+  --aud-content-max: 90rem;
+  --aud-copy-max: 52rem;
+  --aud-reading-line: 1.5;
+  --aud-space-2xs: clamp(0.22rem, 0.6vh, 0.42rem);
+  --aud-space-tight: clamp(0.48rem, 1.2vh, 0.8rem);
+  --aud-space-row: clamp(0.68rem, 1.7vh, 1.05rem);
+  --aud-space-panel: clamp(0.9rem, 2vw, 1.5rem);
+  --aud-space-ticket: clamp(1.2rem, 3vw, 2.4rem);
+  --aud-rule-strong: clamp(0.16rem, 0.28vw, 0.22rem);
+  --aud-type-hero: clamp(3rem, 6.2vw, 5.9rem);
+  --aud-type-title-compact: clamp(1.65rem, 2.8vw, 2.45rem);
+  --aud-type-quote: clamp(1.25rem, 2vw, 1.75rem);
+  --aud-type-ticket: clamp(0.78rem, 1vw, 0.92rem);
+  --aud-surface: var(--color-white-overlay);
+  --aud-active: var(--color-text-primary);
+  --aud-muted: var(--color-line);
+}
+
+.aud-deck .slide-content {
+  width: min(100%, var(--aud-content-max));
+}
+
+.aud-slide__content {
+  gap: var(--aud-space-tight);
+}
+
+.aud-deck code {
+  display: inline-block;
+  padding: var(--aud-space-2xs) var(--aud-space-tight);
+  border: var(--line-hairline);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-family: var(--aud-font-mono);
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.aud-slide .aud-kicker {
+  width: fit-content;
+  max-width: none;
+  margin: 0;
+  padding-block-start: var(--aud-space-tight);
+  border-top: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.aud-page-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.aud-page-head h2,
+.aud-page-head p {
+  max-width: none;
+  margin: 0;
+}
+
+.aud-page-head p {
+  padding-block-start: var(--aud-space-tight);
+  border-top: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  line-height: var(--aud-reading-line);
+}
+
+/* Slide 1: a complete ticket, not a classroom title slide. */
+.aud-slide__content--ticket {
+  justify-content: center;
+}
+
+.aud-ticket {
+  display: grid;
+  width: 100%;
+  border: var(--line-hairline);
+  background: var(--aud-surface);
+}
+
+.aud-ticket__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--aud-space-panel) var(--aud-space-ticket);
+  border-bottom: var(--line-hairline);
+}
+
+.aud-ticket__header p,
+.aud-ticket__header span {
+  margin: 0;
+}
+
+.aud-ticket__header span {
+  color: var(--color-accent);
+  font-family: var(--aud-font-mono);
+  font-size: var(--type-label);
+  letter-spacing: clamp(0.05rem, 0.12vw, 0.1rem);
+}
+
+.aud-ticket__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: var(--space-lg);
+  align-items: end;
+  padding: var(--aud-space-ticket);
+}
+
+.aud-ticket h1,
+.aud-ticket__body p {
+  max-width: none;
+  margin: 0;
+}
+
+.aud-ticket h1 {
+  font-size: var(--aud-type-hero);
+  letter-spacing: -0.045em;
+}
+
+.aud-ticket .aud-lead {
+  color: var(--color-text-primary);
+  font-size: var(--type-subtitle);
+  line-height: var(--aud-reading-line);
+}
+
+.aud-ticket > .aud-kicker {
+  width: 100%;
+  padding: var(--aud-space-panel) var(--aud-space-ticket);
+  border-top: var(--line-hairline);
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+}
+
+/* Slide 2: the decision cost is carried by the copy itself. */
+.aud-why-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: var(--space-lg);
+  align-items: start;
+  margin-block: var(--space-xs);
+}
+
+.aud-why-layout h2 {
+  max-width: none;
+  margin: 0;
+}
+
+.aud-why-copy {
+  max-width: none;
+  margin: 0;
+  padding: var(--aud-space-ticket);
+  border-block: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--aud-type-quote);
+  line-height: var(--aud-reading-line);
+}
+
+/* Slide 3: two explicit lanes make the boundary scannable. */
+.aud-slide__content--scope {
+  gap: var(--aud-space-tight);
+}
+
+.aud-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: var(--space-xs);
+  border: var(--line-hairline);
+  background: var(--aud-surface);
+}
+
+.aud-scope-list {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-sm);
+  align-content: space-between;
+  padding: var(--aud-space-ticket);
+}
+
+.aud-scope-list + .aud-scope-list {
+  border-left: var(--line-hairline);
+}
+
+.aud-scope-list h3,
+.aud-scope-list p {
+  max-width: none;
+  margin: 0;
+}
+
+.aud-scope-list h3 {
+  font-size: var(--type-h2);
+}
+
+.aud-scope-list p {
+  color: var(--color-text-primary);
+  font-size: var(--type-subtitle);
+  line-height: var(--aud-reading-line);
+}
+
+.aud-scope-list--out {
+  background: var(--color-bg-secondary);
+}
+
+/* Slide 4: a load-bearing boundary with no competing visual. */
+.aud-slide__content--tags {
+  justify-content: center;
+}
+
+.aud-boundary {
+  position: relative;
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: var(--space-lg);
+  align-items: center;
+  padding: var(--aud-space-ticket);
+  border: var(--aud-rule-strong) solid var(--color-text-primary);
+  background: var(--aud-surface);
+}
+
+.aud-boundary::before,
+.aud-boundary::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--aud-rule-strong);
+  background: var(--color-text-primary);
+  content: "";
+}
+
+.aud-boundary::before {
+  left: var(--aud-space-tight);
+}
+
+.aud-boundary::after {
+  right: var(--aud-space-tight);
+}
+
+.aud-boundary__title {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.aud-boundary__title span {
+  width: fit-content;
+  padding: var(--aud-space-2xs) var(--aud-space-tight);
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+  font-family: var(--aud-font-mono);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: clamp(0.05rem, 0.12vw, 0.1rem);
+}
+
+.aud-boundary h2,
+.aud-boundary > p {
+  max-width: none;
+  margin: 0;
+}
+
+.aud-boundary h2 {
+  font-size: var(--aud-type-hero);
+  letter-spacing: -0.04em;
+}
+
+.aud-boundary > p:not(.aud-kicker) {
+  padding-block: var(--aud-space-panel);
+  border-block: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--type-subtitle);
+  line-height: var(--aud-reading-line);
+}
+
+.aud-boundary > .aud-kicker {
+  grid-column: 2;
+}
+
+/* Slide 5: verdict and implied action stay in the same row. */
+.aud-slide__content--verdicts {
+  gap: var(--aud-space-tight);
+}
+
+.aud-verdicts-head,
+.aud-starting-head {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: var(--space-lg);
+  align-items: end;
+}
+
+.aud-verdicts-head h2,
+.aud-verdicts-head p,
+.aud-starting-head h2,
+.aud-starting-head p {
+  max-width: none;
+  margin: 0;
+}
+
+.aud-verdicts-head p,
+.aud-starting-head p {
+  padding-block-start: var(--aud-space-tight);
+  border-top: var(--line-hairline);
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  line-height: var(--aud-reading-line);
+}
+
+.aud-verdict-list {
+  display: grid !important;
+  width: 100%;
+  max-width: none !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 !important;
+  margin: var(--space-xs) 0 !important;
+  padding: 0 !important;
+  border: var(--line-hairline);
+  list-style: none;
+}
+
+.aud-verdict-list li {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--aud-space-panel);
+}
+
+.aud-verdict-list li:nth-child(even) {
+  border-left: var(--line-hairline);
+}
+
+.aud-verdict-list li:nth-child(n + 3) {
+  border-top: var(--line-hairline);
+}
+
+.aud-verdict-list li > span,
+.aud-starting-list li > span {
+  color: var(--color-accent);
+  font-family: var(--aud-font-mono);
+  font-size: var(--type-label);
+}
+
+.aud-verdict-list h3,
+.aud-verdict-list p {
+  max-width: none;
+  margin: 0;
+}
+
+.aud-verdict-list h3 {
+  margin-block-end: var(--aud-space-tight);
+  font-size: var(--type-subtitle);
+}
+
+.aud-verdict-list p {
+  font-size: var(--type-body-small);
+  line-height: 1.4;
+}
+
+/* Slide 6: the questions are the evidence; no verdict is pre-filled. */
+.aud-slide__content--starting-set {
+  gap: var(--aud-space-2xs);
+}
+
+.aud-starting-head h2 {
+  font-size: var(--aud-type-title-compact);
+}
+
+.aud-starting-list {
+  display: grid !important;
+  width: 100%;
+  max-width: none !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 !important;
+  margin: var(--aud-space-tight) 0 !important;
+  padding: 0 !important;
+  border: var(--line-hairline);
+  list-style: none;
+}
+
+.aud-starting-list li {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--aud-space-tight);
+  padding: var(--aud-space-row) var(--aud-space-panel);
+}
+
+.aud-starting-list li:nth-child(even) {
+  border-left: var(--line-hairline);
+}
+
+.aud-starting-list li:nth-child(n + 3) {
+  border-top: var(--line-hairline);
+}
+
+.aud-starting-list li:last-child {
+  grid-column: 1 / -1;
+}
+
+.aud-starting-list p {
+  max-width: none;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  line-height: 1.4;
+}
+
+/* Slide 7: each repair instruction is a row in the same pass. */
+.aud-repair-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.aud-repair-title {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.aud-repair-title h2 {
+  max-width: none;
+  margin: 0;
+  font-size: var(--aud-type-hero);
+  letter-spacing: -0.04em;
+}
+
+.aud-repair-copy {
+  display: grid;
+  border-block: var(--line-hairline);
+}
+
+.aud-repair-copy p {
+  max-width: none;
+  margin: 0;
+  padding-block: var(--aud-space-row);
+  color: var(--color-text-primary);
+  font-size: var(--type-subtitle);
+  line-height: var(--aud-reading-line);
+}
+
+.aud-repair-copy p + p {
+  border-top: var(--line-hairline);
+}
+
+/* Slide 8: a deliberately lightweight changelog, not the deviation log. */
+.aud-slide__content--deliverables {
+  gap: var(--aud-space-tight);
+}
+
+.aud-changelog {
+  display: grid;
+  width: 100%;
+  margin-block: var(--space-xs);
+  border: var(--line-hairline);
+  background: var(--aud-surface);
+}
+
+.aud-changelog__header,
+.aud-changelog__row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr) minmax(0, 1fr);
+}
+
+.aud-changelog__header {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+}
+
+.aud-changelog__header span,
+.aud-changelog__row > span,
+.aud-changelog__row > code {
+  min-width: 0;
+  padding: var(--aud-space-panel);
+}
+
+.aud-changelog__header span + span,
+.aud-changelog__row > * + * {
+  border-left: var(--line-hairline);
+}
+
+.aud-changelog__header span {
+  border-color: var(--color-accent);
+  font-size: var(--type-label);
+  font-weight: 600;
+  letter-spacing: clamp(0.05rem, 0.12vw, 0.1rem);
+  text-transform: uppercase;
+}
+
+.aud-changelog__row + .aud-changelog__row {
+  border-top: var(--line-hairline);
+}
+
+.aud-changelog__row > span,
+.aud-changelog__row > code {
+  display: flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--type-body-small);
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.aud-changelog__row > code {
+  font-family: var(--aud-font-mono);
+  font-weight: 600;
+}
+
+/* Slide 9: ambiguity is framed as the final work condition. */
+.aud-slide__content--warning {
+  justify-content: center;
+}
+
+.aud-warning-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: var(--space-lg);
+  align-items: start;
+  width: 100%;
+}
+
+.aud-warning-layout h2 {
+  max-width: none;
+  margin: 0;
+  font-size: var(--aud-type-hero);
+  letter-spacing: -0.04em;
+}
+
+.aud-warning-layout blockquote {
+  max-width: var(--aud-copy-max);
+  margin: 0;
+  padding: var(--aud-space-ticket);
+  border-left: var(--aud-rule-strong) solid var(--color-text-primary);
+  background: var(--aud-surface);
+  color: var(--color-text-primary);
+  font-size: var(--aud-type-quote);
+  line-height: var(--aud-reading-line);
+}
+
+/* Slide 10: one reference player, with no competing content. */
+.aud-slide__content--reference {
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.aud-slide__content--reference h2 {
+  max-width: none;
+  margin: 0;
+  text-align: center;
+}
+
+.aud-reference-player {
+  --aud-reference-height: min(60vh, 27rem);
+  width: min(100%, calc(var(--aud-reference-height) * 16 / 9));
+  height: var(--aud-reference-height);
+  border: var(--line-hairline);
+  background: var(--color-text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aud-slide *,
+  .aud-slide *::before,
+  .aud-slide *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Consolidate BlueTrade's tag sprawl, then feel what happens when the requirements change."
+    />
+    <title>One Badge to Rule Them All — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./brief-badges.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./brief-badges.js" defer></script>
+  </head>
+  <body class="deck-page bdg-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="One Badge to Rule Them All"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: the first message -->
+      <section
+        class="slide bdg-slide bdg-slide--message-one"
+        aria-labelledby="bdg-message-one-title"
+      >
+        <div class="slide-content bdg-slide__content bdg-slide__content--message">
+          <article class="bdg-phone-message reveal">
+            <header class="bdg-phone-message__header">
+              <span class="bdg-phone-message__avatar" aria-hidden="true">SD</span>
+              <span>
+                <strong>Senior Designer</strong>
+                <small>just now</small>
+              </span>
+            </header>
+            <div class="bdg-phone-message__bubble">
+              <h1 class="bdg-visually-hidden" id="bdg-message-one-title">
+                The message
+              </h1>
+              <p>
+                hey — before you touch Markets, can you sort out the tags? there
+                are three tag components and i genuinely don't remember why. i
+                think i made the second one because i couldn't find the first
+                one. i need ONE badge component that covers everything, with
+                the states as variants, and every badge on the Dashboard
+                pointing at it. should be quick.
+              </p>
+            </div>
+          </article>
+          <p class="bdg-kicker bdg-kicker--dry reveal">"Should be quick."</p>
+        </div>
+      </section>
+
+      <!-- Slide 2: inventory -->
+      <section
+        class="slide bdg-slide bdg-slide--inventory"
+        aria-labelledby="bdg-inventory-title"
+      >
+        <div class="slide-content bdg-slide__content">
+          <div class="bdg-voice-frame">
+            <header class="bdg-voice-frame__sender reveal">
+              <span class="bdg-phone-message__avatar" aria-hidden="true">SD</span>
+              <p><strong>Senior Designer</strong><small>message</small></p>
+            </header>
+            <div class="bdg-voice-frame__message reveal">
+              <div class="bdg-page-head">
+                <h2 id="bdg-inventory-title">What's actually there</h2>
+                <p>
+                  Before you consolidate anything, count. There are three tag
+                  components, and there are badges on the Dashboard that belong
+                  to none of them.
+                </p>
+              </div>
+              <div class="bdg-inventory-grid">
+                <section>
+                  <h3>In the components page:</h3>
+                  <dl>
+                    <div>
+                      <dt><code>Tag/ Percentac…</code></dt>
+                      <dd>
+                        a green positive percentage and a red negative
+                        percentage
+                      </dd>
+                    </div>
+                    <div>
+                      <dt><code>Tag/Paggina…</code></dt>
+                      <dd>
+                        a plain black tagline and a blue filled tagline
+                      </dd>
+                    </div>
+                    <div>
+                      <dt><code>Tag/…</code></dt>
+                      <dd>
+                        one green percentage, which appears to already exist as
+                        a variant inside the first one
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
+                <section>
+                  <h3>On the Dashboard, in nothing:</h3>
+                  <dl>
+                    <div>
+                      <dt>The History status pills</dt>
+                      <dd><code>pending</code> and <code>done</code></dd>
+                    </div>
+                    <div>
+                      <dt>The timeframe chips</dt>
+                      <dd>
+                        <code>1H</code> <code>3H</code> <code>5H</code>
+                        <code>1D</code> <code>1W</code> <code>1M</code>
+                      </dd>
+                    </div>
+                  </dl>
+                </section>
+              </div>
+              <p class="bdg-kicker">
+                Three components, and the badges that got away.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: the ask -->
+      <section
+        class="slide bdg-slide bdg-slide--the-ask"
+        aria-labelledby="bdg-ask-title"
+      >
+        <div class="slide-content bdg-slide__content">
+          <div class="bdg-voice-frame">
+            <header class="bdg-voice-frame__sender reveal">
+              <span class="bdg-phone-message__avatar" aria-hidden="true">SD</span>
+              <p><strong>Senior Designer</strong><small>message</small></p>
+            </header>
+            <div class="bdg-voice-frame__message reveal">
+              <div class="bdg-ask-layout">
+                <div class="bdg-ask-copy">
+                  <h2 id="bdg-ask-title">The ask, precisely</h2>
+                  <p>
+                    One badge component. The differences between the badges you
+                    found become variants of it, not separate components. Then
+                    every badge on the Dashboard becomes an instance of that one
+                    component. When you're done, changing the badge in one place
+                    should change every badge in the product.
+                  </p>
+                  <p class="bdg-kicker">One parent. Instances everywhere.</p>
+                </div>
+                <div
+                  class="bdg-parent-map"
+                  role="img"
+                  aria-label="One badge parent connected to every badge instance"
+                >
+                  <span class="bdg-parent-map__parent">One badge component</span>
+                  <span class="bdg-parent-map__line" aria-hidden="true"></span>
+                  <span class="bdg-parent-map__instance">positive</span>
+                  <span class="bdg-parent-map__instance">negative</span>
+                  <span class="bdg-parent-map__instance">pending</span>
+                  <span class="bdg-parent-map__instance">done</span>
+                  <span class="bdg-parent-map__instance">timeframe</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: constraints -->
+      <section
+        class="slide bdg-slide bdg-slide--constraints"
+        aria-labelledby="bdg-constraints-title"
+      >
+        <div class="slide-content bdg-slide__content">
+          <div class="bdg-voice-frame">
+            <header class="bdg-voice-frame__sender reveal">
+              <span class="bdg-phone-message__avatar" aria-hidden="true">SD</span>
+              <p><strong>Senior Designer</strong><small>message</small></p>
+            </header>
+            <div class="bdg-voice-frame__message reveal">
+              <h2 id="bdg-constraints-title">
+                Before you start — three constraints
+              </h2>
+              <ol class="bdg-constraint-list">
+                <li>
+                  <span>01</span>
+                  <p>
+                    <strong>Use the colours that are already there.</strong>
+                    Pull them off the existing badges. Don't pick anything.
+                  </p>
+                </li>
+                <li>
+                  <span>02</span>
+                  <p>
+                    <strong>Don't spend time on the name.</strong>
+                    Call it whatever. We're fixing names another day and you'll
+                    only have to redo it.
+                  </p>
+                </li>
+                <li>
+                  <span>03</span>
+                  <p>
+                    <strong
+                      >Note every decision where two answers were both
+                      defensible.</strong
+                    >
+                    You'll hit several. One line each is enough.
+                  </p>
+                </li>
+              </ol>
+              <p class="bdg-kicker">Structure now. Everything else later.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: first judgment call -->
+      <section
+        class="slide bdg-slide bdg-slide--first-question"
+        aria-labelledby="bdg-first-question-title"
+      >
+        <div class="slide-content bdg-slide__content">
+          <div class="bdg-voice-frame">
+            <header class="bdg-voice-frame__sender reveal">
+              <span class="bdg-phone-message__avatar" aria-hidden="true">SD</span>
+              <p><strong>Senior Designer</strong><small>message</small></p>
+            </header>
+            <div class="bdg-voice-frame__message reveal">
+              <div class="bdg-question-layout">
+                <div>
+                  <h2 id="bdg-first-question-title">
+                    The first question you'll hit
+                  </h2>
+                  <p class="bdg-question-lead">
+                    Is a percentage badge and a status pill the same component?
+                  </p>
+                </div>
+                <div class="bdg-question-argument">
+                  <p>
+                    They're both a small rounded shape with a coloured fill and
+                    short text in it. They also mean completely different things
+                    — one is a number's direction, the other is a process's
+                    state.
+                  </p>
+                  <p>
+                    Combine them and you have one component with a confusing set
+                    of variants. Keep them apart and you have two components that
+                    will drift apart over the next year.
+                  </p>
+                  <p>
+                    There is no correct answer here. There is only your answer,
+                    and whether you can say why.
+                  </p>
+                </div>
+              </div>
+              <p class="bdg-kicker">
+                Both answers are defensible. Silence isn't.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: the interruption -->
+      <section
+        class="slide bdg-slide bdg-slide--message-two"
+        aria-labelledby="bdg-message-two-title"
+      >
+        <div class="slide-content bdg-slide__content bdg-slide__content--message">
+          <div class="bdg-interruption-cue reveal" aria-hidden="true">
+            <span>mid-task</span><i></i>
+          </div>
+          <article class="bdg-phone-message bdg-phone-message--later reveal">
+            <header class="bdg-phone-message__header">
+              <span class="bdg-phone-message__avatar" aria-hidden="true">SD</span>
+              <span>
+                <strong>Senior Designer</strong>
+                <small>later · new message</small>
+              </span>
+            </header>
+            <div class="bdg-phone-message__bubble">
+              <h2 class="bdg-visually-hidden" id="bdg-message-two-title">
+                The interruption
+              </h2>
+              <p>
+                sorry — one more thing. product just came back on the History
+                table. when a transaction hasn't settled yet there's no status
+                at all and right now the row just shows an empty gap, which
+                looks broken. can you add a "no data" state to the badge? and
+                while you're in there they want a neutral one too, for anything
+                that isn't good news or bad news. thanks!
+              </p>
+            </div>
+          </article>
+          <div class="bdg-interruption-close reveal">
+            <p class="bdg-kicker">The requirement changed. It always does.</p>
+            <p>This is the normal condition of the work, not a trick.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: colour pain -->
+      <section
+        class="slide bdg-slide bdg-slide--colour-pain"
+        aria-labelledby="bdg-colour-pain-title"
+      >
+        <div class="slide-content bdg-slide__content bdg-slide__content--pain">
+          <p class="eyebrow reveal">The interruption · consequence 01</p>
+          <div class="bdg-pain-layout">
+            <div class="bdg-pain-copy reveal">
+              <h2 id="bdg-colour-pain-title">Where it hurts, part one</h2>
+              <p>
+                Go to add the two new states and you'll find there's nothing to
+                add them from. Every existing badge carries its own fill colour
+                and its own text colour, typed in by hand.
+              </p>
+              <p>
+                Green sits on one badge. A different green sits on another.
+                There is no list of badge colours anywhere in this file, because
+                there is no list of colours anywhere in this file.
+              </p>
+              <p>
+                So "add a neutral state" turns into "invent two colour values,
+                from nothing, and hope they look like they belong."
+              </p>
+              <p class="bdg-kicker">
+                You weren't asked to design colour. You're being made to anyway.
+              </p>
+            </div>
+
+            <div class="badge-colour-audit reveal" data-badge-colour-audit>
+              <div
+                class="badge-colour-audit__specimens"
+                aria-label="Eight badge specimens to inspect"
+              >
+                <button
+                  class="badge-colour-audit__specimen"
+                  type="button"
+                  data-badge-name="positive percentage"
+                  data-badge-fill="hardcoded"
+                  data-badge-text="hardcoded"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>positive percentage</span><strong>positive %</strong>
+                </button>
+                <button
+                  class="badge-colour-audit__specimen"
+                  type="button"
+                  data-badge-name="negative percentage"
+                  data-badge-fill="hardcoded"
+                  data-badge-text="hardcoded"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>negative percentage</span><strong>negative %</strong>
+                </button>
+                <button
+                  class="badge-colour-audit__specimen"
+                  type="button"
+                  data-badge-name="plain tagline"
+                  data-badge-fill="hardcoded"
+                  data-badge-text="hardcoded"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>plain tagline</span><strong>tagline</strong>
+                </button>
+                <button
+                  class="badge-colour-audit__specimen"
+                  type="button"
+                  data-badge-name="filled tagline"
+                  data-badge-fill="hardcoded"
+                  data-badge-text="hardcoded"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>filled tagline</span><strong>tagline</strong>
+                </button>
+                <button
+                  class="badge-colour-audit__specimen"
+                  type="button"
+                  data-badge-name="pending pill"
+                  data-badge-fill="hardcoded"
+                  data-badge-text="hardcoded"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>pending pill</span><strong>pending</strong>
+                </button>
+                <button
+                  class="badge-colour-audit__specimen"
+                  type="button"
+                  data-badge-name="done pill"
+                  data-badge-fill="hardcoded"
+                  data-badge-text="hardcoded"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>done pill</span><strong>done</strong>
+                </button>
+                <button
+                  class="badge-colour-audit__specimen badge-colour-audit__specimen--empty"
+                  type="button"
+                  data-badge-name="no data"
+                  data-badge-fill="?"
+                  data-badge-text="?"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>empty slot</span><strong>no data</strong>
+                </button>
+                <button
+                  class="badge-colour-audit__specimen badge-colour-audit__specimen--empty"
+                  type="button"
+                  data-badge-name="neutral"
+                  data-badge-fill="?"
+                  data-badge-text="?"
+                  aria-describedby="badge-colour-readout"
+                >
+                  <span>empty slot</span><strong>neutral</strong>
+                </button>
+              </div>
+              <div
+                class="badge-colour-audit__detail"
+                id="badge-colour-readout"
+                aria-live="polite"
+              >
+                <strong data-badge-audit-name>Focus a badge to inspect it.</strong>
+                <span data-badge-audit-values
+                  >fill: — <i aria-hidden="true">·</i> text: —</span
+                >
+              </div>
+              <p class="badge-colour-audit__count" data-badge-audit-count>
+                0 badges inspected · 0 sharing a source
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: variant multiplication -->
+      <section
+        class="slide bdg-slide bdg-slide--multiplication"
+        aria-labelledby="bdg-multiplication-title"
+      >
+        <div class="slide-content bdg-slide__content bdg-slide__content--pain">
+          <p class="eyebrow reveal">The interruption · consequence 02</p>
+          <div class="bdg-multiplier-layout">
+            <div class="bdg-pain-copy reveal">
+              <h2 id="bdg-multiplication-title">Where it hurts, part two</h2>
+              <p>
+                Now the states are in, two more requests are coming, and you
+                already know they are. The dense table needs a smaller badge
+                than the card headers do. And someone will want a stronger,
+                solid-filled version for emphasis.
+              </p>
+              <p>
+                Neither of those is a new state — they're new axes. States add.
+                Axes multiply.
+              </p>
+              <p class="bdg-kicker">
+                Adding a state costs you one. Adding an axis costs you all of
+                them.
+              </p>
+            </div>
+
+            <div class="variant-multiplier reveal" data-variant-multiplier>
+              <div class="variant-multiplier__axes">
+                <button
+                  class="variant-multiplier__axis is-on"
+                  type="button"
+                  disabled
+                  aria-pressed="true"
+                >
+                  <span><strong>Meaning</strong><small>always on</small></span>
+                  <code>4 values</code>
+                </button>
+                <button
+                  class="variant-multiplier__axis"
+                  type="button"
+                  aria-pressed="false"
+                  data-variant-axis="size"
+                >
+                  <span><strong>Size</strong><small>default / small</small></span>
+                  <code>× 2</code>
+                </button>
+                <button
+                  class="variant-multiplier__axis"
+                  type="button"
+                  aria-pressed="false"
+                  data-variant-axis="emphasis"
+                >
+                  <span
+                    ><strong>Emphasis</strong><small>subtle / solid</small></span
+                  >
+                  <code>× 2</code>
+                </button>
+                <button
+                  class="variant-multiplier__axis variant-multiplier__axis--coming"
+                  type="button"
+                  disabled
+                  aria-pressed="false"
+                >
+                  <span
+                    ><strong>Icon / no icon</strong
+                    ><small>and this one's coming too</small></span
+                  >
+                  <code>× 2</code>
+                </button>
+              </div>
+
+              <div class="variant-multiplier__result" aria-live="polite">
+                <strong data-variant-count>4 variants</strong>
+                <span data-variant-cost
+                  >4 variants · 8 colour values · every one typed by hand</span
+                >
+              </div>
+              <div
+                class="variant-multiplier__grid"
+                data-variant-grid
+                aria-label="Resulting badge variants"
+              ></div>
+              <p class="variant-multiplier__narrow-note">
+                The cells collapse here. The count does not.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: nesting -->
+      <section
+        class="slide bdg-slide bdg-slide--nesting"
+        aria-labelledby="bdg-nesting-title"
+      >
+        <div class="slide-content bdg-slide__content bdg-slide__content--pain">
+          <p class="eyebrow reveal">The interruption · consequence 03</p>
+          <div class="bdg-nesting-layout">
+            <div class="bdg-pain-copy reveal">
+              <h2 id="bdg-nesting-title">The trap underneath</h2>
+              <p>
+                The badges aren't standing on their own. They're sitting inside
+                card components — the history row, the coin card, the market
+                row. Which means a badge is a component inside a component, and
+                some of those cards were built by nesting an instance rather
+                than exposing a property.
+              </p>
+              <p>
+                Change the badge and you'll find out which. Some cards will
+                update. Some will fight you. At least one will have a badge that
+                was pasted in rather than instanced, and that one will keep
+                looking correct while being wrong.
+              </p>
+              <p class="bdg-kicker">
+                Nesting is how a small change becomes an afternoon.
+              </p>
+            </div>
+            <div
+              class="bdg-nesting-diagram reveal"
+              aria-label="Three card components with nested badges that update, fight, or stay falsely correct"
+            >
+              <article>
+                <span>history row</span>
+                <div><i></i><strong>badge instance</strong></div>
+                <small>updates</small>
+              </article>
+              <article>
+                <span>coin card</span>
+                <div><i></i><strong>nested instance</strong></div>
+                <small>fights you</small>
+              </article>
+              <article>
+                <span>market row</span>
+                <div><i></i><strong>pasted badge</strong></div>
+                <small>looks correct · is wrong</small>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 10: two futures -->
+      <section
+        class="slide bdg-slide bdg-slide--two-futures"
+        aria-labelledby="bdg-two-futures-title"
+      >
+        <div class="slide-content bdg-slide__content bdg-slide__content--pain">
+          <p class="eyebrow reveal">The interruption · consequence 04</p>
+          <div class="bdg-page-head bdg-page-head--consequence reveal">
+            <h2 id="bdg-two-futures-title">Two futures for this library</h2>
+            <p>
+              You made a call on S5 about whether a percentage and a status are
+              one component. Here's where each answer leads in three months,
+              when there are five screens instead of one.
+            </p>
+          </div>
+          <div class="bdg-futures-grid reveal">
+            <section>
+              <h3>One component, many variants:</h3>
+              <ul>
+                <li>every badge in the product changes together</li>
+                <li>
+                  the variant list grows past what anyone can hold in their head
+                </li>
+                <li>people start picking variants by trial and error</li>
+                <li>
+                  someone eventually adds a variant that duplicates one that
+                  already exists
+                </li>
+              </ul>
+            </section>
+            <section>
+              <h3>Separate components:</h3>
+              <ul>
+                <li>each one stays simple and readable</li>
+                <li>nobody notices when they drift apart</li>
+                <li>
+                  the percentage badge gets a radius change the status pill
+                  doesn't
+                </li>
+                <li>
+                  in a year they're visibly different and nobody decided that
+                </li>
+              </ul>
+            </section>
+          </div>
+          <p class="bdg-futures-close reveal">
+            Neither column is the right answer. Both are real costs. The job is
+            choosing which one you'd rather pay.
+          </p>
+          <p class="bdg-kicker reveal">
+            Every structural choice is a bet on what changes next.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 11: diagnosis -->
+      <section
+        class="slide bdg-slide bdg-slide--diagnosis"
+        aria-labelledby="bdg-diagnosis-title"
+      >
+        <div class="slide-content bdg-slide__content bdg-slide__content--pain">
+          <p class="eyebrow reveal">The interruption · consequence 05</p>
+          <div class="bdg-diagnosis-layout">
+            <div class="bdg-diagnosis-head reveal">
+              <h2 id="bdg-diagnosis-title">What you were actually fighting</h2>
+              <p>
+                Notice what went wrong. Not one of the problems in the last hour
+                was a badge problem. The badge was fine.
+              </p>
+            </div>
+            <ol class="bdg-diagnosis-list">
+              <li class="reveal">
+                <span>01</span>
+                <p>
+                  What made it expensive was that colour lives inside components
+                  instead of outside them, so a new state meant inventing values
+                  by hand.
+                </p>
+              </li>
+              <li class="reveal">
+                <span>02</span>
+                <p>
+                  That every variant holds its own copy of every value, so the
+                  cost of a new axis is multiplied rather than added.
+                </p>
+              </li>
+              <li class="reveal">
+                <span>03</span>
+                <p>
+                  And that structure was decided once, quickly, and everything
+                  built afterwards inherited it.
+                </p>
+              </li>
+            </ol>
+          </div>
+          <p class="bdg-kicker reveal">
+            The component wasn't the problem. The component was where the
+            problem became visible.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 12: reflection -->
+      <section
+        class="slide bdg-slide bdg-slide--reflect"
+        aria-labelledby="bdg-reflect-title"
+      >
+        <div
+          class="slide-content bdg-slide__content bdg-slide__content--questions"
+        >
+          <p class="eyebrow reveal">Before you close the file</p>
+          <div class="bdg-page-head bdg-page-head--questions reveal">
+            <h2 id="bdg-reflect-title">Reflect — five questions</h2>
+            <p>
+              Answer these for yourself before you close the file. One or two
+              lines each. No right answers, and don't look anything up.
+            </p>
+          </div>
+          <ol class="bdg-reflection-list">
+            <li class="reveal">
+              <span>01</span>
+              <p>
+                How many variants does your badge have right now, and how many
+                of them will anyone ever actually use?
+              </p>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <p>
+                Where did the colour for your "neutral" state come from? Be
+                honest about it.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <p>
+                You made a call on percentage vs status. What would have to be
+                true about BlueTrade's next year for the other answer to have
+                been better?
+              </p>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <p>
+                Which of the values inside your badge do you expect to change at
+                some point, and which will never change?
+              </p>
+            </li>
+            <li class="reveal">
+              <span>05</span>
+              <p>
+                If someone else joined next week and had to add a "warning"
+                state, how long would it take them, and how would they know what
+                colour to use?
+              </p>
+            </li>
+          </ol>
+          <p class="bdg-kicker reveal">Question 5 is the one that matters.</p>
+        </div>
+      </section>
+
+      <!-- Slide 13: deliverables -->
+      <section
+        class="slide bdg-slide bdg-slide--deliverables"
+        aria-labelledby="bdg-deliverables-title"
+      >
+        <div
+          class="slide-content bdg-slide__content bdg-slide__content--questions"
+        >
+          <p class="eyebrow reveal">The handoff</p>
+          <div class="bdg-page-head bdg-page-head--questions reveal">
+            <h2 id="bdg-deliverables-title">What I need back</h2>
+            <p>
+              One badge component with your variants, and every badge on the
+              Dashboard pointing at it. Your deviation log rows for anything
+              you invented — especially colour. And your five reflection
+              answers, rough is fine.
+            </p>
+          </div>
+          <div class="bdg-deviation-table-wrap reveal">
+            <table class="bdg-deviation-table">
+              <thead>
+                <tr>
+                  <th scope="col">Element</th>
+                  <th scope="col">What existed</th>
+                  <th scope="col">Action</th>
+                  <th scope="col">Why</th>
+                  <th scope="col">Values invented</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>badge — no data state</td>
+                  <td>nothing</td>
+                  <td>new component</td>
+                  <td>
+                    product needed an unsettled state; no existing variant
+                    covered it
+                  </td>
+                  <td>fill and text colour, both guessed by eye</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="bdg-kicker reveal">
+            Especially the colour rows. Those matter more than you think right
+            now.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 14: forward -->
+      <section
+        class="slide bdg-slide bdg-slide--forward"
+        aria-labelledby="bdg-forward-title"
+      >
+        <div
+          class="slide-content bdg-slide__content bdg-slide__content--questions"
+        >
+          <p class="eyebrow reveal">Before Markets</p>
+          <div class="bdg-forward-layout">
+            <div class="bdg-forward-heading reveal">
+              <h2 id="bdg-forward-title">One line before you start Markets</h2>
+              <p class="bdg-kicker">Keep the log honest. It's the whole point.</p>
+            </div>
+            <div class="bdg-forward-copy reveal">
+              <p>
+                You are about to build a screen using the library you just spent
+                an hour fighting. Everything that made the badge expensive is
+                still true, and it's true of every other component too.
+              </p>
+              <p>
+                Keep the log open. Every time you have to invent a value, write
+                it down. By the end of the day the log will be long enough to be
+                an argument, and next session we're going to use it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

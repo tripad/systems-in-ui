@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sprint ticket DS-01: audit and componentise the inherited BlueTrade file."
+    />
+    <title>Audit and Componentise — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./brief-audit.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page aud-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Audit and Componentise"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: the ticket -->
+      <section
+        class="slide aud-slide aud-slide--ticket"
+        aria-labelledby="aud-ticket-title"
+      >
+        <div class="slide-content aud-slide__content aud-slide__content--ticket">
+          <article class="aud-ticket reveal" aria-label="Sprint ticket DS-01">
+            <header class="aud-ticket__header">
+              <p class="eyebrow">SPRINT TICKET · DS-01</p>
+              <span aria-hidden="true">01 / 09</span>
+            </header>
+            <div class="aud-ticket__body">
+              <h1 id="aud-ticket-title">Audit and componentise the file</h1>
+              <p class="aud-lead">
+                Before anyone builds a new screen, someone has to find out what
+                we actually have. That's this ticket. Go through the components
+                page and the Dashboard, work out what's a real component and
+                what's a rectangle wearing a costume, and fix what you find.
+                You'll finish this knowing the file better than I do.
+              </p>
+            </div>
+            <p class="aud-kicker">
+              Assigned to: you. Everything else this sprint depends on it.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 2: why this comes first -->
+      <section
+        class="slide aud-slide aud-slide--why"
+        aria-labelledby="aud-why-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content aud-slide__content">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <div class="aud-why-layout">
+            <h2 class="reveal" id="aud-why-title">
+              Why this is the first ticket
+            </h2>
+            <p class="aud-why-copy reveal">
+              You could start building Markets right now. You'd get about
+              twenty minutes in before you hit something that's almost right
+              and have to decide whether to fix it, work around it, or rebuild
+              it — and you'd make that decision badly, because you wouldn't
+              know yet whether the thing you're looking at is used in six other
+              places. An audit is not admin. It's the cheapest hour you'll spend
+              this sprint.
+            </p>
+          </div>
+          <p class="aud-kicker reveal">
+            You cannot extend a library you haven't read.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: scope -->
+      <section
+        class="slide aud-slide aud-slide--scope"
+        aria-labelledby="aud-scope-title"
+      >
+        <div class="slide-content aud-slide__content aud-slide__content--scope">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <div class="aud-page-head reveal">
+            <h2 id="aud-scope-title">Scope — where to look</h2>
+            <p>
+              Two places only: the components page, and the Dashboard screen in
+              Light. That's the whole surface area. Don't open Dark, don't start
+              on new screens, don't restyle anything you find. You are taking
+              inventory and tightening what's loose, not redesigning.
+            </p>
+          </div>
+          <div class="aud-scope-grid reveal">
+            <section class="aud-scope-list aud-scope-list--in">
+              <h3>In</h3>
+              <p>
+                components page · Dashboard (Light) · component structure ·
+                component naming · finding copy-pasted elements that should be
+                components
+              </p>
+            </section>
+            <section class="aud-scope-list aud-scope-list--out">
+              <h3>Not in</h3>
+              <p>
+                Dark mode · new screens · colour changes · spacing changes ·
+                type changes · the tag / badge components
+              </p>
+            </section>
+          </div>
+          <p class="aud-kicker reveal">Two pages. Structure only.</p>
+        </div>
+      </section>
+
+      <!-- Slide 4: one protected boundary -->
+      <section
+        class="slide aud-slide aud-slide--out-of-scope-tags"
+        aria-labelledby="aud-tags-title"
+      >
+        <div class="slide-content aud-slide__content aud-slide__content--tags">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <article class="aud-boundary reveal">
+            <div class="aud-boundary__title">
+              <span aria-hidden="true">NOT TODAY</span>
+              <h2 id="aud-tags-title">Leave the tags alone</h2>
+            </div>
+            <p>
+              You'll notice the tag components are a mess — three of them,
+              overlapping, one looks like a duplicate of a variant that already
+              exists inside another. You're right, and I know. There's a
+              separate ticket coming for those, so don't touch them today. If
+              you fix them now you'll fix them the fast way, and they need the
+              slow way.
+            </p>
+            <p class="aud-kicker">Noted, ticketed, not today.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 5: four verdicts -->
+      <section
+        class="slide aud-slide aud-slide--verdicts"
+        aria-labelledby="aud-verdicts-title"
+      >
+        <div class="slide-content aud-slide__content aud-slide__content--verdicts">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <div class="aud-verdicts-head reveal">
+            <h2 id="aud-verdicts-title">
+              Four verdicts — pick one per element
+            </h2>
+            <p>
+              For every element you look at, one of these four is true. Say
+              which.
+            </p>
+          </div>
+          <ol class="aud-verdict-list">
+            <li class="reveal">
+              <span>01</span>
+              <div>
+                <h3>Already a component</h3>
+                <p>
+                  leave it. Note whether it's actually used, or a component
+                  nobody instances.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <div>
+                <h3>Should be a component, isn't</h3>
+                <p>it repeats, or it's going to. Make it one.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <div>
+                <h3>Duplicate of something that already exists</h3>
+                <p>
+                  two components doing one job. Decide which survives.
+                </p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <div>
+                <h3>Named badly</h3>
+                <p>
+                  it exists and it works, but the name lies, truncates, or
+                  disagrees with its siblings. Rename it.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p class="aud-kicker reveal">
+            The verdict is the skill. The fix is the easy part.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: starting set -->
+      <section
+        class="slide aud-slide aud-slide--starting-set"
+        aria-labelledby="aud-starting-set-title"
+      >
+        <div
+          class="slide-content aud-slide__content aud-slide__content--starting-set"
+        >
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <div class="aud-starting-head reveal">
+            <h2 id="aud-starting-set-title">Five to get you started</h2>
+            <p>
+              To save you the cold start, here are five I already know about.
+              Work these first, then keep going on your own — there's more than
+              five.
+            </p>
+          </div>
+          <ol class="aud-starting-list">
+            <li class="reveal">
+              <span>01</span>
+              <p>
+                <code>Card/ List - Horizontal</code>,
+                <code>Card/Lis-History</code>,
+                <code>Card/ List - History Option</code> — three components,
+                three names, and they're all a row with a label and a value in
+                it. Are these three things or one thing?
+              </p>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <p>
+                <code>Card/List-Main</code> and
+                <code>Card/ List - Option</code> — one of these appears to
+                contain the other. Work out which way round the dependency
+                runs.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <p>
+                <code>Frame 5</code> — never named. Find out what it is before
+                you decide what to do with it.
+              </p>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <p>
+                <code>Button/Main</code> and
+                <code>Button/Main (Opti…</code> — a component and a component
+                whose name got cut off. Two buttons, or one button with
+                something extra?
+              </p>
+            </li>
+            <li class="reveal">
+              <span>05</span>
+              <p>
+                The sidebar navigation items on the Dashboard — check whether
+                the active item and the inactive items are the same thing in two
+                states, or different things that look similar.
+              </p>
+            </li>
+          </ol>
+          <p class="aud-kicker reveal">
+            Five from me. The rest are yours to find.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 7: repair as you go -->
+      <section
+        class="slide aud-slide aud-slide--repair"
+        aria-labelledby="aud-repair-title"
+      >
+        <div class="slide-content aud-slide__content">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <div class="aud-repair-layout">
+            <div class="aud-repair-title reveal">
+              <h2 id="aud-repair-title">Fix it as you find it</h2>
+              <p class="aud-kicker">Diagnosis and repair in the same pass.</p>
+            </div>
+            <div class="aud-repair-copy reveal">
+              <p>
+                Don't hand me a list of problems. Hand me a better file.
+              </p>
+              <p>
+                When you find something that should be a component, make it one.
+              </p>
+              <p>
+                When you find a duplicate, collapse it and point the instances
+                at the survivor.
+              </p>
+              <p>When a name lies, rename it.</p>
+              <p>
+                The point isn't the audit document — it's that the file is in a
+                state where four new screens can be built on top of it.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: deliverables -->
+      <section
+        class="slide aud-slide aud-slide--deliverables"
+        aria-labelledby="aud-deliverables-title"
+      >
+        <div
+          class="slide-content aud-slide__content aud-slide__content--deliverables"
+        >
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <div class="aud-page-head reveal">
+            <h2 id="aud-deliverables-title">What I need back</h2>
+            <p>
+              Your own copy of the file, repaired. Plus a short changelog — one
+              line per thing you changed, in whatever form is fastest for you.
+              Not a formal document. I just need to be able to see what moved.
+            </p>
+          </div>
+          <div
+            class="aud-changelog reveal"
+            role="table"
+            aria-label="Example changelog"
+          >
+            <div class="aud-changelog__header" role="row">
+              <span role="columnheader">Element</span>
+              <span role="columnheader">Change</span>
+              <span role="columnheader">Why</span>
+            </div>
+            <div class="aud-changelog__row" role="row">
+              <code role="cell">Card/Lis-History</code>
+              <span role="cell">renamed</span>
+              <span role="cell">typo, and it didn't match its siblings</span>
+            </div>
+            <div class="aud-changelog__row" role="row">
+              <span role="cell">Sidebar nav item</span>
+              <span role="cell">made a component with an active state</span>
+              <span role="cell">was three copy-pasted rows</span>
+            </div>
+          </div>
+          <p class="aud-kicker reveal">
+            A better file, and a note saying what you did to it.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 9: ambiguity -->
+      <section
+        class="slide aud-slide aud-slide--warning"
+        aria-labelledby="aud-warning-title"
+      >
+        <div class="slide-content aud-slide__content aud-slide__content--warning">
+          <p class="eyebrow reveal">SPRINT TICKET · DS-01</p>
+          <div class="aud-warning-layout reveal">
+            <h2 id="aud-warning-title">One thing that will happen</h2>
+            <blockquote>
+              At some point you'll find something where the right answer
+              genuinely isn't obvious — two components that are 80% the same,
+              where combining them would need a variant and keeping them apart
+              means maintaining both. You'll want me to tell you which. I can't,
+              because it depends on where the product is going, and I don't know
+              either. Make the call, and write down one line about why. That
+              line is worth more than the decision.
+            </blockquote>
+          </div>
+          <p class="aud-kicker reveal">
+            Ambiguity isn't a gap in the brief. It's the job.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 10: reference material -->
+      <section
+        class="slide aud-slide aud-slide--reference"
+        aria-labelledby="aud-reference-title"
+      >
+        <div
+          class="slide-content aud-slide__content aud-slide__content--reference"
+        >
+          <h2 class="reveal" id="aud-reference-title">Reference Material</h2>
+          <iframe
+            class="aud-reference-player reveal"
+            src="https://www.youtube.com/embed/7dJBDU8HBeQ"
+            title="Reference Material"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
