@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Measure the spacing already in BlueTrade, rebuild on an 8pt scale, then move that scale into Figma variables."
+    />
+    <title>Spacing Variables — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./variables-spacing.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page vsp-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Spacing Variables"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: title and framing -->
+      <section
+        class="slide vsp-slide vsp-slide--title"
+        aria-labelledby="vsp-title"
+      >
+        <span class="vsp-title-scale decorative" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <div class="slide-content vsp-slide__content">
+          <p class="eyebrow reveal">BlueTrade · System foundations</p>
+          <h1 class="reveal" id="vsp-title">Spacing, then variables</h1>
+          <p class="vsp-slide__subtitle reveal">
+            Start with the decision. Then build the mechanism that holds it.
+          </p>
+          <p class="vsp-slide__hook reveal">
+            Spacing goes first not because it matters most, but because nobody
+            argues about it. The values are unarguable, so all the attention
+            goes to how the mechanism works.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: discover the file's actual spacing values -->
+      <section
+        class="slide vsp-slide vsp-slide--discover"
+        aria-labelledby="vsp-discover-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--discover"
+        >
+          <header class="vsp-page-head reveal">
+            <p class="eyebrow">Discovery task · Your file is the evidence</p>
+            <h2 id="vsp-discover-title">Measure what is actually there</h2>
+            <p>
+              Inspect the Dashboard and components page. Log every distinct
+              spacing value you find. This deck does not know what you will
+              find, and it will not supply the answer.
+            </p>
+          </header>
+
+          <ol class="vsp-measure-method reveal" aria-label="How to measure spacing in Figma">
+            <li>
+              <span>01</span>
+              <div>
+                <strong>Select a layer</strong>
+                <p>Start with an auto layout frame, component, or repeated region.</p>
+              </div>
+              <div class="vsp-measure-method__visual vsp-measure-method__visual--select" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Read the fields</strong>
+                <p>Record padding and gap from the right sidebar when they exist.</p>
+              </div>
+              <div class="vsp-measure-method__visual vsp-measure-method__visual--fields" aria-hidden="true">
+                <i>Padding</i><b></b><i>Gap</i><b></b>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Measure between layers</strong>
+                <p>Hold <code>Option</code> while hovering another layer to read distance.</p>
+              </div>
+              <div class="vsp-measure-method__visual vsp-measure-method__visual--distance" aria-hidden="true">
+                <i></i><b>?</b><i></i>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <strong>Log the distinct value</strong>
+                <p>Count repeats. Keep one-off values visible instead of cleaning them yet.</p>
+              </div>
+              <div class="vsp-measure-method__visual vsp-measure-method__visual--log" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+            </li>
+          </ol>
+
+          <p class="vsp-kicker reveal">
+            Measure first. A scale built from assumptions only hides the drift.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: the shape of a typical spacing inventory -->
+      <section
+        class="slide vsp-slide vsp-slide--inventory"
+        aria-labelledby="vsp-inventory-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--inventory"
+        >
+          <header class="vsp-page-head reveal">
+            <p class="eyebrow">What discovery usually surfaces</p>
+            <h2 id="vsp-inventory-title">A list that looks related — until you compare it</h2>
+            <p class="vsp-example-note">
+              Example only: made-up spacing values, not the answer for your file.
+            </p>
+          </header>
+
+          <div class="vsp-inventory reveal" aria-label="Illustrative spacing inventory">
+            <section class="vsp-inventory__group">
+              <header>
+                <span>01</span>
+                <h3>Close, not equal</h3>
+              </header>
+              <div class="vsp-value-row" aria-label="Illustrative values 14 pixels, 15 pixels, and 16 pixels">
+                <code>14px</code><code>15px</code><code>16px</code>
+              </div>
+              <p>They may look like one decision. The file stores three.</p>
+            </section>
+            <section class="vsp-inventory__group">
+              <header>
+                <span>02</span>
+                <h3>Seen once</h3>
+              </header>
+              <div class="vsp-value-row" aria-label="Illustrative value 22 pixels">
+                <code>22px</code>
+              </div>
+              <p>A one-off may be an exception, an accident, or unfinished work.</p>
+            </section>
+            <section class="vsp-inventory__group">
+              <header>
+                <span>03</span>
+                <h3>No relationship</h3>
+              </header>
+              <div class="vsp-value-row" aria-label="Illustrative values 11 pixels, 18 pixels, and 27 pixels">
+                <code>11px</code><code>18px</code><code>27px</code>
+              </div>
+              <p>The numbers do not reveal a common base or visible progression.</p>
+            </section>
+          </div>
+
+          <blockquote class="vsp-inventory-close reveal">
+            Do not tidy the list while discovering it. The mess is the evidence
+            that tells you what the system has to repair.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Slide 4: why an 8pt scale -->
+      <section
+        class="slide vsp-slide vsp-slide--scale"
+        aria-labelledby="vsp-scale-title"
+      >
+        <div class="slide-content vsp-slide__content vsp-slide__content--scale">
+          <article class="vsp-scale-story">
+            <header class="vsp-scale-story__header reveal">
+              <p class="eyebrow">From inventory to rule</p>
+              <h2 id="vsp-scale-title">A scale makes the next decision in advance</h2>
+              <p>
+                Set a base unit of <code>8</code>. Build spacing from multiples
+                of that unit. The scale becomes the short list of values the
+                system permits.
+              </p>
+            </header>
+
+            <div class="vsp-scale-diagram reveal" aria-label="An 8 point base unit growing through a spacing scale">
+              <div class="vsp-scale-diagram__base">
+                <span><code>8</code></span>
+                <strong>base unit</strong>
+              </div>
+              <div class="vsp-scale-diagram__steps" aria-hidden="true">
+                <span style="--vsp-step: 1"></span>
+                <span style="--vsp-step: 2"></span>
+                <span style="--vsp-step: 3"></span>
+                <span style="--vsp-step: 4"></span>
+                <span style="--vsp-step: 5"></span>
+              </div>
+            </div>
+
+            <dl class="vsp-scale-benefits reveal">
+              <div>
+                <dt>Decisions already made</dt>
+                <dd>Choose from the scale instead of inventing a value per layer.</dd>
+              </div>
+              <div>
+                <dt>Fewer arguments</dt>
+                <dd>The conversation moves from preference to a shared rule.</dd>
+              </div>
+              <div>
+                <dt>Visible rhythm</dt>
+                <dd>Repeated intervals make separate screens feel related.</dd>
+              </div>
+            </dl>
+
+            <p class="vsp-scale-why reveal">
+              <strong>Why <code>8</code>?</strong>
+              It divides evenly, works cleanly across common device widths, and
+              leaves a half-step available when the full unit is too coarse.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 5: rebuild on the scale -->
+      <section
+        class="slide vsp-slide vsp-slide--rebuild"
+        aria-labelledby="vsp-rebuild-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--rebuild"
+        >
+          <header class="vsp-page-head reveal">
+            <p class="eyebrow">Work in the inherited file</p>
+            <h2 id="vsp-rebuild-title">Deconstruct. Rebuild. Stop when time is called.</h2>
+            <p>
+              Rebuild as much as you can on the 8pt scale inside the time limit
+              the facilitator sets. The scope is deliberately open:
+              <strong>whatever you finish</strong> is the work.
+            </p>
+          </header>
+
+          <div class="vsp-rebuild-board reveal">
+            <ol class="vsp-rebuild-steps" aria-label="Rebuild sequence">
+              <li>
+                <span>01</span>
+                <div>
+                  <strong>Choose a region</strong>
+                  <p>Take the next useful piece of Dashboard or the components page.</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <strong>Deconstruct it</strong>
+                  <p>Separate parent padding, child gaps, and deliberate exceptions.</p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <strong>Rebuild on the scale</strong>
+                  <p>Replace drift with allowed values; record every deviation you keep.</p>
+                </div>
+              </li>
+            </ol>
+
+            <aside class="vsp-rebuild-note">
+              <p class="eyebrow">Permission has changed</p>
+              <p>
+                You arrived as a new hire. You have now audited, repaired, and
+                built in this file. Permission to change a system is earned by
+                understanding it first.
+              </p>
+              <strong>This is a promotion, not a free hand.</strong>
+            </aside>
+          </div>
+
+          <p class="vsp-stop-note reveal">
+            Stopping mid-way is expected and fine. Leave unfinished work visible;
+            the checkpoint needs an honest boundary.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: post-task checkpoint using the stock collapsible contract -->
+      <section
+        class="slide vsp-slide vsp-slide--rebuild-check"
+        aria-labelledby="vsp-rebuild-check-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--rebuild-check"
+        >
+          <header class="vsp-page-head vsp-page-head--compact reveal">
+            <p class="eyebrow">Checkpoint · Reveal after the task</p>
+            <h2 id="vsp-rebuild-check-title">Interrogate the rebuild, not the person</h2>
+            <p>Finish the timed rebuild first. Then open each question.</p>
+          </header>
+
+          <div class="vsp-checkpoint reveal">
+            <div class="vsp-checkpoint__item" data-collapse>
+              <button type="button" data-collapse-toggle>
+                <span>Scale check</span>
+                <strong>Does every gap and pad sit on the scale?</strong>
+              </button>
+              <div data-collapse-content hidden>
+                <span>Look for</span>
+                <p>
+                  Parent padding, gaps between children, nested auto layout,
+                  and repeated regions that still carry a raw value.
+                </p>
+              </div>
+            </div>
+            <div class="vsp-checkpoint__item" data-collapse>
+              <button type="button" data-collapse-toggle>
+                <span>Exception check</span>
+                <strong>Did anything have to break the scale — and why?</strong>
+              </button>
+              <div data-collapse-content hidden>
+                <span>Record</span>
+                <p>
+                  Keep the exception only when you can name the visual or
+                  functional reason. Add it to the deviation log.
+                </p>
+              </div>
+            </div>
+            <div class="vsp-checkpoint__item" data-collapse>
+              <button type="button" data-collapse-toggle>
+                <span>Optical check</span>
+                <strong>What did you nudge even though the maths said otherwise?</strong>
+              </button>
+              <div data-collapse-content hidden>
+                <span>Explain</span>
+                <p>
+                  Describe what looked wrong, what you adjusted, and why the
+                  perceived alignment mattered more than equal numbers.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p class="vsp-kicker reveal">
+            A deviation with a reason is evidence. A deviation without one is drift.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 7: the deliberate by-hand moment -->
+      <section
+        class="slide vsp-slide vsp-slide--by-hand"
+        aria-labelledby="vsp-by-hand-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--by-hand"
+        >
+          <header class="vsp-by-hand-head reveal">
+            <p class="eyebrow">The by-hand moment</p>
+            <h2 id="vsp-by-hand-title">
+              Change one spacing value everywhere. Manually.
+            </h2>
+            <p>
+              Across whatever you just rebuilt, find every place that uses one
+              chosen spacing value and change each occurrence by hand.
+            </p>
+          </header>
+
+          <div class="vsp-by-hand-work reveal" aria-label="The same spacing change repeated manually across rebuilt layers">
+            <div class="vsp-by-hand-work__instances">
+              <span>Dashboard card <i>edit</i></span>
+              <span>Toolbar group <i>edit</i></span>
+              <span>Tag row <i>edit</i></span>
+              <span>Empty state <i>edit</i></span>
+            </div>
+            <div class="vsp-by-hand-work__question">
+              <span>Next week</span>
+              <strong>What happens when the answer changes again?</strong>
+            </div>
+          </div>
+
+          <div class="vsp-two-problems reveal" aria-label="Two different spacing system problems">
+            <section>
+              <span>Problem 01 · solved</span>
+              <h3>Which values are allowed?</h3>
+              <p>The scale answers this.</p>
+            </section>
+            <section>
+              <span>Problem 02 · still open</span>
+              <h3>Where do those values change?</h3>
+              <p>Your manual edits just exposed this.</p>
+            </section>
+          </div>
+
+          <blockquote class="vsp-by-hand-close reveal">
+            A scale tells you which values are allowed. It does not give you one
+            place to change them. Those are two different problems — and you
+            have only solved the first.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Slide 8: solve the second problem with Figma variables -->
+      <section
+        class="slide vsp-slide vsp-slide--variables"
+        aria-labelledby="vsp-variables-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--variables"
+        >
+          <header class="vsp-page-head reveal">
+            <p class="eyebrow">The second problem, solved</p>
+            <h2 id="vsp-variables-title">Define once. Bind everywhere. Change once.</h2>
+          </header>
+
+          <div class="vsp-variable-flow reveal" aria-label="Spacing collection flowing to bound padding and gap properties">
+            <section class="vsp-variable-flow__collection">
+              <span>01</span>
+              <strong>Create a spacing collection</strong>
+              <p>One place for the scale that already governs the rebuild.</p>
+            </section>
+            <span class="vsp-variable-flow__arrow" aria-hidden="true">→</span>
+            <section class="vsp-variable-flow__collection">
+              <span>02</span>
+              <strong>Define the scale as variables</strong>
+              <p>Store each allowed value once, using names chosen from your file.</p>
+            </section>
+            <span class="vsp-variable-flow__arrow" aria-hidden="true">→</span>
+            <section class="vsp-variable-flow__collection">
+              <span>03</span>
+              <strong>Apply to padding and gap</strong>
+              <p>Replace raw numbers with bindings, then make the same change again — once.</p>
+            </section>
+          </div>
+
+          <dl class="vsp-vocabulary reveal">
+            <div>
+              <dt>Token</dt>
+              <dd>The concept: a named decision, held in one place.</dd>
+            </div>
+            <div>
+              <dt>Variable</dt>
+              <dd>Figma's implementation of that concept.</dd>
+            </div>
+          </dl>
+
+          <p class="vsp-variable-close reveal">
+            They are not synonyms. The scale is the decision. The variables are
+            the mechanism that lets the file reuse and update it.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 9: variables panel reference register -->
+      <section
+        class="slide vsp-slide vsp-slide--panel-register"
+        aria-labelledby="vsp-panel-register-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--panel-register"
+        >
+          <header class="vsp-page-head vsp-page-head--compact reveal">
+            <p class="eyebrow">Variables panel · Reference register</p>
+            <h2 id="vsp-panel-register-title">Where each action lives — and what proves it worked</h2>
+          </header>
+
+          <dl class="vsp-panel-register reveal">
+            <div>
+              <dt><span>01</span>Open the workspace</dt>
+              <dd><strong>Canvas deselected · Right sidebar · Local variables · Open variables</strong></dd>
+              <dd>The variables view shows collections, groups, variables, and values.</dd>
+            </div>
+            <div>
+              <dt><span>02</span>Create a collection</dt>
+              <dd><strong>Variables sidebar · More options · Create collection</strong></dd>
+              <dd>Use one collection for the spacing scale.</dd>
+            </div>
+            <div>
+              <dt><span>03</span>Add and group</dt>
+              <dd><strong>Collection · + Create variable · select rows · New group with selection</strong></dd>
+              <dd>Add number variables; group them only when the grouping helps retrieval.</dd>
+            </div>
+            <div>
+              <dt><span>04</span>Bind padding and gap</dt>
+              <dd><strong>Select auto layout · property field · Apply variable</strong></dd>
+              <dd>Click the variable control, or enter <code>=</code>, then choose from the library picker.</dd>
+            </div>
+            <div>
+              <dt><span>05</span>See the binding</dt>
+              <dd><strong>Selected layer · Auto layout · padding or gap field</strong></dd>
+              <dd>A bound property resolves through a named variable, not only a raw number.</dd>
+            </div>
+            <div>
+              <dt><span>06</span>Spot what is hardcoded</dt>
+              <dd><strong>Inspect the same fields across the rebuilt region</strong></dd>
+              <dd>A field that still holds only a raw value has not been moved into the mechanism.</dd>
+            </div>
+          </dl>
+
+          <p class="vsp-panel-note reveal">
+            Panel labels can move during Figma interface rollouts. The evidence
+            does not: a bound property points to a variable; a hardcoded one does not.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 10: final checkpoint and honest state of the file -->
+      <section
+        class="slide vsp-slide vsp-slide--checkpoint"
+        aria-labelledby="vsp-checkpoint-title"
+      >
+        <div
+          class="slide-content vsp-slide__content vsp-slide__content--checkpoint"
+        >
+          <header class="vsp-page-head reveal">
+            <p class="eyebrow">Checkpoint · Leave the file honest</p>
+            <h2 id="vsp-checkpoint-title">What should exist now</h2>
+          </header>
+
+          <div class="vsp-final-state reveal">
+            <section class="vsp-final-state__column">
+              <header>
+                <span>In the file</span>
+                <h3>Built and connected</h3>
+              </header>
+              <ul>
+                <li>A measured inventory of the spacing values you found.</li>
+                <li>An 8pt scale used across the region you rebuilt.</li>
+                <li>A spacing collection containing the scale as variables.</li>
+                <li>Padding and gap bindings across the work you completed.</li>
+              </ul>
+            </section>
+            <section class="vsp-final-state__column">
+              <header>
+                <span>Still visible</span>
+                <h3>Hardcoded and unfinished</h3>
+              </header>
+              <ul>
+                <li>Anything outside the open-scope rebuild may still be hardcoded.</li>
+                <li>Anything you did not reach remains future work, not failure.</li>
+                <li>Any exception you kept needs a reason in the deviation log.</li>
+                <li>The log must still include: Element / What existed / Action / Why / Values invented.</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="vsp-deliverable reveal">
+            <span>Carry forward</span>
+            <p>
+              Update the deviation log now. Later, switching to dark mode will
+              add a second list: every element that failed to change.
+            </p>
+          </div>
+
+          <p class="vsp-kicker reveal">
+            Open scope means the file is partly migrated. Name that boundary; do not disguise it.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

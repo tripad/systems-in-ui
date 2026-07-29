@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Discover BlueTrade's colour decisions, organise them as primitives and semantics, then implement them as Figma variables."
+    />
+    <title>Colour Variables — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./variables-colour.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+    <script src="./variables-colour.js" defer></script>
+  </head>
+  <body class="deck-page vcl-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Colour Variables"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: title and permission -->
+      <section
+        class="slide vcl-slide vcl-slide--permission"
+        aria-labelledby="vcl-permission-title"
+      >
+        <span class="vcl-spectrum decorative" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <div class="slide-content vcl-slide__content">
+          <p class="eyebrow reveal">BlueTrade · system decisions</p>
+          <h1 class="reveal" id="vcl-permission-title">Colour Variables</h1>
+          <p class="vcl-slide__subtitle reveal">
+            From colours you inherited to decisions you can change deliberately.
+          </p>
+          <div class="vcl-opening reveal">
+            <p>
+              Last session, the file gave you no colour for the new
+              <strong>no data</strong> and <strong>neutral</strong> states. You
+              invented values, and recorded every one in the deviation log
+              under <code>Values invented</code>.
+            </p>
+            <p>
+              You arrived as a new hire and have now audited, repaired and built
+              in the file. Permission to change a system is earned by
+              understanding it first. This is a promotion, not a free hand.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: colour discovery -->
+      <section
+        class="slide vcl-slide vcl-slide--discovery"
+        aria-labelledby="vcl-discovery-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <header class="vcl-page-head reveal">
+            <div>
+              <p class="eyebrow">Discovery task</p>
+              <h2 id="vcl-discovery-title">Collect before you classify</h2>
+            </div>
+            <p>
+              Work with the file exactly as it currently stands. The spacing
+              rebuild may be complete, partial, or untouched; none of that
+              changes this colour task.
+            </p>
+          </header>
+
+          <div class="vcl-discovery-layout reveal">
+            <section class="vcl-scope">
+              <h3>Search both places</h3>
+              <p><strong>Dashboard</strong> in Light and Dark</p>
+              <p><strong>Components page</strong>, including every tag state</p>
+              <p class="vcl-kicker">
+                The deck does not know what colours you will find.
+              </p>
+            </section>
+
+            <ol class="vcl-method" aria-label="Colour discovery method">
+              <li>
+                <span>01</span>
+                <div>
+                  <strong>Sample</strong>
+                  <p>Use the eyedropper to identify a colour in context.</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <strong>Scan</strong>
+                  <p>Use Selection colours to expose repeated values.</p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <strong>Inspect</strong>
+                  <p>Check fills and strokes, including text and dividers.</p>
+                </div>
+              </li>
+              <li>
+                <span>04</span>
+                <div>
+                  <strong>Record</strong>
+                  <p>Capture the value, where it appears, and what it does.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: what discovery surfaces -->
+      <section
+        class="slide vcl-slide vcl-slide--duplicates"
+        aria-labelledby="vcl-duplicates-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <header class="vcl-page-head reveal">
+            <div>
+              <p class="eyebrow">Read the inventory</p>
+              <h2 id="vcl-duplicates-title">The list starts arguing with itself</h2>
+            </div>
+            <p>
+              Do not clean yet. First name the kinds of inconsistency the
+              inventory exposes.
+            </p>
+          </header>
+
+          <aside class="vcl-example-note reveal">
+            Illustrative only — these values are made up. Your evidence comes
+            from your file.
+          </aside>
+
+          <div class="vcl-duplicate-grid reveal">
+            <article>
+              <span class="vcl-swatch-pair" aria-hidden="true">
+                <i></i><i></i>
+              </span>
+              <h3>Near-duplicates</h3>
+              <p><code>#24666A</code> beside <code>#27696D</code></p>
+              <small>Different enough to drift; too close to explain.</small>
+            </article>
+            <article>
+              <span class="vcl-swatch-single" aria-hidden="true"><i></i></span>
+              <h3>One-off values</h3>
+              <p><code>#D9C9A5</code> appears once</p>
+              <small>A deliberate exception, or a decision nobody reused?</small>
+            </article>
+            <article>
+              <span class="vcl-intent-stack" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+              <h3>One intent, many hexes</h3>
+              <p>Three different values all mean “muted text”</p>
+              <small>The purpose is shared. The implementation is not.</small>
+            </article>
+          </div>
+
+          <p class="vcl-kicker reveal">
+            A colour inventory is not a palette. It is evidence about decisions.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 4: primitives -->
+      <section
+        class="slide vcl-slide vcl-slide--primitives"
+        aria-labelledby="vcl-primitives-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <div class="vcl-layer-layout">
+            <div class="vcl-layer-copy reveal">
+              <p class="eyebrow">Layer 1 · primitives</p>
+              <h2 id="vcl-primitives-title">Name colour by what it is</h2>
+              <p class="vcl-lead">
+                A primitive is the raw palette: colours organised by appearance,
+                usually by hue and step.
+              </p>
+              <dl class="vcl-definition">
+                <div>
+                  <dt>Hue</dt>
+                  <dd>the colour family</dd>
+                </div>
+                <div>
+                  <dt>Step</dt>
+                  <dd>a position inside that family</dd>
+                </div>
+              </dl>
+              <p class="vcl-kicker">
+                Useful inventory. Incomplete instruction.
+              </p>
+            </div>
+
+            <div class="vcl-palette reveal">
+              <p class="vcl-example-note">
+                Illustrative only — names and values are not the answer.
+              </p>
+              <div class="vcl-palette__row">
+                <code>teal/100</code>
+                <span class="vcl-palette__steps" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <code>teal/700</code>
+              </div>
+              <div class="vcl-palette__row">
+                <code>stone/50</code>
+                <span class="vcl-palette__steps vcl-palette__steps--stone" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <code>stone/900</code>
+              </div>
+              <blockquote>
+                <strong><code>teal/600</code></strong>
+                <span>tells you what the colour looks like.</span>
+                <em>It does not tell you where it belongs.</em>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: look at published systems -->
+      <section
+        class="slide vcl-slide vcl-slide--fieldwork"
+        aria-labelledby="vcl-fieldwork-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <header class="vcl-page-head reveal">
+            <div>
+              <p class="eyebrow">Fieldwork task</p>
+              <h2 id="vcl-fieldwork-title">Read two real systems</h2>
+            </div>
+            <p>
+              Choose published design systems with public colour guidance.
+              Systems with plain-prose documentation are easier to read.
+            </p>
+          </header>
+
+          <div class="vcl-fieldwork-grid reveal">
+            <section>
+              <span>Choose for evidence</span>
+              <h3>Selection criteria</h3>
+              <ul>
+                <li>Colour names and values are publicly visible.</li>
+                <li>The relationship between layers is documented.</li>
+                <li>Examples show colour used in interface context.</li>
+              </ul>
+            </section>
+            <section>
+              <span>Extract the pattern</span>
+              <h3>Ask the same questions twice</h3>
+              <dl>
+                <div>
+                  <dt>Layers</dt>
+                  <dd>How many names sit between a hex and a component?</dd>
+                </div>
+                <div>
+                  <dt>Language</dt>
+                  <dd>Do names describe appearance or purpose?</dd>
+                </div>
+                <div>
+                  <dt>Connection</dt>
+                  <dd>How does one layer point to another?</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+
+          <p class="vcl-kicker reveal">
+            Do not copy a naming scheme. Extract the recurring structure.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: semantics -->
+      <section
+        class="slide vcl-slide vcl-slide--semantics"
+        aria-labelledby="vcl-semantics-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <div class="vcl-semantic-layout">
+            <div class="vcl-layer-copy reveal">
+              <p class="eyebrow">Layer 2 · semantics</p>
+              <h2 id="vcl-semantics-title">Name colour by what it is for</h2>
+              <p class="vcl-lead">
+                A semantic name describes purpose. It points at a primitive
+                instead of holding a colour value itself.
+              </p>
+              <p>
+                This is the same distinction from the naming deck:
+                <strong>what it is</strong> versus <strong>what it is for</strong>.
+              </p>
+            </div>
+
+            <div class="vcl-semantic-model reveal">
+              <p class="vcl-example-note">
+                Illustrative only — choose names after examining real systems.
+              </p>
+              <div class="vcl-alias-example" aria-label="A semantic name pointing to a primitive">
+                <span><small>For</small><code>text/primary</code></span>
+                <b aria-hidden="true">→</b>
+                <span><small>Is</small><code>stone/900</code></span>
+                <b aria-hidden="true">→</b>
+                <span><small>Value</small><code>#202020</code></span>
+              </div>
+              <dl class="vcl-vocabulary">
+                <div>
+                  <dt>Token</dt>
+                  <dd>The concept: a named decision, held in one place.</dd>
+                </div>
+                <div>
+                  <dt>Variable</dt>
+                  <dd>Figma’s implementation of that concept.</dd>
+                </div>
+              </dl>
+              <p class="vcl-semantic-model__close">
+                They are related. They are not synonyms.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 7: starting semantic slots -->
+      <section
+        class="slide vcl-slide vcl-slide--slots"
+        aria-labelledby="vcl-slots-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <header class="vcl-page-head reveal">
+            <div>
+              <p class="eyebrow">Starting semantic layer</p>
+              <h2 id="vcl-slots-title">Ten slots to begin with</h2>
+            </div>
+            <p>
+              These are slots, not prescribed final names. Extend the list when
+              your file reveals another stable purpose.
+            </p>
+          </header>
+
+          <ol class="vcl-slot-list reveal">
+            <li><span>01</span>Page background</li>
+            <li><span>02</span>Surface <small>(cards, panels)</small></li>
+            <li><span>03</span>Border / divider</li>
+            <li><span>04</span>Text primary</li>
+            <li><span>05</span>Text secondary</li>
+            <li><span>06</span>Brand / primary action</li>
+            <li><span>07</span>Text on brand</li>
+            <li><span>08</span>Positive</li>
+            <li class="vcl-slot-list__changed">
+              <span>09</span>Negative
+              <strong>mid-task gap</strong>
+            </li>
+            <li class="vcl-slot-list__changed">
+              <span>10</span>Neutral / muted
+              <strong>mid-task gap</strong>
+            </li>
+          </ol>
+
+          <p class="vcl-kicker reveal">
+            Slots 9 and 10 are here because last session added
+            <strong>no data</strong> and <strong>neutral</strong> states, and
+            there was no colour to draw from.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 8: primitive-to-semantic interactive map -->
+      <section
+        class="slide vcl-slide vcl-slide--map"
+        aria-labelledby="vcl-map-title"
+      >
+        <div class="slide-content vcl-slide__content vcl-slide__content--map">
+          <header class="vcl-map-head reveal">
+            <div>
+              <p class="eyebrow">Interactive map</p>
+              <h2 id="vcl-map-title">Names stay. Values move.</h2>
+            </div>
+            <p>
+              Focus, hover, or tap a semantic name. Then switch mode and watch
+              every alias re-point at once.
+            </p>
+          </header>
+
+          <div class="vcl-map reveal" data-vcl-map data-mode="light">
+            <div class="vcl-map__toolbar">
+              <p class="vcl-example-note">
+                Illustrative only — every name and mapping shown here is made up.
+              </p>
+              <button
+                class="study-button vcl-map__mode"
+                type="button"
+                aria-pressed="false"
+                data-vcl-mode
+              >
+                Light mappings
+              </button>
+            </div>
+
+            <div class="vcl-map__stage">
+              <div class="vcl-map__semantics" aria-label="Semantic names">
+                <p>Semantic · purpose</p>
+                <button
+                  type="button"
+                  data-vcl-semantic="page"
+                  data-light="stone-50"
+                  data-dark="stone-900"
+                >
+                  <code>page/background</code>
+                </button>
+                <button
+                  type="button"
+                  data-vcl-semantic="surface"
+                  data-light="stone-100"
+                  data-dark="stone-800"
+                >
+                  <code>surface/default</code>
+                </button>
+                <button
+                  type="button"
+                  data-vcl-semantic="text"
+                  data-light="stone-900"
+                  data-dark="stone-50"
+                >
+                  <code>text/primary</code>
+                </button>
+                <button
+                  type="button"
+                  data-vcl-semantic="brand"
+                  data-light="teal-600"
+                  data-dark="teal-300"
+                >
+                  <code>action/brand</code>
+                </button>
+              </div>
+
+              <svg
+                class="vcl-map__lines"
+                aria-hidden="true"
+                focusable="false"
+                data-vcl-lines
+              >
+                <defs>
+                  <marker
+                    id="vcl-arrowhead"
+                    markerWidth="8"
+                    markerHeight="8"
+                    refX="7"
+                    refY="4"
+                    orient="auto"
+                  >
+                    <path d="M0,0 L8,4 L0,8 z"></path>
+                  </marker>
+                </defs>
+                <line data-vcl-line="page" marker-end="url(#vcl-arrowhead)"></line>
+                <line data-vcl-line="surface" marker-end="url(#vcl-arrowhead)"></line>
+                <line data-vcl-line="text" marker-end="url(#vcl-arrowhead)"></line>
+                <line data-vcl-line="brand" marker-end="url(#vcl-arrowhead)"></line>
+              </svg>
+
+              <div class="vcl-map__primitives" aria-label="Primitive names">
+                <p>Primitive · appearance</p>
+                <span data-vcl-primitive="stone-50"><code>stone/50</code></span>
+                <span data-vcl-primitive="stone-100"><code>stone/100</code></span>
+                <span data-vcl-primitive="teal-300"><code>teal/300</code></span>
+                <span data-vcl-primitive="teal-600"><code>teal/600</code></span>
+                <span data-vcl-primitive="stone-800"><code>stone/800</code></span>
+                <span data-vcl-primitive="stone-900"><code>stone/900</code></span>
+              </div>
+            </div>
+
+            <p class="vcl-map__status" aria-live="polite" data-vcl-status>
+              Light mappings. Semantic names stay fixed.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 9: build both collections -->
+      <section
+        class="slide vcl-slide vcl-slide--build"
+        aria-labelledby="vcl-build-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <header class="vcl-page-head reveal">
+            <div>
+              <p class="eyebrow">Build task</p>
+              <h2 id="vcl-build-title">Two collections. One chain.</h2>
+            </div>
+            <p>
+              Apply this to the file as it currently stands, whatever you
+              finished in the spacing rebuild.
+            </p>
+          </header>
+
+          <div class="vcl-build-flow reveal">
+            <section>
+              <span>Collection 01</span>
+              <h3>Create primitives</h3>
+              <p>
+                Add the colour values you found. Group and name them by what
+                they <strong>are</strong>.
+              </p>
+            </section>
+            <b aria-hidden="true">→</b>
+            <section>
+              <span>Collection 02</span>
+              <h3>Create semantics</h3>
+              <p>
+                Add the purposes your interface needs. Name them by what they
+                are <strong>for</strong>.
+              </p>
+            </section>
+            <b aria-hidden="true">→</b>
+            <section>
+              <span>Alias</span>
+              <h3>Connect the layers</h3>
+              <p>
+                In each semantic value cell, choose the variable-alias control
+                and select the matching primitive variable.
+              </p>
+            </section>
+          </div>
+
+          <blockquote class="vcl-promotion reveal">
+            You may now change the system because you have audited, repaired and
+            built in it. That permission was earned. It is not a free hand.
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Slide 10: apply to components and outward -->
+      <section
+        class="slide vcl-slide vcl-slide--apply"
+        aria-labelledby="vcl-apply-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <div class="vcl-apply-layout">
+            <div class="vcl-apply-copy reveal">
+              <p class="eyebrow">Apply task</p>
+              <h2 id="vcl-apply-title">Start where the gap became visible</h2>
+              <p class="vcl-lead">
+                Apply semantic colour variables to the consolidated tag
+                component first, including the <strong>no data</strong> and
+                <strong>neutral</strong> states added mid-task last session.
+              </p>
+              <p>
+                Then work outward to whatever else exists in your file, in
+                whatever state it is currently in.
+              </p>
+              <p class="vcl-kicker">
+                Replace the decision at the source; let instances inherit it.
+              </p>
+            </div>
+
+            <div class="vcl-tag-system reveal" aria-label="One consolidated tag component feeding five semantic states">
+              <span class="vcl-tag-system__parent">Consolidated tag</span>
+              <span class="vcl-tag-system__rail" aria-hidden="true"></span>
+              <div>
+                <span>positive <code>positive</code></span>
+                <span>negative <code>negative</code></span>
+                <span>pending <code>neutral / muted</code></span>
+                <span>no data <code>neutral / muted</code></span>
+                <span>selected <code>brand / action</code></span>
+              </div>
+              <p>
+                Semantic variables describe the role. The component no longer
+                owns a pile of unrelated hex values.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 11: Figma mechanics reference -->
+      <section
+        class="slide vcl-slide vcl-slide--mechanics"
+        aria-labelledby="vcl-mechanics-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <header class="vcl-page-head reveal">
+            <div>
+              <p class="eyebrow">Figma mechanics reference</p>
+              <h2 id="vcl-mechanics-title">Five moves to keep beside the file</h2>
+            </div>
+            <p>
+              These are implementation moves, not a naming answer. Your
+              inventory still decides what variables exist.
+            </p>
+          </header>
+
+          <ol class="vcl-reference reveal">
+            <li>
+              <span>01</span>
+              <div>
+                <strong>Create</strong>
+                <p>Open Local variables, make a collection, add a Colour variable.</p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <strong>Alias</strong>
+                <p>Use the semantic variable’s value cell to select a primitive variable.</p>
+              </div>
+            </li>
+            <li>
+              <span>03</span>
+              <div>
+                <strong>Fill</strong>
+                <p>Select the variable control beside Fill and choose a semantic variable.</p>
+              </div>
+            </li>
+            <li>
+              <span>04</span>
+              <div>
+                <strong>Stroke + text</strong>
+                <p>Repeat the same variable control for strokes and text colour.</p>
+              </div>
+            </li>
+            <li>
+              <span>05</span>
+              <div>
+                <strong>Find hardcoded colour</strong>
+                <p>Use Selection colours and inspect remaining fills, strokes, and text values.</p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="vcl-kicker reveal">
+            If the value is still typed directly into a layer, the semantic
+            chain stops there.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 12: checkpoint -->
+      <section
+        class="slide vcl-slide vcl-slide--checkpoint"
+        aria-labelledby="vcl-checkpoint-title"
+      >
+        <div class="slide-content vcl-slide__content">
+          <div class="vcl-checkpoint-layout">
+            <div class="vcl-checkpoint-copy reveal">
+              <p class="eyebrow">Checkpoint</p>
+              <h2 id="vcl-checkpoint-title">What should now be connected</h2>
+              <p>
+                The amount applied may differ because everyone’s file began
+                this task in a different state. The relationship should not.
+              </p>
+            </div>
+
+            <ul class="vcl-checklist reveal">
+              <li><span aria-hidden="true">✓</span>Raw colour values live in primitive variables.</li>
+              <li><span aria-hidden="true">✓</span>Semantic variables alias those primitives.</li>
+              <li><span aria-hidden="true">✓</span>The consolidated tag uses semantics, including no data and neutral.</li>
+              <li><span aria-hidden="true">✓</span>Other existing elements are migrated as far as the current file allows.</li>
+              <li><span aria-hidden="true">✓</span>The deviation log records the decisions and invented values you replaced or retained.</li>
+            </ul>
+          </div>
+
+          <blockquote class="vcl-checkpoint-close reveal">
+            Anything still hardcoded will make itself known shortly.
+          </blockquote>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

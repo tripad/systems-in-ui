@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="BlueTrade Sprint 2 brief: finish the product screens on the spacing scale, semantic variables, and both modes."
+    />
+    <title>Sprint 2 Brief — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./brief-sprint2.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page sp2-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Sprint 2 Brief"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: the opening message -->
+      <section
+        class="slide sp2-slide sp2-slide--message"
+        aria-labelledby="sp2-message-title"
+      >
+        <div
+          class="slide-content sp2-slide__content sp2-slide__content--message"
+        >
+          <article class="sp2-message reveal" aria-label="Message from the senior designer">
+            <header class="sp2-message__sender">
+              <span class="sp2-message__avatar" aria-hidden="true">SD</span>
+              <p>
+                <strong>Senior Designer</strong>
+                <small>Sprint 2 · just now</small>
+              </p>
+            </header>
+            <div class="sp2-message__body">
+              <p class="eyebrow">BLUETRADE · SPRINT MESSAGE</p>
+              <h1 id="sp2-message-title">The file is ready for more</h1>
+              <p>
+                You left it in better shape than you found it. Not because it
+                got tidier by accident, but because you audited it, repaired
+                it, and built in it. Sprint 2 starts from that understanding.
+                This time, you are allowed to change the system.
+              </p>
+            </div>
+            <p class="sp2-kicker">Good work. Keep the standard moving.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Slide 2: unfinished screens are part of the sprint -->
+      <section
+        class="slide sp2-slide sp2-slide--finish"
+        aria-labelledby="sp2-finish-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content sp2-slide__content">
+          <p class="eyebrow reveal">SPRINT 2 · PRODUCT WORK</p>
+          <header class="sp2-page-head reveal">
+            <h2 id="sp2-finish-title">Finish Markets and Transactions</h2>
+            <p>
+              Most of you are carrying incomplete screens. That is expected.
+              Do not treat finishing them as work you need to clear before this
+              sprint begins. Finishing them is part of this sprint.
+            </p>
+          </header>
+
+          <div class="sp2-screen-pair reveal" aria-label="The two screens to finish">
+            <article>
+              <span>01</span>
+              <h3>Markets</h3>
+              <p>Continue from the screen already in progress.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Transactions</h3>
+              <p>Bring the incomplete screen through the same system.</p>
+            </article>
+          </div>
+
+          <p class="sp2-kicker reveal">
+            Build forward from what exists. Do not restart to make the sprint
+            feel clean.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 3: every new element uses the semantic layer -->
+      <section
+        class="slide sp2-slide sp2-slide--variables"
+        aria-labelledby="sp2-variables-title"
+      >
+        <div
+          class="slide-content sp2-slide__content sp2-slide__content--variables"
+        >
+          <p class="eyebrow reveal">SPRINT 2 · SYSTEM RULE</p>
+          <div class="sp2-variable-layout">
+            <div class="sp2-variable-copy reveal">
+              <h2 id="sp2-variables-title">Everything new goes on variables</h2>
+              <p>
+                Any element you add uses the semantic layer. If the slot you
+                need does not exist, add it — then record that decision in the
+                deviation log.
+              </p>
+              <p class="sp2-variable-rule">
+                Last sprint, you inherited their colour and spacing. That rule
+                is lifted. You arrived as a new hire; now you have audited,
+                repaired, and built in the file. Permission to change a system
+                is earned by understanding it first. This is a promotion, not a
+                free hand.
+              </p>
+            </div>
+
+            <dl class="sp2-vocabulary reveal" aria-label="Token and variable vocabulary">
+              <div>
+                <dt>Token</dt>
+                <dd>The concept: a named decision, held in one place.</dd>
+              </div>
+              <div>
+                <dt>Variable</dt>
+                <dd>Figma's implementation of that concept.</dd>
+              </div>
+              <div class="sp2-vocabulary__directive">
+                <dt>Rule</dt>
+                <dd>Use the semantic layer. Add a missing slot. Log it.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: every touched screen works in both modes -->
+      <section
+        class="slide sp2-slide sp2-slide--modes"
+        aria-labelledby="sp2-modes-title"
+      >
+        <span
+          class="geo-ring geo-ring--top-right decorative"
+          aria-hidden="true"
+        ></span>
+        <div class="slide-content sp2-slide__content">
+          <p class="eyebrow reveal">SPRINT 2 · BOTH MODES</p>
+          <header class="sp2-mode-head reveal">
+            <h2 id="sp2-modes-title">Every screen you touch works twice</h2>
+            <p>
+              Light and dark are both part of the screen. Do not finish one and
+              leave the other as a future pass.
+            </p>
+          </header>
+
+          <div class="sp2-mode-principle reveal">
+            <section>
+              <span>MODE</span>
+              <strong>Light</strong>
+            </section>
+            <div class="sp2-mode-principle__bridge">
+              <p><strong>Names stay the same.</strong></p>
+              <p>Only the values behind them change.</p>
+            </div>
+            <section>
+              <span>MODE</span>
+              <strong>Dark</strong>
+            </section>
+          </div>
+
+          <p class="sp2-kicker reveal">
+            If the name has to change for dark mode, the semantic layer is not
+            doing its job.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 5: maintain the mode-failure list while building -->
+      <section
+        class="slide sp2-slide sp2-slide--flip-list"
+        aria-labelledby="sp2-flip-list-title"
+      >
+        <div
+          class="slide-content sp2-slide__content sp2-slide__content--flip-list"
+        >
+          <header class="sp2-compact-head reveal">
+            <div>
+              <p class="eyebrow">SPRINT 2 · LIVE LIST</p>
+              <h2 id="sp2-flip-list-title">Keep the “what didn't flip” list open</h2>
+            </div>
+            <p>
+              Carry the list forward from the modes work. Extend it every time
+              you touch a screen.
+            </p>
+          </header>
+
+          <div class="sp2-flip-workflow reveal">
+            <ol aria-label="How to maintain the list">
+              <li>
+                <span>01</span>
+                <p>Switch the file to dark mode.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <p>Scan every element on every screen you touched.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <p>Record every element that failed to change.</p>
+              </li>
+            </ol>
+
+            <div class="sp2-failure-list" aria-label="What didn't flip list">
+              <header>
+                <span>WHAT DIDN'T FLIP</span>
+                <span>KEEP EXTENDING</span>
+              </header>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+              <span aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <p class="sp2-kicker reveal">
+            The list is not a clean-up note. It is part of the deliverable.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: update the existing five-field deviation log -->
+      <section
+        class="slide sp2-slide sp2-slide--deviation-log"
+        aria-labelledby="sp2-deviation-title"
+      >
+        <div
+          class="slide-content sp2-slide__content sp2-slide__content--deviation"
+        >
+          <p class="eyebrow reveal">SPRINT 2 · DEVIATION LOG</p>
+          <header class="sp2-deviation-head reveal">
+            <h2 id="sp2-deviation-title">Update the same log</h2>
+            <p>
+              Keep the structure you already have. Add the decisions from this
+              sprint as they happen.
+            </p>
+          </header>
+
+          <ol class="sp2-log-fields reveal" aria-label="Deviation log fields">
+            <li><span>01</span><strong>Element</strong></li>
+            <li><span>02</span><strong>What existed</strong></li>
+            <li><span>03</span><strong>Action</strong></li>
+            <li><span>04</span><strong>Why</strong></li>
+            <li><span>05</span><strong>Values invented</strong></li>
+          </ol>
+
+          <blockquote class="sp2-review-question reveal">
+            <p>
+              Is the <strong>Values invented</strong> column shorter this
+              sprint than it was last sprint?
+            </p>
+            <footer>Tell me why.</footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Slide 7: definition of done -->
+      <section
+        class="slide sp2-slide sp2-slide--definition-of-done"
+        aria-labelledby="sp2-done-title"
+      >
+        <div
+          class="slide-content sp2-slide__content sp2-slide__content--done"
+        >
+          <div class="sp2-done-layout">
+            <header class="sp2-done-title reveal">
+              <p class="eyebrow">SPRINT 2 · DEFINITION OF DONE</p>
+              <h2 id="sp2-done-title">Done means the system holds</h2>
+              <p>
+                A complete screen is not enough. The decisions underneath it
+                have to hold as well.
+              </p>
+            </header>
+
+            <ul class="sp2-done-list reveal">
+              <li>
+                <span aria-hidden="true"></span>
+                <p>Spacing is on the <code>8pt</code> scale.</p>
+              </li>
+              <li>
+                <span aria-hidden="true"></span>
+                <p>Colour is on the semantic layer.</p>
+              </li>
+              <li>
+                <span aria-hidden="true"></span>
+                <p>Every touched screen works in light and dark.</p>
+              </li>
+              <li>
+                <span aria-hidden="true"></span>
+                <p>Nothing is hardcoded that should not be.</p>
+              </li>
+              <li>
+                <span aria-hidden="true"></span>
+                <p>The deviation log is updated.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: one-line handoff -->
+      <section
+        class="slide sp2-slide sp2-slide--next"
+        aria-labelledby="sp2-next-title"
+      >
+        <span
+          class="geo-ring geo-ring--bottom-left decorative"
+          aria-hidden="true"
+        ></span>
+        <div
+          class="slide-content sp2-slide__content sp2-slide__content--next"
+        >
+          <h2 class="reveal" id="sp2-next-title">
+            The names now exist; next comes what they are attached to.
+          </h2>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

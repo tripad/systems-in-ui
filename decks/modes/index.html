@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Light and dark from one set of names, and auditing what fails to switch."
+    />
+    <title>Modes — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./modes.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page modes-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Modes"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: the inherited dark frame -->
+      <section
+        class="slide mod-slide mod-slide--dark-frame"
+        aria-labelledby="mod-dark-frame-title"
+      >
+        <span class="mod-orbit decorative" aria-hidden="true"></span>
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">The frame you inherited</p>
+          <div class="mod-dark-frame-layout">
+            <div class="mod-dark-frame-layout__copy reveal">
+              <h1 id="mod-dark-frame-title">
+                The dark Dashboard has been waiting
+              </h1>
+              <p class="mod-story-lead">
+                It has been in your cloned BlueTrade file from the start: a
+                finished Dark frame, sitting beside Light.
+              </p>
+              <p class="mod-story-close">
+                But it was only one frame. There was no system behind it, so
+                there was no way to make another screen dark without rebuilding
+                the decision by hand.
+              </p>
+              <p class="mod-kicker">Today, that changes.</p>
+            </div>
+
+            <figure
+              class="mod-dashboard-pair reveal"
+              aria-label="The inherited dark Dashboard becoming a reusable mode for another frame"
+            >
+              <div class="mod-dashboard-pair__frame mod-dashboard-pair__frame--dark">
+                <span class="mod-frame-label">Inherited Dark Dashboard</span>
+                <div class="mod-mini-dashboard" aria-hidden="true">
+                  <span class="mod-mini-dashboard__rail"></span>
+                  <span class="mod-mini-dashboard__top"></span>
+                  <span class="mod-mini-dashboard__hero"></span>
+                  <span class="mod-mini-dashboard__panel"></span>
+                  <span class="mod-mini-dashboard__panel"></span>
+                </div>
+              </div>
+              <div class="mod-dashboard-pair__handoff" aria-hidden="true">
+                <span></span>
+                <strong>Mode</strong>
+                <span></span>
+              </div>
+              <div class="mod-dashboard-pair__frame mod-dashboard-pair__frame--outline">
+                <span class="mod-frame-label">Any frame</span>
+                <div class="mod-mini-dashboard" aria-hidden="true">
+                  <span class="mod-mini-dashboard__rail"></span>
+                  <span class="mod-mini-dashboard__top"></span>
+                  <span class="mod-mini-dashboard__hero"></span>
+                  <span class="mod-mini-dashboard__panel"></span>
+                  <span class="mod-mini-dashboard__panel"></span>
+                </div>
+              </div>
+              <figcaption>
+                One inherited outcome becomes a repeatable system decision.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 2: definition and mode principle -->
+      <section
+        class="slide mod-slide mod-slide--mode"
+        aria-labelledby="mod-mode-title"
+      >
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">What a mode is</p>
+          <header class="mod-editorial-header reveal">
+            <h2 id="mod-mode-title">
+              One set of names. More than one value per name.
+            </h2>
+            <p>
+              A <strong>token</strong> is the concept: a named decision held in
+              one place. A <strong>variable</strong> is Figma's implementation
+              of that concept. They are related, but they are not synonyms.
+            </p>
+          </header>
+
+          <div class="mod-mode-table reveal" role="group" aria-label="A variable collection with Light and Dark modes">
+            <div class="mod-mode-table__heading">
+              <span>One collection</span>
+              <span>Light</span>
+              <span>Dark</span>
+            </div>
+            <div class="mod-mode-table__row">
+              <strong>Page background</strong>
+              <span class="mod-value-swatch mod-value-swatch--light"></span>
+              <span class="mod-value-swatch mod-value-swatch--dark"></span>
+            </div>
+            <div class="mod-mode-table__row">
+              <strong>Surface</strong>
+              <span class="mod-value-swatch mod-value-swatch--light"></span>
+              <span class="mod-value-swatch mod-value-swatch--dark"></span>
+            </div>
+            <div class="mod-mode-table__row">
+              <strong>Text primary</strong>
+              <span class="mod-value-swatch mod-value-swatch--dark"></span>
+              <span class="mod-value-swatch mod-value-swatch--light"></span>
+            </div>
+          </div>
+
+          <div class="mod-principle reveal">
+            <span>The mode principle</span>
+            <p>
+              The names do not change between light and dark. Only the values
+              behind them do.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: the semantic layer enables the switch -->
+      <section
+        class="slide mod-slide mod-slide--impossible"
+        aria-labelledby="mod-impossible-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">Why this was impossible yesterday</p>
+          <div class="mod-cause-layout">
+            <div class="mod-cause-layout__copy reveal">
+              <h2 id="mod-impossible-title">
+                Without a semantic layer, there is nothing to switch
+              </h2>
+              <p class="mod-story-lead">
+                A hardcoded fill can hold a value. It cannot explain what that
+                value is doing.
+              </p>
+              <p class="mod-story-close">
+                Without a name, there is nowhere to hold a second value for the
+                same role. The semantic layer is what makes modes possible. It
+                is not a stylistic preference.
+              </p>
+              <p class="mod-reference">
+                Revisit the primitive-to-semantic map in
+                <strong>Colour Variables</strong>. Modes depend on that map.
+              </p>
+            </div>
+
+            <ol class="mod-cause-chain reveal" aria-label="Causal chain from a hardcoded fill to no mode switch">
+              <li>
+                <span>01</span>
+                <strong>Hardcoded fill</strong>
+                <small>A value with no role</small>
+              </li>
+              <li>
+                <span>02</span>
+                <strong>No semantic name</strong>
+                <small>Nothing stable to address</small>
+              </li>
+              <li>
+                <span>03</span>
+                <strong>No second value</strong>
+                <small>Nowhere for Dark to live</small>
+              </li>
+              <li>
+                <span>04</span>
+                <strong>No switch</strong>
+                <small>The frame stays as it was</small>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Figma mechanics -->
+      <section
+        class="slide mod-slide mod-slide--mechanics"
+        aria-labelledby="mod-mechanics-title"
+      >
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">Mechanics in Figma</p>
+          <header class="mod-editorial-header reveal">
+            <h2 id="mod-mechanics-title">Add the value set, then assign it</h2>
+            <p>
+              Modes live on a variable collection. The collection keeps one
+              name for each decision and gives that name one value column per
+              mode.
+            </p>
+          </header>
+
+          <ol class="mod-mechanics-flow reveal" aria-label="Three steps for creating and applying a mode">
+            <li>
+              <span class="mod-step-number">01</span>
+              <div>
+                <strong>Add a mode to the collection</strong>
+                <p>Keep Light, then add Dark beside it.</p>
+              </div>
+              <span class="mod-mechanics-flow__visual mod-mechanics-flow__visual--collection" aria-hidden="true">
+                <i>Collection</i><i>Light</i><i>Dark</i>
+              </span>
+            </li>
+            <li>
+              <span class="mod-step-number">02</span>
+              <div>
+                <strong>Complete the value column</strong>
+                <p>Each semantic name receives its Dark value.</p>
+              </div>
+              <span class="mod-mechanics-flow__visual mod-mechanics-flow__visual--columns" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </span>
+            </li>
+            <li>
+              <span class="mod-step-number">03</span>
+              <div>
+                <strong>Apply the mode</strong>
+                <p>Select the frame or layer, then choose Dark.</p>
+              </div>
+              <span class="mod-mechanics-flow__visual mod-mechanics-flow__visual--apply" aria-hidden="true">
+                <i>Frame</i><i>Dark</i>
+              </span>
+            </li>
+          </ol>
+
+          <p class="mod-kicker reveal">
+            The assignment happens at the frame or layer. The names underneath
+            stay the same.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 5: source dark values from the inherited design -->
+      <section
+        class="slide mod-slide mod-slide--source-values"
+        aria-labelledby="mod-source-values-title"
+      >
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">Source the Dark values</p>
+          <div class="mod-source-layout">
+            <div class="mod-source-layout__copy reveal">
+              <h2 id="mod-source-values-title">
+                Read the answer from the file you inherited
+              </h2>
+              <p class="mod-story-lead">
+                Do not invent a new dark palette. The existing Dark Dashboard is
+                your source.
+              </p>
+              <ol class="mod-method-list">
+                <li><span>Inspect</span> one visual role at a time.</li>
+                <li><span>Read</span> the value already used on the Dark frame.</li>
+                <li><span>Assign</span> it to the matching Dark mode column.</li>
+                <li><span>Compare</span> the variable-backed result with the source.</li>
+              </ol>
+              <p class="mod-story-close">
+                If the inherited file uses more than one value for the same
+                role, you will have to make a judgement.
+              </p>
+              <p class="mod-kicker">
+                That judgement becomes a deviation log row.
+              </p>
+            </div>
+
+            <figure class="mod-extraction-board reveal">
+              <div class="mod-extraction-board__frame" aria-hidden="true">
+                <span class="mod-extraction-board__selection mod-extraction-board__selection--page"></span>
+                <span class="mod-extraction-board__selection mod-extraction-board__selection--surface"></span>
+                <span class="mod-extraction-board__selection mod-extraction-board__selection--text"></span>
+              </div>
+              <figcaption>
+                <span>Existing Dark frame</span>
+                <span aria-hidden="true">→</span>
+                <span>semantic role</span>
+                <span aria-hidden="true">→</span>
+                <span>Dark column</span>
+              </figcaption>
+              <dl class="mod-role-ledger">
+                <div><dt>Background</dt><dd>read from source</dd></div>
+                <div><dt>Surface</dt><dd>read from source</dd></div>
+                <div><dt>Border / divider</dt><dd>read from source</dd></div>
+                <div><dt>Text</dt><dd>read from source</dd></div>
+                <div><dt>Action + status</dt><dd>read from source</dd></div>
+              </dl>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: the flip -->
+      <section
+        class="slide mod-slide mod-slide--flip"
+        aria-labelledby="mod-flip-title"
+      >
+        <span class="mod-orbit mod-orbit--lower decorative" aria-hidden="true"></span>
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">The flip</p>
+          <header class="mod-flip-header reveal">
+            <h2 id="mod-flip-title">Switch the frame to Dark</h2>
+            <p>
+              One assignment changes which value set the frame reads. Every
+              semantic name keeps doing the same job.
+            </p>
+          </header>
+
+          <figure class="mod-flip-stage reveal">
+            <div class="mod-flip-stage__frame mod-flip-stage__frame--light">
+              <span class="mod-frame-label">Light</span>
+              <div class="mod-mini-dashboard" aria-hidden="true">
+                <span class="mod-mini-dashboard__rail"></span>
+                <span class="mod-mini-dashboard__top"></span>
+                <span class="mod-mini-dashboard__hero"></span>
+                <span class="mod-mini-dashboard__panel"></span>
+                <span class="mod-mini-dashboard__panel"></span>
+              </div>
+            </div>
+            <div class="mod-flip-stage__switch" aria-label="Frame mode changes from Light to Dark">
+              <span>Select frame</span>
+              <strong>Mode: Dark</strong>
+              <small>Names unchanged</small>
+            </div>
+            <div class="mod-flip-stage__frame mod-flip-stage__frame--dark">
+              <span class="mod-frame-label">Dark</span>
+              <div class="mod-mini-dashboard" aria-hidden="true">
+                <span class="mod-mini-dashboard__rail"></span>
+                <span class="mod-mini-dashboard__top"></span>
+                <span class="mod-mini-dashboard__hero"></span>
+                <span class="mod-mini-dashboard__panel"></span>
+                <span class="mod-mini-dashboard__panel"></span>
+              </div>
+            </div>
+            <figcaption>
+              Same frame. Same semantic names. Different values behind them.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Slide 7: diagnose what stays light -->
+      <section
+        class="slide mod-slide mod-slide--diagnostic"
+        aria-labelledby="mod-diagnostic-title"
+      >
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">What did not flip</p>
+          <div class="mod-diagnostic-layout">
+            <div class="mod-diagnostic-layout__copy reveal">
+              <h2 id="mod-diagnostic-title">
+                Every light patch is a useful clue
+              </h2>
+              <p class="mod-story-lead">
+                A partial switch is expected. It shows you exactly where the
+                semantic layer is not connected yet.
+              </p>
+              <p class="mod-story-close">
+                Everything that stayed light is still holding a hardcoded
+                value. Record every element that failed to change.
+              </p>
+              <div class="mod-diagnostic-note">
+                <span>Not failure</span>
+                <strong>A diagnostic</strong>
+                <p>The list becomes the take-home's to-do list.</p>
+              </div>
+            </div>
+
+            <figure class="mod-missed-frame reveal">
+              <div class="mod-missed-frame__canvas" aria-hidden="true">
+                <span class="mod-missed-frame__rail"></span>
+                <span class="mod-missed-frame__surface"></span>
+                <span class="mod-missed-frame__miss mod-missed-frame__miss--fill"></span>
+                <span class="mod-missed-frame__miss mod-missed-frame__miss--text"></span>
+                <span class="mod-missed-frame__miss mod-missed-frame__miss--stroke"></span>
+              </div>
+              <figcaption>
+                <span><i></i>Fill stayed light</span>
+                <span><i></i>Text stayed light</span>
+                <span><i></i>Stroke stayed light</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: common causes -->
+      <section
+        class="slide mod-slide mod-slide--causes"
+        aria-labelledby="mod-causes-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">Common causes</p>
+          <header class="mod-editorial-header reveal">
+            <h2 id="mod-causes-title">
+              Trace the hardcoded value to where it entered
+            </h2>
+            <p>
+              The symptom is visible on the frame. The cause may sit somewhere
+              else in the file.
+            </p>
+          </header>
+
+          <dl class="mod-causes-ledger reveal">
+            <div>
+              <dt>Fills applied before variables existed</dt>
+              <dd>The old value is still attached directly.</dd>
+            </div>
+            <div>
+              <dt>Detached instances</dt>
+              <dd>The element no longer follows its source.</dd>
+            </div>
+            <div>
+              <dt>Values inside components not yet updated</dt>
+              <dd>The frame cannot switch what the source still hardcodes.</dd>
+            </div>
+            <div>
+              <dt>Elements never brought onto the semantic layer</dt>
+              <dd>No semantic variable is connected to the role.</dd>
+            </div>
+            <div>
+              <dt>Text and stroke colours missed</dt>
+              <dd>Attention went to fills, so other colour roles stayed behind.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Slide 9: callback to the start of the day -->
+      <section
+        class="slide mod-slide mod-slide--callback"
+        aria-labelledby="mod-callback-title"
+      >
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">The day's callback</p>
+          <h2 class="reveal" id="mod-callback-title">
+            Six invented paths become one named system
+          </h2>
+
+          <div class="mod-callback-contrast reveal" aria-label="The system at the start compared with the system at the end">
+            <section>
+              <span>At the start</span>
+              <strong>Six people</strong>
+              <p>Values invented in six different ways.</p>
+              <div class="mod-callback-lines" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </section>
+            <span class="mod-callback-contrast__arrow" aria-hidden="true">→</span>
+            <section>
+              <span>At the end</span>
+              <strong>One set of names</strong>
+              <p>Two sets of values behind them.</p>
+              <div class="mod-callback-columns" aria-hidden="true">
+                <i>Light</i><i>Dark</i>
+              </div>
+            </section>
+          </div>
+
+          <blockquote class="mod-promotion reveal">
+            You arrived as a new hire. You have now audited, repaired, and built
+            in this file. Permission to change a system is earned by
+            understanding it first.
+            <strong>This is a promotion, not a free hand.</strong>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- Slide 10: take-home handoff -->
+      <section
+        class="slide mod-slide mod-slide--take-home"
+        aria-labelledby="mod-take-home-title"
+      >
+        <span class="mod-orbit decorative" aria-hidden="true"></span>
+        <div class="slide-content mod-slide__content">
+          <p class="eyebrow reveal">Into the take-home</p>
+          <div class="mod-take-home-layout">
+            <div class="mod-take-home-layout__copy reveal">
+              <h2 id="mod-take-home-title">Leave with two records</h2>
+              <p class="mod-story-lead">
+                The goal is not a magically perfect flip. The goal is a
+                trustworthy account of the system you changed and the work that
+                remains.
+              </p>
+            </div>
+
+            <div class="mod-deliverables reveal">
+              <section>
+                <span>01</span>
+                <h3>Updated deviation log</h3>
+                <p>Record every judgement you made while resolving the file.</p>
+                <dl class="mod-log-fields" aria-label="Deviation log fields">
+                  <div><dt>Element</dt></div>
+                  <div><dt>What existed</dt></div>
+                  <div><dt>Action</dt></div>
+                  <div><dt>Why</dt></div>
+                  <div><dt>Values invented</dt></div>
+                </dl>
+              </section>
+              <section>
+                <span>02</span>
+                <h3>“What didn't flip” list</h3>
+                <p>
+                  Switch to Dark and record every element that failed to change.
+                  That list is your next work.
+                </p>
+                <div class="mod-unfinished-list" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

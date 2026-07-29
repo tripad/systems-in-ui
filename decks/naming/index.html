@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A compact vocabulary guide for naming, tokens, and variables in the inherited BlueTrade file."
+    />
+    <title>Naming — Systems in UI</title>
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <link rel="stylesheet" href="../../assets/css/slides.css" />
+    <link rel="stylesheet" href="./naming.css" />
+    <script src="../../assets/js/deck.js" defer></script>
+    <script src="../../assets/js/components.js" defer></script>
+  </head>
+  <body class="deck-page nam-deck">
+    <main
+      class="deck"
+      data-deck
+      data-deck-title="Naming"
+      data-home-href="../../"
+    >
+      <!-- Slide 1: where we are -->
+      <section
+        class="slide nam-slide nam-slide--where-we-are"
+        aria-labelledby="nam-where-title"
+      >
+        <div
+          class="slide-content nam-slide__content nam-slide__content--where-we-are"
+        >
+          <p class="eyebrow reveal">BlueTrade · systems work</p>
+          <div class="nam-opening">
+            <div class="nam-opening__copy reveal">
+              <h1 id="nam-where-title">
+                You know the file. Now you can change it.
+              </h1>
+              <p class="nam-lead">
+                You audited someone else's file, repaired a component, built
+                screens, and logged every value you had to invent.
+              </p>
+            </div>
+
+            <ol
+              class="nam-progress reveal"
+              aria-label="Progress from inheriting the file to changing its system"
+            >
+              <li>
+                <span>01</span>
+                <strong>Audit</strong>
+                <small>Read what existed.</small>
+              </li>
+              <li>
+                <span>02</span>
+                <strong>Repair</strong>
+                <small>Consolidate what drifted.</small>
+              </li>
+              <li>
+                <span>03</span>
+                <strong>Build</strong>
+                <small>Work inside the inherited rules.</small>
+              </li>
+              <li class="nam-progress__current">
+                <span>04</span>
+                <strong>Change</strong>
+                <small>Improve the system itself.</small>
+              </li>
+            </ol>
+          </div>
+
+          <p class="nam-promotion reveal">
+            Permission to change a system is earned by understanding it first.
+            You arrived as a new hire; now you have audited, repaired, and built
+            in the file. This is a promotion, not a free hand.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 2: the pile -->
+      <section
+        class="slide nam-slide nam-slide--the-pile"
+        aria-labelledby="nam-pile-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div class="slide-content nam-slide__content">
+          <p class="eyebrow reveal">Read from your own audit</p>
+          <div class="nam-page-head reveal">
+            <h2 id="nam-pile-title">The pile you already found</h2>
+            <p>
+              Last session, you logged inconsistent component names in your
+              own file. Keep that list open. The names are different; the
+              categories of failure repeat.
+            </p>
+          </div>
+
+          <ol class="nam-pile-list" aria-label="Categories of naming problems">
+            <li class="reveal">
+              <span>01</span>
+              <strong>Inconsistent separators</strong>
+              <small>One relationship, written several ways.</small>
+            </li>
+            <li class="reveal">
+              <span>02</span>
+              <strong>Drift between similar names</strong>
+              <small>Siblings stop sounding related.</small>
+            </li>
+            <li class="reveal">
+              <span>03</span>
+              <strong>Typos</strong>
+              <small>The thing exists, but search misses it.</small>
+            </li>
+            <li class="reveal">
+              <span>04</span>
+              <strong>Unnamed frames</strong>
+              <small>Structure with no useful identity.</small>
+            </li>
+            <li class="reveal">
+              <span>05</span>
+              <strong>Siblings with overlapping purposes</strong>
+              <small>Two names that do not explain the difference.</small>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Slide 3: the three jobs -->
+      <section
+        class="slide nam-slide nam-slide--three-jobs"
+        aria-labelledby="nam-jobs-title"
+      >
+        <div
+          class="slide-content nam-slide__content nam-slide__content--three-jobs"
+        >
+          <p class="eyebrow reveal">What a name has to do</p>
+          <div class="nam-page-head reveal">
+            <h2 id="nam-jobs-title">A useful name does three jobs</h2>
+            <p>
+              Think back to hunting through the layers panel last session.
+              Every weak name made you stop, open, inspect, and guess.
+            </p>
+          </div>
+
+          <ol class="nam-jobs reveal" aria-label="The three jobs of a name">
+            <li>
+              <span>01</span>
+              <strong>Let you find the thing</strong>
+              <p>Search should narrow the pile instead of creating another hunt.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>Let you know it's the right thing</strong>
+              <p>The name should distinguish it from nearby alternatives.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Let you know where it belongs</strong>
+              <p>Its family and place in the file should be legible.</p>
+            </li>
+          </ol>
+
+          <p class="nam-kicker reveal">
+            A name that fails any one of the three costs someone time later.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 4: structure -->
+      <section
+        class="slide nam-slide nam-slide--structure"
+        aria-labelledby="nam-structure-title"
+      >
+        <div class="slide-content nam-slide__content">
+          <p class="eyebrow reveal">Structure before style</p>
+          <div class="nam-structure-layout">
+            <div class="nam-structure-copy reveal">
+              <h2 id="nam-structure-title">Make the set navigable</h2>
+              <p class="nam-lead">
+                Grouping turns a long list into a path. Separators make that
+                path readable.
+              </p>
+              <dl class="nam-structure-notes">
+                <div>
+                  <dt>Group</dt>
+                  <dd>Keep related things together so the set can be scanned.</dd>
+                </div>
+                <div>
+                  <dt>Separator</dt>
+                  <dd>Show where one level ends and the next begins.</dd>
+                </div>
+                <div>
+                  <dt>Convention</dt>
+                  <dd>Repeat the same pattern whenever the relationship repeats.</dd>
+                </div>
+              </dl>
+            </div>
+
+            <figure class="nam-path reveal">
+              <figcaption>
+                <span>Illustrative structure</span>
+                Not a prescribed final name
+              </figcaption>
+              <div class="nam-path__line" aria-label="Group, subgroup, and item">
+                <code>Group</code>
+                <code aria-label="separator">/</code>
+                <code>Subgroup</code>
+                <code aria-label="separator">/</code>
+                <code>Item</code>
+              </div>
+              <p>
+                Which separator you pick matters less than using it
+                consistently.
+              </p>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: what it is versus what it is for -->
+      <section
+        class="slide nam-slide nam-slide--is-versus-for"
+        aria-labelledby="nam-purpose-title"
+      >
+        <div class="slide-content nam-slide__content">
+          <p class="eyebrow reveal">The distinction that matters</p>
+          <div class="nam-purpose-head reveal">
+            <h2 id="nam-purpose-title">Name what it is—or name what it is for</h2>
+            <p>
+              One describes the material in front of you. The other describes
+              the job that material performs.
+            </p>
+          </div>
+
+          <div class="nam-purpose-examples reveal">
+            <p class="nam-example-note">
+              Illustrative only · your names come from your own file
+            </p>
+            <article class="nam-purpose-example">
+              <div>
+                <span>What it is</span>
+                <code>blue / 600</code>
+                <small>Describes the value.</small>
+              </div>
+              <span class="nam-purpose-example__arrow" aria-hidden="true">→</span>
+              <div>
+                <span>What it is for</span>
+                <code>brand / primary-action</code>
+                <small>Describes the role.</small>
+              </div>
+            </article>
+            <article class="nam-purpose-example">
+              <div>
+                <span>What it is</span>
+                <code>space / 08</code>
+                <small>Describes the measured step.</small>
+              </div>
+              <span class="nam-purpose-example__arrow" aria-hidden="true">→</span>
+              <div>
+                <span>What it is for</span>
+                <code>space / compact</code>
+                <small>Describes the intended use.</small>
+              </div>
+            </article>
+          </div>
+
+          <p class="nam-kicker reveal">
+            Both can be useful. The question is whether the name should survive
+            when the value changes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 6: token and variable -->
+      <section
+        class="slide nam-slide nam-slide--token-variable"
+        aria-labelledby="nam-token-title"
+      >
+        <span
+          class="geo-ring geo-ring--bottom-left decorative"
+          aria-hidden="true"
+        ></span>
+        <div
+          class="slide-content nam-slide__content nam-slide__content--token-variable"
+        >
+          <p class="eyebrow reveal">Two new words</p>
+          <div class="nam-token-head reveal">
+            <h2 id="nam-token-title">Token and variable</h2>
+            <p>They are related. They are not synonyms.</p>
+          </div>
+
+          <div
+            class="nam-token-relationship reveal"
+            aria-label="A token is the concept and a variable is Figma's implementation of it"
+          >
+            <article>
+              <span>Concept</span>
+              <h3>Token</h3>
+              <p>A token is the concept: a named decision, held in one place.</p>
+            </article>
+            <div class="nam-token-relationship__bridge" aria-hidden="true">
+              <span>implemented in Figma as</span>
+              <strong>→</strong>
+            </div>
+            <article>
+              <span>Implementation</span>
+              <h3>Variable</h3>
+              <p>
+                A variable is Figma's implementation of that concept.
+              </p>
+            </article>
+          </div>
+
+          <p class="nam-kicker reveal">
+            The concept can travel. The variable is how this file holds it.
+          </p>
+        </div>
+      </section>
+
+      <!-- Slide 7: the ten semantic slots -->
+      <section
+        class="slide nam-slide nam-slide--ten-slots"
+        aria-labelledby="nam-slots-title"
+      >
+        <div
+          class="slide-content nam-slide__content nam-slide__content--ten-slots"
+        >
+          <p class="eyebrow reveal">A starting list</p>
+          <div class="nam-slots-head reveal">
+            <h2 id="nam-slots-title">Ten slots to begin with</h2>
+            <p>
+              These are slots, not prescribed final names. Extend the list when
+              your file needs more, and choose your own naming after examining
+              real systems.
+            </p>
+          </div>
+
+          <div class="nam-slots-layout">
+            <ol class="nam-slots reveal" aria-label="Ten semantic slots">
+              <li><span>01</span><strong>Page background</strong></li>
+              <li><span>02</span><strong>Surface (cards, panels)</strong></li>
+              <li><span>03</span><strong>Border / divider</strong></li>
+              <li><span>04</span><strong>Text primary</strong></li>
+              <li><span>05</span><strong>Text secondary</strong></li>
+              <li><span>06</span><strong>Brand / primary action</strong></li>
+              <li><span>07</span><strong>Text on brand</strong></li>
+              <li><span>08</span><strong>Positive</strong></li>
+              <li><span>09</span><strong>Negative</strong></li>
+              <li><span>10</span><strong>Neutral / muted</strong></li>
+            </ol>
+
+            <aside class="nam-mode-principle reveal">
+              <span>Mode principle</span>
+              <p>
+                These names do not change between light and dark. Only the
+                values behind them do.
+              </p>
+              <small>
+                Negative and neutral / muted are here because the mid-task “no
+                data” and “neutral” states had no colour to draw from.
+              </small>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 8: what comes next -->
+      <section
+        class="slide nam-slide nam-slide--whats-next"
+        aria-labelledby="nam-next-title"
+      >
+        <span class="drafting-line decorative" aria-hidden="true"></span>
+        <div
+          class="slide-content nam-slide__content nam-slide__content--whats-next"
+        >
+          <p class="eyebrow reveal">What's next</p>
+          <div class="nam-next-head reveal">
+            <h2 id="nam-next-title">Two beats, in this order</h2>
+            <p>
+              The vocabulary is now in place. Next, use it on the decisions
+              already sitting inside your file.
+            </p>
+          </div>
+
+          <ol class="nam-next-steps reveal" aria-label="The next two topics">
+            <li>
+              <span>01</span>
+              <div>
+                <small>First</small>
+                <h3>Spacing</h3>
+                <p>
+                  Start with an <code>8pt</code> scale because the values are
+                  unarguable and the mechanism is what you are learning.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span>02</span>
+              <div>
+                <small>Then</small>
+                <h3>Colour</h3>
+                <p>
+                  Move to colour because that is where working around the file
+                  actually hurt.
+                </p>
+              </div>
+            </li>
+          </ol>
+
+          <p class="nam-promotion reveal">
+            First learn how one named decision is held in one place. Then apply
+            the same mechanism where the missing decisions forced invention.
+          </p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

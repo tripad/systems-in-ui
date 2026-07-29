@@ -82,5 +82,40 @@
     "description": "Build the Markets screen from the inherited library only. Transactions as take-home.",
     "tags": ["activity", "day-5"],
     "updated": "2026-07-27"
+  },
+  {
+    "slug": "naming",
+    "title": "Naming",
+    "description": "What a name has to do, and the difference between describing what something is and what it is for.",
+    "tags": ["foundations", "day-6"],
+    "updated": "2026-07-29"
+  },
+  {
+    "slug": "variables-spacing",
+    "title": "Spacing Variables",
+    "description": "Measure what exists, rebuild on an 8pt scale, then move the scale into variables.",
+    "tags": ["variables", "day-6"],
+    "updated": "2026-07-29"
+  },
+  {
+    "slug": "variables-colour",
+    "title": "Colour Variables",
+    "description": "Primitives and semantics, applied to the tag component. Contains one interactive.",
+    "tags": ["variables", "interactive", "day-6"],
+    "updated": "2026-07-29"
+  },
+  {
+    "slug": "modes",
+    "title": "Modes",
+    "description": "Light and dark from one set of names, and auditing what fails to switch.",
+    "tags": ["foundations", "day-6"],
+    "updated": "2026-07-29"
+  },
+  {
+    "slug": "brief-sprint2",
+    "title": "Brief — Sprint 2 Take-Home",
+    "description": "Sprint 2 take-home brief.",
+    "tags": ["activity", "day-6"],
+    "updated": "2026-07-29"
   }
 ]
